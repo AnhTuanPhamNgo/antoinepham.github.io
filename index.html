@@ -34,9 +34,10 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <style>
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--deep) 90%,transparent);backdrop-filter:blur(10px);color:#e5ece8;border-bottom:1px solid #ffffff14}
 :root{--big:1}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(8px + var(--big) * 18px) max(5vw,16px);flex-wrap:wrap}
-.logo{font-family:Archivo;font-weight:800;font-size:calc(19px + var(--big) * (clamp(38px,6.5vw,76px) - 19px));line-height:1;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:calc(10px + var(--big) * 8px);will-change:font-size}
-.logo svg{width:calc(26px + var(--big) * (clamp(34px,5vw,58px) - 26px));height:auto;aspect-ratio:1;flex:none}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:calc(16px + var(--big) * 14px);padding:calc(8px + var(--big) * 46px) max(5vw,16px) calc(8px + var(--big) * 30px);flex-wrap:wrap}
+nav ul{opacity:calc(.55 + (1 - var(--big)) * .45)}
+.logo{font-family:Archivo;font-weight:800;font-size:calc(19px + var(--big) * (clamp(40px,12.5vw,210px) - 19px));line-height:.92;letter-spacing:calc(-.02em - var(--big) * .025em);text-decoration:none;display:flex;align-items:center;gap:calc(10px + var(--big) * 22px);will-change:font-size}
+.logo svg{width:calc(26px + var(--big) * (clamp(40px,9vw,140px) - 26px));height:auto;aspect-ratio:1;flex:none}
 .quote{flex:1 1 0;margin:0;text-align:center;font:italic 500 15px/1.3 Archivo,system-ui,sans-serif;color:#d7e6de;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:clamp(0,calc(1 - var(--big) * 1.6),1);transform:translateY(calc(var(--big) * 10px));pointer-events:none}
 .quote span{color:#43e0c6;font-style:normal;font-weight:700}
 @media(max-width:1000px){.quote{display:none}}
@@ -226,7 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <style>
 .scrolly{position:relative;height:460vh;background:#04120e}
-.stage{position:sticky;top:60px;height:calc(100vh - 60px);display:grid;grid-template-rows:minmax(0,1fr) auto;color:#e6efe9;padding:14px max(4vw,14px) 16px}
+.stage{position:sticky;top:var(--navh,60px);height:calc(100vh - var(--navh,60px));display:grid;grid-template-rows:minmax(0,1fr) auto;color:#e6efe9;padding:14px max(4vw,14px) 16px}
 .panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;min-height:0}
 .pan{position:relative;border:1px solid #ffffff1c;border-radius:10px;background:#071a15;overflow:hidden;min-height:0}
 .pan svg{position:absolute;inset:0;width:100%;height:100%}
@@ -548,6 +549,190 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 
 </div>
+<div id="otvv" hidden>
+<style>
+.ohead{background:var(--deep);color:#eaf3ee;padding:clamp(40px,6vw,80px) max(5vw,16px) clamp(28px,4vw,48px)}
+.ohead .crumb{font:500 14px "IBM Plex Mono",monospace;color:#c27b3e}.ohead .crumb i{font-style:normal;color:#43e0c6;margin-left:8px}
+.ohead h1{font-size:clamp(34px,5.4vw,64px);font-weight:800;max-width:18ch;margin:14px 0 16px}
+.ohead p{font-size:clamp(17px,1.6vw,20px);color:#b9cdc3;max-width:64ch;margin:0}
+.ospec{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ospec span{border:1px solid #ffffff2a;border-radius:999px;padding:6px 14px;font-size:14px;color:#d7e6de}
+.ospec b{color:#43e0c6;font-family:"IBM Plex Mono",monospace;font-weight:500;margin-right:6px}
+.ostory{position:relative;background:#04120e;color:#e6efe9;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:0 28px;padding:0 max(4vw,14px)}
+.osteps{padding:10vh 0 40vh}
+.ost{min-height:104vh;display:flex;flex-direction:column;justify-content:center;opacity:.32;transition:opacity .4s}
+.ost.on{opacity:1}
+.ost .okick{font:500 13px "IBM Plex Mono",monospace;color:#c27b3e}
+.ost h3{font-size:clamp(26px,2.8vw,36px);margin:8px 0 14px;color:#f1f7f3}
+.ost p,.ost li{color:#b9cdc3;font-size:16.5px}.ost b{color:#43e0c6;font-weight:600}
+.ost ul{padding-left:20px;margin:8px 0 12px;display:grid;gap:6px}
+.ostage{position:sticky;top:calc(var(--navh,60px) + 10px);height:calc(100vh - var(--navh,60px) - 20px);margin:20px 0;border-radius:14px;overflow:hidden;border:1px solid #ffffff1c;background:radial-gradient(130% 100% at 50% 0%,#123a30,#061712 65%)}
+.ostage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tele{position:absolute;left:12px;top:12px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;font:500 12px "IBM Plex Mono",monospace}
+.tele span{background:#061712d9;border:1px solid #ffffff22;border-radius:6px;padding:5px 8px;color:#cfe0d8;white-space:nowrap}
+.tele b{color:#43e0c6;font-weight:500}
+.chap{position:absolute;right:14px;top:12px;z-index:2;font:500 12px "IBM Plex Mono",monospace;color:#8fb0a3;background:#061712d9;border:1px solid #ffffff22;border-radius:6px;padding:5px 8px}
+.scope{position:absolute;left:12px;bottom:12px;z-index:2;width:min(440px,calc(100% - 24px));background:#030c09ee;border:1px solid #43e0c655;border-radius:10px;padding:10px 12px;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s;pointer-events:none}
+.scope.on{opacity:1;transform:none}
+.scope canvas{position:relative;width:100%;height:120px;display:block}
+.scope .sl{display:flex;justify-content:space-between;gap:8px;font:500 12px "IBM Plex Mono",monospace;color:#8fb0a3;margin-top:6px;flex-wrap:wrap}
+.scope .sl b{color:#ffd27a;font-weight:500}
+.olab{position:absolute;left:0;top:0;z-index:2;transform:translate(-50%,-50%);font:600 12px "IBM Plex Sans",sans-serif;color:#eaf3ee;background:#061712e6;border:1px solid #43e0c6aa;border-radius:999px;padding:4px 10px;white-space:nowrap;cursor:pointer;opacity:0;transition:opacity .3s;pointer-events:none}
+.olab.on{opacity:1;pointer-events:auto}
+.olines{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;transition:opacity .3s}
+.oprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff14;z-index:3}.oprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#43e0c6,#c27b3e)}
+@media(max-width:600px){.olab{font-size:10.5px;padding:3px 8px}}
+.olab:hover,.olab.sel{background:#c27b3e;border-color:#c27b3e}
+.lbinfo{position:absolute;right:12px;bottom:12px;z-index:3;max-width:min(320px,calc(100% - 24px));background:#030c09f2;border:1px solid #ffffff2a;border-radius:10px;padding:10px 12px;font-size:14px;color:#c3d6cc;display:none}
+.lbinfo b{display:block;color:#43e0c6;font-family:Archivo,sans-serif;font-size:15px;margin-bottom:2px}
+@media(max-width:900px){.ostory{grid-template-columns:minmax(0,1fr)}.ostage{order:-1;top:calc(var(--navh,60px) + 4px);height:44vh;margin:12px 0 0;z-index:1}.osteps{padding:4vh 0 30vh}.ost{min-height:92vh;justify-content:flex-start;padding-top:4vh}.ost{background:linear-gradient(#04120e00,#04120e 18%)}.scope canvas{height:64px}.scope{padding:8px 10px}.scope .sl span:first-child{display:none}.tele span:nth-child(n+3){display:none}.chap{display:none}}
+.oel{background:var(--bg)}
+.ocode{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:26px}
+.ocode figure{margin:0;background:#061712;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ocode figcaption{padding:12px 16px;font:600 15px Archivo,sans-serif;color:#eaf3ee;border-bottom:1px solid #ffffff1a;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ocode figcaption span{font:500 12px "IBM Plex Mono",monospace;color:#8fb0a3}
+.ocode pre{margin:0;padding:14px 16px;overflow-x:auto;font:500 13px/1.55 "IBM Plex Mono",monospace;color:#cfe0d8}
+.ocode .c{color:#6f8f84}.ocode .k{color:#43e0c6}.ocode .n{color:#ffd27a}
+.ediag{border:1px solid #ffffff1c;border-radius:12px;background:#061712;overflow:hidden}
+.ediag .scroll{overflow-x:auto}.ediag svg{display:block;width:100%;min-width:760px;height:auto}
+</style>
+<header class="ohead"><div class="wrap">
+  <a href="#projects" style="display:inline-flex;min-height:44px;align-items:center;color:#43e0c6;font-weight:600;text-decoration:none;margin-bottom:6px">← All projects</a><br>
+  <span class="crumb">U2<i>ENES100 · team project</i></span>
+  <h1>Over Terrain Vehicle: autonomous data extraction</h1>
+  <p>An autonomous rover that finds its own position from an overhead camera over Wi-Fi, reads the duty cycle of a hidden 100 Hz signal from a payload pylon, and works its way through a randomised obstacle field to the goal zone.</p>
+  <div class="ospec"><span><b>4 × 2 m</b>arena</span><span><b>≤ 3 kg</b>mass</span><span><b>&lt; $320</b>build cost</span><span><b>±150 mm</b>positioning</span><span><b>±5%</b>duty-cycle accuracy</span><span><b>&lt; 5 min</b>mission</span></div>
+</div></header>
+<section class="ostory" id="ostory" aria-label="Scroll-driven 3D story of the OTV mission">
+  <div class="osteps" id="osteps"><article class="ost" data-i="0"><span class="okick">Data extraction</span><h3>The mission</h3><p>During descent, a payload was damaged. Its data sits on an Arduino inside a sealed pylon, and our OTV has to get it out on its own: no remote control once it leaves our hands.</p><ul><li>Reach the pylon within 150 mm</li><li>Read the duty cycle of its hidden 100 Hz square wave to within 5%</li><li>Identify the magnetic puck at its base</li><li>Clear three randomised obstacles and reach the goal zone, all in under 5 minutes</li></ul></article><article class="ost" data-i="1"><span class="okick">Built to the spec</span><h3>Meet the OTV</h3><p>A plywood chassis with two rubber drive wheels at the probe end, two passive omni wheels at the back, and a 3D-printed tower in the middle whose arm reaches forward to carry the linear actuator. The rules shape every choice: under 3 kg, under $320, no lithium or lead-acid cells, at least 10 minutes at full power, and fully autonomous.</p><p>Tap the labels in the 3D view to see each part.</p></article><article class="ost" data-i="2"><span class="okick">Electrical</span><h3>Power path and kill switch</h3><p>The rechargeable pack goes through a <b>mechanical kill switch</b> (a safety rule) and a Tamiya connector into an <b>L298N H-bridge</b> that drives both DC gearmotors.</p><p>Each motor takes two Arduino pins: a PWM <b>speed</b> pin (D9, D6) and a <b>direction</b> pin (D8, D7). To reverse, the direction pin goes HIGH and the speed pin gets 255 − speed, so the bridge alternates between drive and brake. A trim value balances the two mismatched motors when driving straight.</p></article><article class="ost" data-i="3"><span class="okick">Overhead vision over Wi-Fi</span><h3>Where am I?</h3><p>A camera above the arena tracks the ArUco marker on top of the OTV and mission control sends back <b>x, y and heading</b> over Wi-Fi to the Arduino Uno R4 WiFi.</p><p>The camera lags behind reality, and it reports −1 when it loses the marker. The code keeps the last good fix instead of driving toward −1, and converts the marker position into the real turning point of the vehicle.</p></article><article class="ost" data-i="4"><span class="okick">First 10 seconds of every run</span><h3>Self-calibration</h3><p>Before moving off, the OTV drives about 20 cm forward and back, then spins roughly 50°. From where the marker moved, it solves for:</p><ul><li>the true <b>turning point</b> between the drive wheels</li><li>the marker's heading offset, and which end is the front</li><li>which way a positive spin turns, and the minimum turning power</li><li>how long the camera takes to catch up</li></ul><p>If a motor isn't responding, it stops and reports why instead of driving blind.</p></article><article class="ost" data-i="5"><span class="okick">Stage 0</span><h3>Drive to the pylon</h3><p>The start position tells the OTV which landing square holds the pylon. It turns to aim, drives, and re-aims whenever it drifts more than about 7°.</p><p>Near the target it switches from continuous driving to short, measured steps (drive, stop, wait for the camera, check), so it stops about 10 cm short with the probe right over the pylon's cup.</p></article><article class="ost" data-i="6"><span class="okick">Stage 1 · the electrical core</span><h3>Reading the hidden signal</h3><p>A linear actuator on the forward-facing centre arm lowers spring-steel contacts into the cup, onto the <b>ground pad</b> (upper) and the <b>signal pad</b> (lower).</p><p>A hardware timer interrupt fires every <b>100 µs</b>. The reader samples the input pin, counts how many of 100 samples are HIGH, and that count is the duty cycle: 100 samples × 100 µs is exactly one period of the 100 Hz wave. The pylon only outputs 10, 30, 50, 70 or 90%, so the result is rounded to the nearest 10%, well inside the ±5% requirement.</p><p>Then the actuator pushes further down. <b>Putty</b> on the probe tip presses onto the puck at the base of the cup, grips it, and lifts it out, whether the puck is magnetic or not.</p><p>A built-in 90% test clock lets the reader verify itself on the bench.</p></article><article class="ost" data-i="7"><span class="okick">Stage 2</span><h3>Through the obstacle field</h3><p>The obstacle field is treated as three lanes (y = 0.4, 1.0, 1.6 m) and two columns (x = 1.5, 2.3 m). Before each column the OTV stops in a lane, faces the exit and pings the <b>HC-SR04 ultrasonic sensor</b>.</p><p>Two readings under 0.6 m in a row mean blocked, so it slides to the nearest lane it hasn't tried. The rumble strips are too low for the sensor to read as a wall, so the OTV drives straight over them.</p></article><article class="ost" data-i="8"><span class="okick">Stage 3</span><h3>Over the log, into the goal</h3><p>The probe tower stands well above the limbo's 18.4 cm clearance, so the code takes the bottom half of the arena and climbs over the 5 cm log.</p><p>It aims 10 cm past the zone line so the <b>whole</b> vehicle ends up inside the goal zone, then stops.</p></article></div>
+  <div class="ostage" id="otv3d"><canvas aria-label="3D animation of the OTV mission"></canvas>
+    <div class="tele" id="otele"><span>stage <b id="tS">standby</b></span><span>x <b id="tX">0.55</b> m</span><span>y <b id="tY">0.55</b> m</span><span>θ <b id="tT">1.57</b> rad</span><span>wi-fi <b id="tW">idle</b></span></div>
+    <div class="chap" id="ochap">1 / 9</div>
+    <div class="scope" id="oscope"><canvas id="oscv"></canvas><div class="sl"><span>100 Hz · sample every 100 µs</span><span id="oscR">samples <b>0</b>/100</span></div></div>
+    <div class="lbinfo" id="olbi"></div><div class="oprog"><i id="oprg"></i></div>
+  </div>
+</section>
+<style>
+#esvg .ew{fill:none;stroke-dasharray:12 9;animation:eflow 1.4s linear infinite;transition:opacity .25s}
+#esvg .ew.dsh{stroke-dasharray:4 8;animation-duration:2.4s}
+@keyframes eflow{to{stroke-dashoffset:-42}}
+#esvg .eb{cursor:pointer;outline:none;transition:opacity .25s}
+#esvg .eb:focus-visible rect{stroke:#43e0c6;stroke-width:3}
+#esvg.focus .ew:not(.on){opacity:.12}#esvg.focus .eb:not(.on){opacity:.35}
+#esvg .ew.on{stroke-width:4;filter:drop-shadow(0 0 4px currentColor)}
+#esvg .eb.on rect{filter:drop-shadow(0 0 8px #43e0c688)}
+.einfo{padding:16px 18px;border-top:1px solid #ffffff1c;min-height:92px;color:#c3d6cc}
+.einfo b{display:block;color:#43e0c6;font:700 17px Archivo,sans-serif;margin-bottom:4px}.einfo p{margin:0;max-width:85ch}
+.ewid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin:30px 0 8px}
+.ewc{background:#061712;color:#e6efe9;border:1px solid #ffffff1c;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.ewc h3{font-size:20px;color:#f1f7f3}.ewc>p{margin:0;color:#a8bfb4;font-size:15px}
+.ewc label{font-size:14px;color:#b9cdc3;display:flex;justify-content:space-between}
+.ewc output,.ewc .mono{font-family:"IBM Plex Mono",monospace;color:#ffd27a}
+.ewc input[type=range]{width:100%;accent-color:#43e0c6;min-height:32px}
+.ewc canvas{width:100%;height:120px;display:block;background:#030c09;border-radius:8px;border:1px solid #ffffff14}
+.pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pins div{border:1px solid #ffffff1c;border-radius:8px;padding:7px 9px;background:#030c09}
+.pins small{display:block;font-size:11.5px;color:#8fb0a3}.pins b{font:600 14px "IBM Plex Mono",monospace;color:#43e0c6}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;min-width:48px;padding:0 12px;border-radius:999px;border:1px solid #ffffff30;background:#0d2620;color:#e6efe9;font:600 14px "IBM Plex Sans",sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:#43e0c6;color:#04211b;border-color:#43e0c6}
+.chips button:hover{border-color:#43e0c6}
+.ewres{font:500 14px "IBM Plex Mono",monospace;color:#cfe0d8;min-height:2.6em}.ewres b{color:#ffd27a}.ewres .ok{color:#43e0c6}.ewres .bad{color:#ff6b5b}
+.wheelbox{display:flex;align-items:center;gap:14px}.wheelbox svg{width:86px;height:86px;flex:none}
+.ewc label.tog{justify-content:flex-start}.tog{display:flex;align-items:center;gap:8px;font-size:14px;color:#b9cdc3;min-height:36px}
+.tog input{width:18px;height:18px;accent-color:#43e0c6}
+</style>
+<section class="band oel" id="oelec"><div class="wrap">
+  <h2>Electrical architecture</h2>
+  <p class="lede">Hover over or tap any block to trace its connections. The moving dashes show which way power and signals flow.</p>
+  <div class="ediag"><div class="scroll"><svg id="esvg" viewBox="0 0 1160 520" role="img" aria-label="Interactive OTV electrical architecture" font-family="IBM Plex Sans,Arial,sans-serif">
+<defs><marker id="oa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="1160" height="520" fill="#061712"/>
+<g fill="none" stroke-width="2.6">
+<path class="ew" data-k="BAT KS" d="M200 235H258" stroke="#ff6b5b" marker-end="url(#oa)"/>
+<path class="ew" data-k="KS HB BAT" d="M400 235H468" stroke="#ff6b5b" marker-end="url(#oa)"/>
+<path class="ew" data-k="HB M1" d="M660 200H710V140H758" stroke="#ff7a1a" marker-end="url(#oa)"/>
+<path class="ew" data-k="HB M2" d="M660 270H710V330H758" stroke="#ff7a1a" marker-end="url(#oa)"/>
+<path class="ew" data-k="MCU HB M1" d="M520 380V302" stroke="#43e0c6" marker-end="url(#oa)"/><path class="ew" data-k="MCU HB M1" d="M565 380V302" stroke="#43e0c6" marker-end="url(#oa)"/><path class="ew" data-k="MCU HB M2" d="M610 380V302" stroke="#43e0c6" marker-end="url(#oa)"/>
+<path class="ew" data-k="MCU US" d="M660 450H758" stroke="#43e0c6" marker-end="url(#oa)"/>
+<path class="ew" data-k="US MCU" d="M758 470H662" stroke="#43e0c6" marker-end="url(#oa)"/>
+<path class="ew" data-k="PR MCU" d="M990 465H950V490H662" stroke="#ffd27a" marker-end="url(#oa)"/>
+<path class="ew dsh" data-k="MCU LA" d="M660 400H960V235H988" stroke="#ffd27a" marker-end="url(#oa)"/>
+<path class="ew dsh" data-k="KS MCU BAT" d="M330 270V435H468" stroke="#ff6b5b" marker-end="url(#oa)"/>
+<path class="ew dsh" data-k="VIS MCU" d="M145 94V140H560V378" stroke="#43e0c6" marker-end="url(#oa)"/>
+</g>
+<g class="eb" data-c="BAT" tabindex="0" role="button" aria-label="Battery pack"><rect x="30" y="200" width="170" height="70" rx="9" fill="#0d2620" stroke="#ff6b5b" stroke-width="2"/><text x="115.0" y="232.0" text-anchor="middle" font-size="15" font-weight="700" fill="#eef5f0">Battery pack</text><text x="115.0" y="251.0" text-anchor="middle" font-size="12" fill="#8fb0a3">rechargeable · Tamiya</text></g>
+<g class="eb" data-c="KS" tabindex="0" role="button" aria-label="Kill switch"><rect x="260" y="200" width="140" height="70" rx="9" fill="#0d2620" stroke="#ff6b5b" stroke-width="2"/><text x="330.0" y="232.0" text-anchor="middle" font-size="15" font-weight="700" fill="#eef5f0">Kill switch</text><text x="330.0" y="251.0" text-anchor="middle" font-size="12" fill="#8fb0a3">mechanical rocker</text></g>
+<g class="eb" data-c="HB" tabindex="0" role="button" aria-label="L298N"><rect x="470" y="170" width="190" height="130" rx="9" fill="#0d2620" stroke="#ff7a1a" stroke-width="2"/><text x="565.0" y="232.0" text-anchor="middle" font-size="15" font-weight="700" fill="#eef5f0">L298N</text><text x="565.0" y="251.0" text-anchor="middle" font-size="12" fill="#8fb0a3">dual H-bridge</text></g>
+<g class="eb" data-c="M1" tabindex="0" role="button" aria-label="Motor 1"><rect x="760" y="110" width="170" height="60" rx="9" fill="#0d2620" stroke="#ff7a1a" stroke-width="2"/><text x="845.0" y="137.0" text-anchor="middle" font-size="15" font-weight="700" fill="#eef5f0">Motor 1</text><text x="845.0" y="156.0" text-anchor="middle" font-size="12" fill="#8fb0a3">DC gearmotor</text></g>
+<g class="eb" data-c="M2" tabindex="0" role="button" aria-label="Motor 2"><rect x="760" y="300" width="170" height="60" rx="9" fill="#0d2620" stroke="#ff7a1a" stroke-width="2"/><text x="845.0" y="327.0" text-anchor="middle" font-size="15" font-weight="700" fill="#eef5f0">Motor 2</text><text x="845.0" y="346.0" text-anchor="middle" font-size="12" fill="#8fb0a3">DC gearmotor</text></g>
+<g class="eb" data-c="MCU" tabindex="0" role="button" aria-label="Arduino Uno R4 WiFi"><rect x="470" y="380" width="190" height="110" rx="9" fill="#0a2a26" stroke="#43e0c6" stroke-width="2"/><text x="565.0" y="432.0" text-anchor="middle" font-size="15" font-weight="700" fill="#eef5f0">Arduino Uno R4 WiFi</text><text x="565.0" y="451.0" text-anchor="middle" font-size="12" fill="#8fb0a3">controller · Wi-Fi</text></g>
+<g class="eb" data-c="US" tabindex="0" role="button" aria-label="HC-SR04"><rect x="760" y="420" width="170" height="60" rx="9" fill="#0d2620" stroke="#43e0c6" stroke-width="2"/><text x="845.0" y="447.0" text-anchor="middle" font-size="15" font-weight="700" fill="#eef5f0">HC-SR04</text><text x="845.0" y="466.0" text-anchor="middle" font-size="12" fill="#8fb0a3">ultrasonic · front</text></g>
+<g class="eb" data-c="PR" tabindex="0" role="button" aria-label="Pylon probe"><rect x="990" y="420" width="150" height="60" rx="9" fill="#0d2620" stroke="#ffd27a" stroke-width="2"/><text x="1065.0" y="447.0" text-anchor="middle" font-size="15" font-weight="700" fill="#eef5f0">Pylon probe</text><text x="1065.0" y="466.0" text-anchor="middle" font-size="12" fill="#8fb0a3">ground + signal pads</text></g>
+<g class="eb" data-c="VIS" tabindex="0" role="button" aria-label="Overhead vision"><rect x="30" y="30" width="230" height="64" rx="9" fill="#0d2620" stroke="#43e0c6" stroke-width="2"/><text x="145.0" y="59.0" text-anchor="middle" font-size="15" font-weight="700" fill="#eef5f0">Overhead vision</text><text x="145.0" y="78.0" text-anchor="middle" font-size="12" fill="#8fb0a3">tracks ArUco marker</text></g>
+<g class="eb" data-c="LA" tabindex="0" role="button" aria-label="Linear actuator"><rect x="990" y="200" width="150" height="70" rx="9" fill="#0d2620" stroke="#ffd27a" stroke-width="2"/><text x="1065.0" y="232.0" text-anchor="middle" font-size="15" font-weight="700" fill="#eef5f0">Linear actuator</text><text x="1065.0" y="251.0" text-anchor="middle" font-size="12" fill="#8fb0a3">probe + putty</text></g>
+<g font-family="IBM Plex Mono,monospace" font-size="12" pointer-events="none">
+<text x="676" y="190" fill="#ff7a1a">OUT1/2</text><text x="676" y="292" fill="#ff7a1a">OUT3/4</text>
+<text x="506" y="352" fill="#43e0c6" text-anchor="end">D9 PWM · D8 DIR</text>
+<text x="624" y="352" fill="#43e0c6">D6 PWM · D7 DIR</text>
+<text x="700" y="444" fill="#43e0c6">D12 TRIG</text><text x="700" y="486" fill="#43e0c6">D13 ECHO</text>
+<text x="800" y="508" fill="#ffd27a">signal → timer-sampled input</text>
+<text x="270" y="158" fill="#43e0c6">Wi-Fi: x, y, θ in · results out</text>
+<text x="340" y="420" fill="#ff6b5b">logic supply</text>
+</g></svg></div><div class="einfo" id="einfo" aria-live="polite"><b>Trace the system</b><p>Select a block, such as the L298N, the Arduino or the pylon probe, to see what it connects to and why.</p></div></div>
+  <h2 style="margin-top:46px">Try the electronics</h2>
+  <p class="lede">Three small simulations of what the firmware actually does, using the same numbers as the code.</p>
+  <div class="ewid">
+    <div class="ewc"><h3>Drive a motor</h3><p>One PWM pin sets speed, one pin sets direction. Reversing uses 255 − speed, so the bridge alternates between driving and braking.</p>
+      <label for="ewSpd">Command speed <output id="ewSpdO">150</output></label><input type="range" id="ewSpd" min="-255" max="255" value="150">
+      <div class="chips" id="ewPre"><button type="button" data-v="-255">Full reverse</button><button type="button" data-v="-120">Slow reverse</button><button type="button" data-v="0">Stop</button><button type="button" data-v="110">Turn power</button><button type="button" data-v="255">Full forward</button></div>
+      <div class="pins"><div><small>D8 · direction</small><b id="ewDir">LOW</b></div><div><small>D9 · analogWrite</small><b id="ewPwm">150</b></div><div><small>Bridge</small><b id="ewBr">fwd 59%</b></div></div>
+      <canvas id="ewMc" aria-label="Pin waveforms for the motor command"></canvas>
+      <div class="wheelbox"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="44" fill="#161616"/><circle r="44" fill="none" stroke="#e8dcc0" stroke-width="3" stroke-dasharray="2 6"/><g id="ewWh"><circle r="26" fill="#2a2a2a"/><path d="M0-26V26M-26 0H26M-18-18L18 18M18-18L-18 18" stroke="#6b6b6b" stroke-width="5"/><circle r="6" fill="#c9ced4"/></g></svg><div class="ewres" id="ewMt"></div></div>
+    </div>
+    <div class="ewc"><h3>Read the pylon's duty cycle</h3><p>A 10 kHz timer samples the signal 100 times per 10 ms period. Add timing jitter to see why rounding to the nearest 10% keeps the answer inside ±5%.</p>
+      <div class="chips" id="ewDuty"><button type="button" data-v="10">10%</button><button type="button" data-v="30">30%</button><button type="button" data-v="50">50%</button><button type="button" data-v="70" aria-pressed="true">70%</button><button type="button" data-v="90">90%</button><button type="button" data-v="90" data-t="1">Test clock</button></div>
+      <label class="tog"><input type="checkbox" id="ewJit"> Add edge jitter (±3 samples)</label>
+      <canvas id="ewDc" aria-label="Sampled square wave"></canvas>
+      <div class="chips"><button type="button" id="ewRun">Sample again</button></div>
+      <div class="ewres" id="ewDr"></div>
+    </div>
+    <div class="ewc"><h3>Ping the HC-SR04</h3><p>A 10 µs trigger fires a burst; the echo pin stays HIGH for the round trip. Under 0.60 m on two readings in a row means the lane is blocked.</p>
+      <label for="ewDist">Obstacle distance <output id="ewDistO">0.45 m</output></label><input type="range" id="ewDist" min="5" max="150" value="45">
+      <canvas id="ewUc" aria-label="Trigger and echo timing with a sound pulse animation"></canvas>
+      <div class="pins"><div><small>Echo width</small><b id="ewEw">2624 µs</b></div><div><small>Distance</small><b id="ewEd">0.45 m</b></div><div><small>Lane</small><b id="ewEl">blocked</b></div></div>
+    </div>
+  </div>
+  <div class="ocode">
+    <figure><figcaption>Duty-cycle reader <span>Signal_Reader.ino</span></figcaption><pre><span class="c">// hardware timer: 10 kHz → every 100 µs</span>
+myTimer.<span class="k">begin</span>(TIMER_MODE_PERIODIC, timerType, timerIndex,
+              <span class="n">10000.0f</span>, <span class="n">0.0f</span>, timerISR);
+
+<span class="k">if</span> (timerFlag) {
+  timerFlag = false;
+  SignalCount++;
+  <span class="k">if</span> (digitalRead(SignalInPin)) SignalAccum++;  <span class="c">// count HIGH samples</span>
+  <span class="k">if</span> (SignalCount >= <span class="n">100</span>) {                  <span class="c">// 100 × 100 µs = one 100 Hz period</span>
+    DutyCycle = (SignalAccum / SignalCount) * <span class="n">100.0</span>;
+    DutyCycleRounded = round(DutyCycle / <span class="n">10.0</span>) * <span class="n">10</span>;  <span class="c">// pylon: 10/30/50/70/90 %</span>
+    SignalAccum = <span class="n">0</span>; SignalCount = <span class="n">0</span>;
+  }
+}</pre></figure>
+    <figure><figcaption>Motor control: PWM + direction <span>navigation code</span></figcaption><pre><span class="c">// speed: −255 … 255 on one PWM pin + one direction pin</span>
+<span class="k">void</span> setMotor(<span class="k">int</span> speedPin, <span class="k">int</span> dirPin, <span class="k">int</span> speed) {
+  speed = constrain(speed, <span class="n">-255</span>, <span class="n">255</span>);
+  <span class="k">if</span> (speed >= <span class="n">0</span>) {
+    digitalWrite(dirPin, LOW);
+    analogWrite(speedPin, speed);
+  } <span class="k">else</span> {                          <span class="c">// reverse: drive / brake</span>
+    digitalWrite(dirPin, HIGH);
+    analogWrite(speedPin, <span class="n">255</span> + speed);  <span class="c">// = 255 − |speed|</span>
+  }
+}</pre></figure>
+  </div>
+</div></section>
+
+</div>
 <footer><div class="wrap"><span>© <span id="yr"></span> Antoine Pham · Arlington, VA</span><span class="mono">Sheet 1 of 1 · Rev A</span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -556,7 +741,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* Add real projects here; while the list is empty, reserved slots are shown.
    {rd:"U1", t:"Title", tags:["ESP32","PCB"], p:"Problem", a:"Approach", r:"Result", link:"https://github.com/..."} */
 const projects=[];
-const slots=[["U2","Next board on the bench","Reserved for the next design and its bring-up notes."],["U3","Reserved footprint","More hardware projects are on the way."]];
+const slots=[["U3","Next board on the bench","Reserved for the next design and its bring-up notes."]];
 const flow=[["IN","Requirements","Define the problem, constraints, power budget and interfaces."],["U1","Schematic","Choose parts, check datasheets and capture the circuit."],["U2","Layout","Place and route the PCB with attention to power, grounding and signal integrity."],["U3","Bring-up","Assemble, power up and verify every rail and peripheral."],["OUT","Test and iterate","Measure against the requirements, document and revise."]];
 const skills=[
  ["Programming",[["Python","Scripts to process data, automate repetitive tasks and prototype ideas quickly."],["C","Low-level firmware for microcontrollers: peripherals, timing and memory-aware code."],["C++","Wrote the control software for a VEX V5 competition robot ranked top 5 nationally."],["Arduino IDE","Fast firmware prototyping on ESP32 and Arduino boards, used throughout the UMDLOOP challenge."],["Verilog HDL","Describing digital logic as hardware for FPGA designs."]]],
@@ -567,7 +752,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const fp=n=>{let pads='';for(let i=0;i<6;i++){pads+=`<rect x="${92+i*36}" y="14" width="18" height="12" rx="2"/><rect x="${92+i*36}" y="94" width="18" height="12" rx="2"/>`}
  return `<svg viewBox="0 0 400 120" aria-hidden="true"><g fill="none" stroke="var(--line)" stroke-width="2"><rect x="80" y="30" width="240" height="60" rx="4" stroke-dasharray="6 5"/><circle cx="96" cy="46" r="4"/></g><g fill="var(--cu)" opacity=".55">${pads}</g><text x="200" y="66" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="14" fill="var(--mute)">${n?'DNP':'TBD'}</text></svg>`};
 const G=document.getElementById('grid');
-G.innerHTML=`<a class="pcard" href="#light-switch"><div class="art"><svg viewBox="0 0 400 170" aria-hidden="true"><rect width="400" height="170" fill="#071a15"/><rect x="0" y="60" width="120" height="44" fill="#1d332c"/><rect x="200" y="60" width="40" height="44" fill="#1d332c"/><line x1="120" y1="72" x2="200" y2="72" stroke="#ff3b2f" stroke-width="3"/><line x1="120" y1="92" x2="200" y2="92" stroke="#ff3b2f" stroke-width="3"/><ellipse cx="160" cy="132" rx="20" ry="11" fill="#d6e4dd"/><circle cx="160" cy="132" r="7" fill="#9bb8ac"/><rect x="282" y="40" width="64" height="92" rx="8" fill="#e9e6df"/><rect x="306" y="58" width="16" height="30" rx="5" fill="#fbfaf6" stroke="#a9a497"/><rect x="352" y="70" width="40" height="30" rx="4" fill="#161a1e"/><path d="M360 85L318 64" stroke="#f2f2f2" stroke-width="6" stroke-linecap="round"/><circle cx="314" cy="22" r="10" fill="#ffd27a"/></svg></div><div class="b"><span class="rd">U1<i>In progress</i></span><h3>Autonomous occupancy-sensing light switch</h3><p>ESP32, IR break-beams and an MG996R servo that count people in a room and flick the light switch for them.</p><span class="go">See the build and animation →</span></div></a>`+(projects.length?projects.map(p=>`<article class="card"><div class="body"><span class="rd">${esc(p.rd)}</span><h3>${esc(p.t)}</h3><dl><div><dt>Problem: </dt><dd>${esc(p.p)}</dd></div><div><dt>Approach: </dt><dd>${esc(p.a)}</dd></div><div><dt>Result: </dt><dd>${esc(p.r)}</dd></div></dl><a href="${esc(p.link)}">Documentation →</a></div></article>`).join(''):slots.map(([rd,h,p],i)=>`<div class="slot"><span class="rd">${rd} · coming soon</span>${fp(i)}<h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join(''));
+G.innerHTML=`<a class="pcard" href="#light-switch"><div class="art"><svg viewBox="0 0 400 170" aria-hidden="true"><rect width="400" height="170" fill="#071a15"/><rect x="0" y="60" width="120" height="44" fill="#1d332c"/><rect x="200" y="60" width="40" height="44" fill="#1d332c"/><line x1="120" y1="72" x2="200" y2="72" stroke="#ff3b2f" stroke-width="3"/><line x1="120" y1="92" x2="200" y2="92" stroke="#ff3b2f" stroke-width="3"/><ellipse cx="160" cy="132" rx="20" ry="11" fill="#d6e4dd"/><circle cx="160" cy="132" r="7" fill="#9bb8ac"/><rect x="282" y="40" width="64" height="92" rx="8" fill="#e9e6df"/><rect x="306" y="58" width="16" height="30" rx="5" fill="#fbfaf6" stroke="#a9a497"/><rect x="352" y="70" width="40" height="30" rx="4" fill="#161a1e"/><path d="M360 85L318 64" stroke="#f2f2f2" stroke-width="6" stroke-linecap="round"/><circle cx="314" cy="22" r="10" fill="#ffd27a"/></svg></div><div class="b"><span class="rd">U1<i>In progress</i></span><h3>Autonomous occupancy-sensing light switch</h3><p>ESP32, IR break-beams and an MG996R servo that count people in a room and flick the light switch for them.</p><span class="go">See the build and animation →</span></div></a><a class="pcard" href="#otv"><div class="art"><svg viewBox="0 0 400 170" aria-hidden="true"><rect width="400" height="170" fill="#071a15"/><rect x="20" y="30" width="360" height="120" fill="#3a3d40" stroke="#9a7048" stroke-width="4"/><rect x="150" y="45" width="16" height="40" fill="#f1efe9"/><rect x="230" y="100" width="16" height="40" fill="#f1efe9"/><rect x="320" y="34" width="6" height="112" fill="#5b3a24"/><path d="M70 120Q120 110 140 70T260 80T360 120" fill="none" stroke="#43e0c6" stroke-width="3" stroke-dasharray="7 6"/><circle cx="62" cy="62" r="11" fill="#151719" stroke="#c9ced4" stroke-width="3"/><rect x="58" y="108" width="34" height="24" rx="3" fill="#d8b98b"/><rect x="82" y="104" width="6" height="32" fill="#22a34a"/><path d="M40 20L200 20" stroke="#c5cbd1" stroke-width="3"/><path d="M120 22L60 140M120 22L200 140" stroke="#43e0c6" stroke-opacity=".35"/></svg></div><div class="b"><span class="rd">U2<i>ENES100</i></span><h3>Over Terrain Vehicle (OTV)</h3><p>Autonomous rover that reads a hidden signal\u2019s duty cycle from a payload pylon and navigates an obstacle arena using overhead vision over Wi-Fi.</p><span class="go">See the mission story →</span></div></a>`+(projects.length?projects.map(p=>`<article class="card"><div class="body"><span class="rd">${esc(p.rd)}</span><h3>${esc(p.t)}</h3><dl><div><dt>Problem: </dt><dd>${esc(p.p)}</dd></div><div><dt>Approach: </dt><dd>${esc(p.a)}</dd></div><div><dt>Result: </dt><dd>${esc(p.r)}</dd></div></dl><a href="${esc(p.link)}">Documentation →</a></div></article>`).join(''):slots.map(([rd,h,p],i)=>`<div class="slot"><span class="rd">${rd} · coming soon</span>${fp(i)}<h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join(''));
 document.getElementById('flow').innerHTML=flow.map(([pin,h,p])=>`<div class="st"><div class="blk"><span class="pin">${pin}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
 document.getElementById('sk').innerHTML=skills.map(([h,l])=>`<div class="sk"><h3>${esc(h)}</h3><ul>${l.map(([n,d])=>`<li tabindex="0" data-d="${esc(d)}">${esc(n)}</li>`).join('')}</ul></div>`).join('');
 const tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
@@ -587,7 +772,7 @@ SK.addEventListener('focusin',e=>{const li=e.target.closest('li');if(li)showTip(
 SK.addEventListener('focusout',hideTip);
 addEventListener('scroll',hideTip,{passive:true});addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
 document.getElementById('yr').textContent=new Date().getFullYear();
-let ticking=false;const shrink=()=>{ticking=false;const p=Math.min(1,Math.max(0,scrollY/340));document.documentElement.style.setProperty('--big',(1-p*p*(3-2*p)).toFixed(3))};
+let ticking=false;const shrink=()=>{ticking=false;const p=Math.min(1,Math.max(0,scrollY/560));document.documentElement.style.setProperty('--big',(1-p*p*(3-2*p)).toFixed(3))};
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(shrink)}},{passive:true});shrink();
 
 /* ---------- Three.js: ESP32-WROOM-32 module on a dev board (units: mm) ---------- */
@@ -958,12 +1143,330 @@ if(window.THREE&&host){
  let vis3=false;const io3=new IntersectionObserver(es=>vis3=es[0].isIntersecting);io3.observe(host);
  const loop=now=>{if(vis3)render(now);requestAnimationFrame(loop)};requestAnimationFrame(loop);
 }}
-/* ---------- in-page routing: home <-> project ---------- */
-{const home=document.getElementById('home'),proj=document.getElementById('proj');
-const route=()=>{const h=location.hash.slice(1),isP=h==='light-switch';
- home.hidden=isP;proj.hidden=!isP;
- document.title=isP?'Occupancy Light Switch · Antoine Pham':'Engineering Portfolio';
- if(isP){scrollTo(0,0);requestAnimationFrame(()=>window.projUpd&&window.projUpd())}
+/* ---------- OTV scroll story (Three.js) ---------- */
+{const host=document.getElementById('otv3d');
+if(window.THREE&&host){
+ const T=THREE,cvs=host.querySelector('canvas');
+ const ren=new T.WebGLRenderer({canvas:cvs,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=T.sRGBEncoding;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
+ const sc=new T.Scene();sc.fog=new T.Fog(0x061712,60,130);
+ const cam=new T.PerspectiveCamera(40,1,.1,400);
+ sc.add(new T.HemisphereLight(0xeafff6,0x10201a,.62));
+ const key=new T.DirectionalLight(0xfff3e2,1.0);key.position.set(-14,40,22);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-26,right:26,top:16,bottom:-16,near:1,far:100});sc.add(key);
+ const rim=new T.DirectionalLight(0x43e0c6,.3);rim.position.set(20,10,-20);sc.add(rim);
+ const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')]};
+ const tex=c=>{const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t};
+ const M=o=>new T.MeshStandardMaterial(o);
+ const add=(o,p)=>{o.castShadow=o.receiveShadow=true;(p||sc).add(o);return o};
+ const box=(w,h,d,m,x,y,z,p)=>{const o=add(new T.Mesh(new T.BoxGeometry(w,h,d),m),p);o.position.set(x,y,z);return o};
+ const cyl=(r,h,m,x,y,z,p,seg=24)=>{const o=add(new T.Mesh(new T.CylinderGeometry(r,r,h,seg),m),p);o.position.set(x,y,z);return o};
+ const V=(x,y,z)=>new T.Vector3(x,y,z);
+ const AX=x=>x*10-20,AZ=y=>10-y*10;
+ const ang=(a,b)=>{let d=a-b;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
+ /* ===== arena (4 x 2 m, 1 unit = 10 cm) ===== */
+ {const [c,g]=mk(2000,1000);const P=m=>m*500;
+  g.fillStyle='#3a3d40';g.fillRect(0,0,2000,1000);
+  for(let i=0;i<900;i++){g.fillStyle=`rgba(255,255,255,${Math.random()*.025})`;g.fillRect(Math.random()*2000,Math.random()*1000,2,2)}
+  g.strokeStyle='#1d1f21';g.lineWidth=9;for(let x=.8;x<4;x+=.8){g.beginPath();g.moveTo(P(x),0);g.lineTo(P(x),1000);g.stroke()}
+  for(const y of [.67,1.33]){g.beginPath();g.moveTo(0,1000-P(y));g.lineTo(2000,1000-P(y));g.stroke()}
+  const sq=(x,y)=>{g.strokeStyle='#ffffff';g.lineWidth=7;g.strokeRect(P(x-.2),1000-P(y+.2),P(.4),P(.4));g.fillStyle='rgba(60,120,255,.35)';g.fillRect(P(x-.2),1000-P(y+.2),P(.4),P(.4))};
+  sq(.55,1.45);sq(.55,.55);
+  g.fillStyle='#2f6fd1';g.fillRect(P(.55)-7,1000-P(1.25),14,P(.5));
+  g.fillStyle='rgba(67,224,198,.10)';g.fillRect(P(3.4),0,P(.6),1000);
+  g.font='bold 46px Arial';g.fillStyle='rgba(255,255,255,.55)';g.fillText('A',P(.55)-14,1000-P(1.45)-90);g.fillText('B',P(.55)-14,1000-P(.55)+120);
+  g.font='600 30px Arial';g.fillStyle='rgba(255,255,255,.35)';g.fillText('LANDING / MISSION',P(.04),40);g.fillText('OBSTACLES',P(1.7),40);g.fillText('OPEN',P(2.95),40);g.fillText('GOAL',P(3.6),40);
+  for(const [x,y] of [[.06,.06],[3.94,.06],[.06,1.94],[3.94,1.94]]){g.fillStyle='#fff';g.fillRect(P(x)-40,1000-P(y)-40,80,80);g.fillStyle='#111';g.fillRect(P(x)-30,1000-P(y)-30,60,60);g.fillStyle='#fff';g.fillRect(P(x)-18,1000-P(y)-18,16,16);g.fillRect(P(x)+4,1000-P(y)+2,14,14)}
+  const fl=new T.Mesh(new T.PlaneGeometry(40,20),M({map:tex(c),roughness:.85}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;sc.add(fl)}
+ const wood=M({color:0x9a7048,roughness:.7});
+ box(41.2,.7,.6,wood,0,.35,10.3);box(41.2,.7,.6,wood,0,.35,-10.3);box(.6,.7,20,wood,20.3,.35,0);box(.6,.7,20,wood,-20.3,.35,0);
+ const white=M({color:0xf1efe9,roughness:.92});
+ const obsB=[];
+ const solid=(x,y)=>{const o=box(2,2.8,5,white,AX(x),1.4,AZ(y));obsB.push({x,y,o});return o};
+ solid(1.5,1.6);solid(2.3,.4);
+ for(let i=0;i<5;i++){const r=add(new T.Mesh(new T.CylinderGeometry(.16,.16,5,12,1,false,0,Math.PI),white));r.rotation.x=Math.PI/2;r.rotation.y=Math.PI/2;r.position.set(AX(1.5)-.8+i*.4,0,AZ(1.0))}
+ /* log (bottom half) and limbo (top half) at x = 3.4 m */
+ {const lg=add(new T.Mesh(new T.CylinderGeometry(.5,.5,10,24,1,false,0,Math.PI),M({color:0x5b3a24,roughness:.6})));lg.rotation.x=Math.PI/2;lg.rotation.y=Math.PI/2;lg.position.set(AX(3.4),0,AZ(.5));
+  const lw=M({color:0x6a4429,roughness:.6});box(.6,1.84,2.2,lw,AX(3.4),.92,AZ(1.11));box(.6,1.84,2.2,lw,AX(3.4),.92,AZ(1.89));
+  const rod=cyl(.125,10,M({color:0x4a2e1a,roughness:.5}),AX(3.4),1.97,AZ(1.5));rod.rotation.x=Math.PI/2}
+ /* data pylon at A */
+ const PY={x:.55,y:1.45};const pyl=new T.Group();pyl.position.set(AX(PY.x),0,AZ(PY.y));sc.add(pyl);
+ const blk=M({color:0x151719,roughness:.55}),alu=M({color:0xc9ced4,metalness:.9,roughness:.32,side:T.DoubleSide});
+ const pylWall=new T.MeshStandardMaterial({color:0x151719,roughness:.55,side:T.DoubleSide,transparent:true,opacity:1});add(new T.Mesh(new T.CylinderGeometry(.476,.476,1.36,40,1,true),pylWall),pyl).position.y=.68;
+ add(new T.Mesh(new T.CylinderGeometry(.381,.381,1.2,40,1,true),alu),pyl).position.y=.76;
+ {const rg=new T.Mesh(new T.RingGeometry(.381,.476,40),blk);rg.rotation.x=-Math.PI/2;rg.position.y=1.361;pyl.add(rg)}
+ cyl(.38,.04,blk,0,.18,0,pyl,32);
+ const padG=new T.MeshStandardMaterial({color:0xd8dde2,metalness:.9,roughness:.25,emissive:0x000000,side:T.DoubleSide}),padS=padG.clone();
+ const pad=(yTop,mat)=>{const m=new T.Mesh(new T.CylinderGeometry(.372,.372,.25,24,1,true,Math.PI*.85,Math.PI*.3),mat);m.position.y=yTop-.125;pyl.add(m)};
+ pad(1.36-.07,padG);pad(1.36-.46,padS);
+ const puck=cyl(.25,.13,M({color:0x8fb3ff,roughness:.5}),0,.265,0,pyl,28);
+ {const [c,g]=mk(128,160);g.fillStyle='#0b0b0b';g.fillRect(0,0,128,160);g.strokeStyle='#ff3b2f';g.lineWidth=14;g.lineCap='round';g.beginPath();g.moveTo(30,30);g.lineTo(98,30);g.lineTo(60,132);g.stroke();
+  const d=new T.Mesh(new T.PlaneGeometry(.2,.25),new T.MeshBasicMaterial({map:tex(c)}));d.position.set(-.48,.2,0);d.rotation.y=-Math.PI/2;pyl.add(d)}
+ /* overhead vision gantry + camera + Wi-Fi router */
+ const alum=M({color:0xc5cbd1,metalness:.8,roughness:.35});
+ box(.4,26,.4,alum,AX(2.0),13,-12);box(.4,.4,12.4,alum,AX(2.0),26,-6);box(.3,.3,5,alum,AX(2.0),23.5,-10.2).rotation.x=.9;
+ box(.8,.6,.8,M({color:0x111111}),AX(2.0),25.5,0);const lens=cyl(.2,.3,M({color:0x0a0a0a,metalness:.6,roughness:.2}),AX(2.0),25.05,0,null,16);
+ const router=box(1.4,.3,.9,M({color:0x111111}),AX(2.0)+1,26.35,-9);for(const dx of [-.5,.5])box(.08,1.2,.08,M({color:0x111111}),AX(2.0)+1+dx,27,-9.3);
+ const camP=V(AX(2.0),25,0);
+ const coneG=new T.BufferGeometry().setFromPoints([camP,V(-20,0,10),camP,V(20,0,10),camP,V(20,0,-10),camP,V(-20,0,-10)]);
+ const coneL=new T.LineSegments(coneG,new T.LineBasicMaterial({color:0x43e0c6,transparent:true,opacity:0}));sc.add(coneL);
+ /* ===== OTV model (origin = turning point between drive wheels, +x = probe end) ===== */
+ const otv=new T.Group();sc.add(otv);const bod=new T.Group();bod.position.x=-.9;otv.add(bod);
+ const ply=M({color:0xd8b98b,roughness:.75});
+ box(3.2,.12,2.6,ply,0,.86,0,bod);
+ const rub=M({color:0x161616,roughness:.8}),band=M({color:0xe8dcc0,roughness:.6}),rimM=M({color:0x2a2a2a,roughness:.4,metalness:.3});
+ const wheels=[];
+ const rwheel=(x,z)=>{const g=new T.Group();g.position.set(x,.55,z);bod.add(g);const w=add(new T.Mesh(new T.CylinderGeometry(.55,.55,.38,28),rub),g);w.rotation.x=Math.PI/2;const r=add(new T.Mesh(new T.CylinderGeometry(.34,.34,.4,6),rimM),g);r.rotation.x=Math.PI/2;
+  for(const dz of [-.1,0,.1]){const b=add(new T.Mesh(new T.TorusGeometry(.56,.025,6,32),band),g);b.position.z=dz}wheels.push({g,r:.55});return g};
+ rwheel(.9,1.55);rwheel(.9,-1.55);
+ const omni=(x,z)=>{const g=new T.Group();g.position.set(x,.45,z);bod.add(g);const h=add(new T.Mesh(new T.CylinderGeometry(.3,.3,.3,16),M({color:0x1b1b1b})),g);h.rotation.x=Math.PI/2;
+  for(let i=0;i<10;i++){const a=i/10*Math.PI*2;const rl=add(new T.Mesh(new T.CylinderGeometry(.09,.09,.22,10),M({color:0x9a9a96,roughness:.7})),g);rl.position.set(Math.cos(a)*.37,Math.sin(a)*.37,0);rl.rotation.z=a}wheels.push({g,r:.45});return g};
+ omni(-1.3,1.45);omni(-1.3,-1.45);
+ for(const z of [1.1,-1.1]){box(.5,.42,.5,M({color:0xf2f2f2,roughness:.6}),.9,.62,z*.95,bod);const m=cyl(.2,.55,M({color:0xb9bec3,metalness:.85,roughness:.3}),.9,.55,z,bod,16);m.rotation.x=Math.PI/2}
+ /* deck electronics */
+ const bat=box(1.4,.55,.8,M({color:0x8d9196,roughness:.8}),-.75,1.2,-.55,bod);
+ box(.18,.12,.3,M({color:0xf5f5f0}),-.02,1.0,-.7,bod);
+ const ks=box(.28,.16,.2,M({color:0x111111}),-1.3,1.0,.55,bod);box(.12,.08,.16,M({color:0xd9473b}),-1.3,1.11,.55,bod);
+ const ard=new T.Group();ard.position.set(-.75,.93,.55);bod.add(ard);
+ {const [c,g]=mk(276,212);g.fillStyle='#14829a';g.fillRect(0,0,276,212);g.fillStyle='#e8f6f8';g.font='bold 22px Arial';g.fillText('UNO R4 WiFi',70,190);g.fillStyle='#ff3b2f';for(let i=0;i<12;i++)for(let j=0;j<8;j++)if((i*7+j*3)%5<2)g.fillRect(120+i*9,60+j*9,5,5);
+  const b=new T.Mesh(new T.BoxGeometry(.69,.04,.53),[M({color:0x14829a}),M({color:0x14829a}),M({map:tex(c)}),M({color:0x14829a}),M({color:0x14829a}),M({color:0x14829a})]);add(b,ard)}
+ box(.5,.08,.06,M({color:0x111111}),.05,.06,-.24,ard);box(.5,.08,.06,M({color:0x111111}),.05,.06,.24,ard);box(.15,.1,.12,M({color:0xc9ced4,metalness:.9}),-.33,.07,.1,ard);box(.22,.04,.16,M({color:0xc9ced4,metalness:.9,roughness:.25}),.2,.04,0,ard);
+ box(.83,.1,.55,M({color:0xf1f0ea,roughness:.6}),.05,.97,.7,bod);
+ const l298=new T.Group();l298.position.set(.55,.93,-.55);bod.add(l298);box(.43,.04,.43,M({color:0xc9302c}),0,0,0,l298);
+ for(let i=0;i<6;i++)box(.04,.3,.26,M({color:0x111111,metalness:.4}),-.1+i*.05,.17,0,l298);for(const x of [-.17,.17])box(.1,.1,.12,M({color:0x1e63d6}),x,.07,.17,l298);
+ const sonar=new T.Group();sonar.position.set(1.66,.62,.0);bod.add(sonar);box(.06,.22,.46,M({color:0x1e4fb0}),0,0,0,sonar);for(const z of [-.12,.12]){const t=cyl(.09,.12,M({color:0xc9ced4,metalness:.8,roughness:.35}),.08,0,z,sonar,16);t.rotation.z=Math.PI/2}
+ /* green probe tower + linear actuator + contact fingers */
+ const grn=M({color:0x22a34a,roughness:.55});
+ box(.36,2.3,.36,grn,1.15,2.0,0,bod);box(.95,.18,.34,grn,1.52,3.15,0,bod);box(.2,.5,.3,grn,1.3,2.85,0,bod).rotation.z=.6;
+ box(.26,.55,.22,M({color:0x121212}),1.9,3.5,0,bod);
+ const tube=cyl(.1,1.5,M({color:0xd3d7db,metalness:.9,roughness:.25}),1.9,2.3,0,bod,16);
+ const rodG=new T.Group();rodG.position.set(1.9,2.1,0);bod.add(rodG);
+ cyl(.045,1.2,M({color:0xe6e9ec,metalness:.95,roughness:.2}),0,.6,0,rodG,12);
+ const tip=new T.Group();rodG.add(tip);box(.2,.14,.2,M({color:0x2f6fd1,roughness:.7}),0,0,0,tip);
+ const steel=M({color:0xd6dbe0,metalness:.95,roughness:.22});
+ for(const [s,yy] of [[1,-.06],[-1,-.3]]){const f=add(new T.Mesh(new T.TorusGeometry(.12,.025,6,16,Math.PI*1.4),steel),tip);f.position.set(s*.12,yy,0);f.rotation.y=Math.PI/2}
+ const putty=add(new T.Mesh(new T.SphereGeometry(.15,16,12),M({color:0x4a9be0,roughness:.9})),tip);putty.scale.set(1,.65,1);putty.position.y=-.42;
+ /* ArUco marker on two sticks */
+ for(const z of [-.16,.16])box(1.8,.04,.12,M({color:0xe2c79a}),.3,3.27,z,bod);
+ {const [c,g]=mk(240,240);g.fillStyle='#fff';g.fillRect(0,0,240,240);g.fillStyle='#111';g.fillRect(30,30,180,180);g.fillStyle='#fff';const cells=[[1,0],[2,0],[1,1],[3,1],[0,2],[2,2],[3,2],[1,3]];cells.forEach(([i,j])=>g.fillRect(66+i*27,66+j*27,27,27));
+  const mk2=new T.Mesh(new T.PlaneGeometry(1.0,1.0),M({map:tex(c),roughness:.6}));mk2.rotation.x=-Math.PI/2;mk2.position.set(.1,3.3,0);bod.add(mk2)}
+ /* wires on deck */
+ const wire=(pts,col,r=.03)=>{const cv=new T.CatmullRomCurve3(pts.map(p=>V(...p)));add(new T.Mesh(new T.TubeGeometry(cv,40,r,6,false),M({color:col,roughness:.5})),bod);return cv};
+ const wBat=wire([[-.05,1.0,-.7],[-.6,1.25,.05],[-1.3,1.12,.45]],0xe53935,.035);
+ const wSw=wire([[-1.3,1.12,.62],[-.6,1.3,0],[.0,1.25,-.5],[.45,1.0,-.42]],0xe53935,.035);
+ const wM1=wire([[.6,1.0,-.38],[.9,1.05,-.1],[.95,.9,.9],[.9,.75,1.1]],0xff7a1a,.03);
+ const wM2=wire([[.6,1.0,-.72],[.85,1.0,-.9],[.9,.75,-1.1]],0xff7a1a,.03);
+ const wCtl=wire([[-.45,1.0,.35],[0,1.25,.0],[.45,1.05,-.35]],0x43e0c6,.025);
+ wire([[-.42,1.0,.42],[.6,1.15,.3],[1.4,.95,.1],[1.62,.65,.05]],0xfdd835,.025);
+ const wPr=wire([[-.4,1.0,.6],[.3,1.2,.4],[.95,1.4,.2],[1.0,3.0,.17],[1.8,3.3,.05]],0x9c6bff,.025);
+ /* pivot marker */
+ const piv=new T.Mesh(new T.RingGeometry(.18,.3,32),new T.MeshBasicMaterial({color:0x43e0c6,transparent:true,opacity:0,side:T.DoubleSide}));piv.rotation.x=-Math.PI/2;piv.position.y=.03;otv.add(piv);
+ const pivDot=new T.Mesh(new T.SphereGeometry(.12,12,12),new T.MeshBasicMaterial({color:0x43e0c6,transparent:true,opacity:0}));pivDot.position.y=.15;otv.add(pivDot);
+ /* power-flow particles (local to body) */
+ const flows=[[wBat,0xffb347],[wSw,0xffb347],[wM1,0xff7a1a],[wM2,0xff7a1a],[wCtl,0x43e0c6]].map(([c,col],j)=>{const ps=[];for(let i=0;i<3;i++){const m=new T.Mesh(new T.SphereGeometry(.06,8,8),new T.MeshBasicMaterial({color:col}));m.visible=false;bod.add(m);ps.push(m)}return {c,ps,o:j*.17}});
+ const probeFlow={c:wPr,ps:[0,1,2].map(()=>{const m=new T.Mesh(new T.SphereGeometry(.06,8,8),new T.MeshBasicMaterial({color:0xffd27a}));m.visible=false;bod.add(m);return m})};
+ /* ultrasonic ping cone */
+ const pingM=new T.MeshBasicMaterial({color:0x43e0c6,transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false});
+ const ping=new T.Mesh(new T.ConeGeometry(1,1,24,1,true),pingM);ping.rotation.z=Math.PI/2;sonar.add(ping);
+ const hitBox=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(2.1,2.9,5.1)),new T.LineBasicMaterial({color:0xff3b2f,transparent:true,opacity:0}));sc.add(hitBox);
+ /* Wi-Fi packets from router to OTV */
+ const pk=[0,1,2,3].map(()=>{const m=new T.Mesh(new T.SphereGeometry(.22,10,10),new T.MeshBasicMaterial({color:0x43e0c6,transparent:true,opacity:0}));sc.add(m);return m});
+ const goalGlow=new T.Mesh(new T.PlaneGeometry(6,20),new T.MeshBasicMaterial({color:0x43e0c6,transparent:true,opacity:0,depthWrite:false}));goalGlow.rotation.x=-Math.PI/2;goalGlow.position.set(AX(3.7),.02,0);sc.add(goalGlow);
+ /* ===== mission timeline (poses in arena metres) ===== */
+ let P={x:.55,y:.55,th:Math.PI/2};const seg=[];
+ const push=(s,d,type,to,ex={})=>{const from={...P};if(to.th!==undefined)to.th=from.th+ang(to.th,from.th);seg.push({s,d,type,from,to:{...from,...to},ex});Object.assign(P,to)};
+ const hold=(s,d,ex)=>push(s,d,'hold',{},ex),spinTo=(s,d,th,ex)=>push(s,d,'spin',{th},ex),drv=(s,d,x,y,ex)=>push(s,d,'drive',{x,y},ex);
+ hold(0,1);hold(1,1);hold(2,1);hold(3,1);
+ drv(4,1,P.x+.2*Math.cos(P.th),P.y+.2*Math.sin(P.th));drv(4,1,.55,.55);spinTo(4,1,Math.PI/2+.87);hold(4,1.2,{calib:1});
+ spinTo(5,1.4,Math.PI/2);drv(5,2.2,.55,1.35);hold(5,.4);
+ hold(6,1,{probe:1});
+ drv(7,.3,.55,1.31);spinTo(7,.7,0);drv(7,.6,.9,1.31);spinTo(7,.6,Math.PI/2);drv(7,.5,.9,1.6);spinTo(7,.6,0);drv(7,.4,1.1,1.6);hold(7,.9,{ping:'blocked',ob:0});spinTo(7,.6,-Math.PI/2);drv(7,.8,1.1,1.0);spinTo(7,.6,0);hold(7,.7,{ping:'clear'});drv(7,1.6,1.98,1.0,{rumble:1});hold(7,.5,{ping:'clear'});drv(7,1.4,2.9,1.0);
+ spinTo(8,.6,-Math.PI/2);drv(8,.8,2.9,.5);spinTo(8,.6,0);drv(8,1.8,3.8,.5,{log:1});hold(8,.8,{done:1});
+ const NS=9;let distAcc=0;seg.forEach(sg=>{sg.d0=distAcc;if(sg.type==='drive')distAcc+=Math.hypot(sg.to.x-sg.from.x,sg.to.y-sg.from.y)});
+ const ez=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+ const evalPose=(i,p)=>{const L=seg.filter(s=>s.s===i);const W=L.reduce((a,s)=>a+s.d,0);let acc=0;
+  for(const s of L){const e=(acc+s.d)/W;if(p<=e||s===L[L.length-1]){const q=Math.max(0,Math.min(1,(p-acc/W)/(s.d/W)));const k=ez(q);const f=s.from,t=s.to;
+    return {x:f.x+(t.x-f.x)*k,y:f.y+(t.y-f.y)*k,th:f.th+(t.th-f.th)*k,q,s,dist:s.d0+(s.type==='drive'?Math.hypot(t.x-f.x,t.y-f.y)*k:0),spin:s.type==='spin'?(t.th-f.th)*k:0}}acc+=s.d}};
+ /* ===== HUD ===== */
+ const $=id=>document.getElementById(id);
+ const scope=$('oscope'),scv=$('oscv'),sctx=scv.getContext('2d'),scR=$('oscR');const DUTY=70;
+ const drawScope=q=>{const w=scv.clientWidth,h=scv.clientHeight;const dpr=Math.min(devicePixelRatio,2);if(scv.width!==w*dpr){scv.width=w*dpr;scv.height=h*dpr}const g=sctx;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+  g.strokeStyle='#ffffff14';g.lineWidth=1;for(let i=0;i<=10;i++){g.beginPath();g.moveTo(i*w/10,0);g.lineTo(i*w/10,h);g.stroke()}
+  const hiY=h*.18,loY=h*.72,per=w/2;g.strokeStyle='#ffd27a';g.lineWidth=2;g.beginPath();g.moveTo(0,loY);
+  for(let k=0;k<2;k++){const x0=k*per;g.lineTo(x0,loY);g.lineTo(x0,hiY);g.lineTo(x0+per*DUTY/100,hiY);g.lineTo(x0+per*DUTY/100,loY);g.lineTo(x0+per,loY)}g.stroke();
+  const n=Math.round(Math.max(0,Math.min(1,(q-.15)/.42))*100);let hi=0;
+  for(let i=0;i<n;i++){const x=(i+.5)*per/100;const H=i<DUTY;if(H)hi++;g.fillStyle=H?'#43e0c6':'#ff6b5b';g.fillRect(x-1,H?hiY-7:loY+4,2,3)}
+  if(n>0&&n<100){const x=n*per/100;g.strokeStyle='#43e0c6';g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}
+  g.fillStyle='#8fb0a3';g.font='11px IBM Plex Mono,monospace';g.fillText('10 ms window',per/2-38,h-4);
+  scR.innerHTML=n<100?`samples <b>${n}</b>/100 · high <b>${hi}</b>`:`duty <b>${hi}%</b> → Enes100.mission(CYCLE, <b>${hi}</b>)`};
+ const tS=$('tS'),tX=$('tX'),tY=$('tY'),tT=$('tT'),tW=$('tW'),chap=$('ochap'),lbi=$('olbi');
+ const stageName=['standby','standby','standby','vision link','calibrate','0 · to pylon','1 · mission','2 · obstacles','3 · log → goal'];
+ /* part labels for "Meet the OTV" and power steps */
+ const labels=[
+  ['Arduino Uno R4 WiFi',V(-.75,1.25,.55),'The controller: runs navigation, reads sensors and talks to mission control over its built-in Wi-Fi module.'],
+  ['L298N H-bridge',V(.55,1.35,-.55),'Dual H-bridge that switches battery power to both drive motors, controlled by one PWM pin and one direction pin per motor.'],
+  ['Battery + kill switch',V(-1.0,1.7,0),'Rechargeable pack behind a mechanical kill switch and a Tamiya connector, as the safety rules require.'],
+  ['Drive gearmotors',V(.9,1.25,1.55),'Two DC gearmotors on the rubber wheels at the probe end. The turning point sits between them.'],
+  ['Omni wheels',V(-1.3,1.1,-1.45),'Passive omni wheels at the back roll sideways, so the OTV spins cleanly on the spot.'],
+  ['HC-SR04 ultrasonic',V(1.75,.95,0),'Front-facing distance sensor (D12 trigger, D13 echo) that checks each lane for obstacles.'],
+  ['Linear actuator + probe',V(1.9,3.95,0),'Mounted on a forward-facing arm in the middle of the OTV. It lowers spring-steel contacts onto the pylon\u2019s ground and signal pads, and putty on the tip lifts the puck out.'],
+  ['ArUco marker',V(.1,3.55,0),'4×4 marker read by the overhead camera to get the OTV’s x, y and heading.']].map(([n,p,d])=>{const b=document.createElement('button');b.type='button';b.className='olab';b.textContent=n;host.append(b);
+   const L={n,p,d,b};b.onclick=()=>{document.querySelectorAll('.olab.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');lbi.style.display='block';lbi.innerHTML='';const bb=document.createElement('b');bb.textContent=n;lbi.append(bb,document.createTextNode(d))};return L});
+ const NSV='http://www.w3.org/2000/svg',lsvg=document.createElementNS(NSV,'svg');lsvg.setAttribute('class','olines');lsvg.setAttribute('aria-hidden','true');
+ lsvg.innerHTML='<defs><marker id="olarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#43e0c6"/></marker></defs>';host.append(lsvg);
+ labels.forEach(L=>{L.ln=document.createElementNS(NSV,'path');L.ln.setAttribute('fill','none');L.ln.setAttribute('stroke','#43e0c6');L.ln.setAttribute('stroke-width','1.2');L.ln.setAttribute('stroke-opacity','.85');L.ln.setAttribute('marker-end','url(#olarr)');
+  L.dot=document.createElementNS(NSV,'circle');L.dot.setAttribute('r','3');L.dot.setAttribute('fill','none');L.dot.setAttribute('stroke','#ffd27a');L.dot.setAttribute('stroke-width','1.4');lsvg.append(L.ln,L.dot);L.sx=null});
+ const prg=document.getElementById('oprg');let gS=null;
+ /* ===== scroll → (step, progress) ===== */
+ const steps=[...document.querySelectorAll('#osteps .ost')];let SI=0,SP=0;
+ const readScroll=()=>{const line=innerHeight*.55;let i=0,p=0;for(let k=0;k<steps.length;k++){const r=steps[k].getBoundingClientRect();if(r.top<=line){i=k;p=Math.min(1,(line-r.top)/r.height)}}SI=i;SP=p;steps.forEach((s,k)=>s.classList.toggle('on',k===i))};
+ addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',readScroll);
+ /* ===== camera rig ===== */
+ const camPos=V(-6,34,30),camTgt=V(0,0,0),tmp=V(0,0,0),tmp2=V(0,0,0);
+ const want=(i,p,o,t)=>{const ox=o.position.x,oz=o.position.z;
+  switch(i){
+   case 0:return [V(-4+8*p,25,23),V(0,0,1)];
+   case 1:{const a=.6+p*2.4;return [V(ox+Math.cos(a)*8,4.5,oz+Math.sin(a)*8),V(ox,1.8,oz)]}
+   case 2:return [V(ox+3.5,7.5,oz+5.5),V(ox,1.1,oz)];
+   case 3:return [V(ox+16,20,oz+22),V(ox+6,6,oz-2)];
+   case 4:return [V(ox+.5,13,oz+7),V(ox,0,oz)];
+   case 5:return [V(ox-7,9,oz+9),V(ox+1,1,oz-1)];
+   case 6:return [V(AX(PY.x)+4.6,2.7,AZ(PY.y)-2.2),V(AX(PY.x)-.1,1.0,AZ(PY.y)+.2)];
+   case 7:return [V(ox-5,15,oz+15),V(ox+4,0,oz)];
+   default:return t>.9?[V(10,22,22),V(8,0,0)]:[V(ox-7,9,oz+10),V(ox+3,.5,oz)]}};
+ let last=performance.now(),seeded=false;
+ const frame=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+  const G=SI+SP;if(gS===null)gS=G;gS+=(G-gS)*(1-Math.exp(-dt*3.2));if(Math.abs(G-gS)<1e-4)gS=G;
+  const i=Math.min(NS-1,Math.floor(gS)),p=Math.min(1,gS-i);prg.style.width=(gS/NS*100).toFixed(2)+'%';
+  const pose=evalPose(i,p);const ex=pose.s.ex||{};
+  /* place OTV */
+  otv.position.set(AX(pose.x),0,AZ(pose.y));otv.rotation.set(0,pose.th,0);
+  let lift=0,pitch=0;
+  if(ex.rumble&&pose.x>1.38&&pose.x<1.62){lift=Math.abs(Math.sin(pose.x*80))*.18;pitch=Math.sin(pose.x*80)*.03}
+  if(ex.log){const dx=(pose.x-3.4)*10;if(Math.abs(dx)<1.6){lift=Math.max(0,.5*Math.cos(dx/1.6*Math.PI/2));pitch=-Math.sin(dx/1.6*Math.PI)*.12}}
+  otv.position.y=lift;otv.rotation.z=pitch;
+  wheels.forEach((w,k)=>{const side=w.g.position.z>0?1:-1;w.g.rotation.z=-(pose.dist*10)/w.r+side*pose.spin*1.6/w.r});
+  /* calibration visuals */
+  const cal=i===4,cv=cal?Math.min(1,pose.s.ex.calib?pose.q*1.5:0):0;piv.material.opacity=cal?.35+.5*cv:0;pivDot.material.opacity=cal?.9:0;piv.scale.setScalar(1+.3*Math.sin(t*4));
+  /* probe */
+  let lower=0,contact=false,grab=i>6;if(i===6){const q=pose.q;lower=q<.15?.78*ez(q/.15):q<.6?.78:q<.72?.78+.22*ez((q-.6)/.12):q<.78?1:1-ez((q-.78)/.22);contact=q>=.15&&q<.6;grab=q>=.76}
+  rodG.position.y=2.1-1.65*lower;
+  if(grab&&puck.parent!==tip){tip.add(puck);puck.position.set(0,-.52,0)}else if(!grab&&puck.parent!==pyl){pyl.add(puck);puck.position.set(0,.265,0)}
+  padG.emissive.setHex(contact?0x1a6b5f:0);padS.emissive.setHex(contact?0x7a5a10:0);padG.emissiveIntensity=padS.emissiveIntensity=contact?1+.5*Math.sin(t*20):0;
+  pylWall.opacity+=((i===6?.22:1)-pylWall.opacity)*.12;pylWall.depthWrite=pylWall.opacity>.9;
+  scope.classList.toggle('on',i===6);if(i===6)drawScope(pose.q);
+  probeFlow.ps.forEach((m,k)=>{m.visible=contact;if(contact)m.position.copy(probeFlow.c.getPointAt(1-((t*.6+k/3)%1)))});
+  /* power flow */
+  const pw=i===2;flows.forEach(f=>f.ps.forEach((m,k)=>{m.visible=pw;if(pw)m.position.copy(f.c.getPointAt((t*.45+f.o+k/3)%1))}));
+  /* vision cone + wifi */
+  const vis=i===3||i===0;coneL.material.opacity+=((vis?.55:0)-coneL.material.opacity)*.1;
+  const wifiOn=i>=3&&!(i===8&&ex.done&&pose.q>.6);
+  pk.forEach((m,k)=>{const f=(t*.55+k/4)%1;tmp.copy(router.position);tmp2.set(otv.position.x,3.6,otv.position.z);m.position.lerpVectors(tmp,tmp2,f);m.material.opacity=wifiOn&&i>=3?(i===3?.9:.35)*(1-f*.3):0});
+  /* ultrasonic ping */
+  let po=0;if(ex.ping){const q=(t*1.6)%1;ping.scale.set(.6+q*3,6*q+.3,.6+q*3);ping.position.x=.15+(6*q+.3)/2;po=(1-q)*.35}
+  pingM.opacity=po;pingM.color.setHex(ex.ping==='blocked'?0xff6b5b:0x43e0c6);
+  if(ex.ping==='blocked'){const o=obsB[ex.ob].o;hitBox.position.copy(o.position);hitBox.material.opacity=.6+.4*Math.sin(t*8)}else hitBox.material.opacity=0;
+  goalGlow.material.opacity=(i===8&&ex.done)?.18+.1*Math.sin(t*3):0;
+  /* labels */
+  const showL=i===1||i===2;const w=host.clientWidth,h=host.clientHeight;lsvg.style.opacity=showL?1:0;
+  if(showL){tmp.set(0,1.6,0);bod.localToWorld(tmp);tmp.project(cam);const cx=(tmp.x*.5+.5)*w,cy=(-tmp.y*.5+.5)*h;const R=Math.min(w,h)*(w<600?.2:.25);
+   const Q=labels.map(L=>{tmp.copy(L.p);bod.localToWorld(tmp);tmp.project(cam);const px=(tmp.x*.5+.5)*w,py=(-tmp.y*.5+.5)*h;let dx=px-cx,dy=py-cy;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;
+    return {L,px,py,x:px+dx*R,y:py+dy*R*.75,bw:L.b.offsetWidth||120,bh:L.b.offsetHeight||24,ok:tmp.z<1}});
+   const top=w<600?52:46,clampQ=q=>{q.x=Math.max(q.bw/2+6,Math.min(w-q.bw/2-6,q.x));q.y=Math.max(q.bh/2+top,Math.min(h-q.bh/2-10,q.y))};
+   for(let it=0;it<24;it++){for(let a=0;a<Q.length;a++)for(let b=a+1;b<Q.length;b++){const A=Q[a],B=Q[b];const ox=(A.bw+B.bw)/2+8-Math.abs(A.x-B.x),oy=(A.bh+B.bh)/2+6-Math.abs(A.y-B.y);
+    if(ox>0&&oy>0){if(oy<=ox||it%3===2&&ox<oy*3){const sg=A.y<=B.y?-1:1;A.y+=sg*oy/2;B.y-=sg*oy/2}else{const sg=A.x<=B.x?-1:1;A.x+=sg*ox/2;B.x-=sg*ox/2}}}Q.forEach(clampQ)}
+   Q.forEach(q=>{const L=q.L;
+    if(L.sx===null){L.sx=q.x;L.sy=q.y}else{L.sx+=(q.x-L.sx)*.22;L.sy+=(q.y-L.sy)*.22}
+    L.b.classList.toggle('on',q.ok);L.b.style.transform=`translate(${L.sx.toFixed(1)}px,${L.sy.toFixed(1)}px) translate(-50%,-50%)`;
+    const ax=Math.max(L.sx-q.bw/2,Math.min(L.sx+q.bw/2,q.px)),ay=Math.max(L.sy-q.bh/2,Math.min(L.sy+q.bh/2,q.py));
+    const ll=Math.hypot(q.px-ax,q.py-ay)||1,ex2=q.px-(q.px-ax)/ll*5,ey2=q.py-(q.py-ay)/ll*5;L.ln.setAttribute('d',`M${ax.toFixed(1)} ${ay.toFixed(1)}L${ex2.toFixed(1)} ${ey2.toFixed(1)}`);L.ln.style.display=q.ok?'':'none';
+    L.dot.setAttribute('cx',q.px.toFixed(1));L.dot.setAttribute('cy',q.py.toFixed(1));L.dot.style.display=q.ok?'':'none'})}
+  else labels.forEach(L=>{L.b.classList.remove('on');L.sx=null});
+  if(!showL){lbi.style.display='none';document.querySelectorAll('.olab.sel').forEach(x=>x.classList.remove('sel'))}
+  /* telemetry */
+  tS.textContent=ex.done?'4 · done':stageName[i];tX.textContent=pose.x.toFixed(2);tY.textContent=pose.y.toFixed(2);tT.textContent=ang(pose.th,0).toFixed(2).replace('-','−');
+  tW.textContent=i<3?'idle':(i===6&&pose.q>.58?'TX duty 70%':(ex.done?'done':'x, y, θ'));chap.textContent=`${i+1} / ${NS}`;
+  /* camera */
+  const [wp,wt]=want(i,p,otv,pose.q);if(host.clientWidth<600&&(i===1||i===2))wp.sub(wt).multiplyScalar(1.5).add(wt);const k=seeded?1-Math.exp(-dt*2.6):1;seeded=true;camPos.lerp(wp,k);camTgt.lerp(wt,k);cam.position.copy(camPos);cam.lookAt(camTgt);
+  ren.render(sc,cam)};
+ const fit=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?56:40;cam.updateProjectionMatrix()};
+ const roO=new ResizeObserver(fit);roO.observe(host);
+ let visO=false;const ioO=new IntersectionObserver(es=>visO=es[0].isIntersecting);ioO.observe(host);
+ const loop=now=>{if(visO)frame(now);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ window.otvUpd=()=>{readScroll();fit()};window.otvUpd2=()=>{window.otvUpd();window.elecUpd&&window.elecUpd()};readScroll();
+}}
+
+/* ---------- interactive electrical section ---------- */
+{const sv=document.getElementById('esvg'),info=document.getElementById('einfo');
+if(sv&&info){
+ const D={BAT:['Battery pack','Rechargeable pack (no lithium or lead-acid, per the rules) on a Tamiya connector. It must run every system at full power for at least 10 minutes.'],
+ KS:['Mechanical kill switch','A rocker switch that physically breaks the battery circuit, required by the safety rules whenever the pack is connected.'],
+ HB:['L298N dual H-bridge','Switches battery power to the two gearmotors. Each side takes a PWM speed input and a direction input from the Arduino; with both inputs HIGH the bridge brakes the motor.'],
+ M1:['Motor 1 · drive wheel','DC gearmotor on a rubber wheel at the probe end. Its speed is trimmed (130 of 255) when driving straight to match the stronger motor.'],
+ M2:['Motor 2 · drive wheel','DC gearmotor on the other rubber wheel. Spinning the two motors in opposite directions turns the OTV on the spot about the point between them.'],
+ MCU:['Arduino Uno R4 WiFi','Runs calibration, navigation and the duty-cycle reader. Receives x, y and θ from mission control over Wi-Fi, drives the H-bridge, pings the ultrasonic sensor and samples the probe.'],
+ US:['HC-SR04 ultrasonic','D12 sends a 10 µs trigger; D13 times the echo. Two readings under 0.6 m in a row mark a lane as blocked.'],
+ PR:['Pylon probe','Spring-steel contacts touch the pylon’s ground and signal pads. The signal goes to an input sampled every 100 µs by a hardware timer interrupt.'],
+ VIS:['Overhead vision system','A camera above the arena tracks the ArUco marker and sends the OTV’s position and heading over Wi-Fi. Mission results go back the same way as single final messages.'],
+ LA:['Linear actuator','Lowers the probe onto the pads to read the signal, then presses putty on its tip onto the puck to lift it out.']};
+ const ws=[...sv.querySelectorAll('.ew')],bs=[...sv.querySelectorAll('.eb')];let pin=null;
+ const show=c=>{sv.classList.add('focus');ws.forEach(w=>w.classList.toggle('on',w.dataset.k.split(' ').includes(c)));const rel=new Set([c]);ws.filter(w=>w.classList.contains('on')).forEach(w=>w.dataset.k.split(' ').forEach(x=>rel.add(x)));bs.forEach(b=>b.classList.toggle('on',rel.has(b.dataset.c)));
+  info.innerHTML='';const b=document.createElement('b');b.textContent=D[c][0];const p=document.createElement('p');p.textContent=D[c][1];info.append(b,p)};
+ const clear=()=>{if(pin)return show(pin);sv.classList.remove('focus');ws.forEach(w=>w.classList.remove('on'));bs.forEach(b=>b.classList.remove('on'))};
+ bs.forEach(g=>{const c=g.dataset.c;g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(c)});g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')clear()});
+  g.addEventListener('click',()=>{pin=pin===c?null:c;if(pin)show(c);else{sv.classList.remove('focus');clear()}});g.addEventListener('focus',()=>show(c));g.addEventListener('blur',clear);
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new Event('click'))}})});
+}
+ const fitC=c=>{const d=Math.min(devicePixelRatio,2),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return [g,w,h]};
+ const grid=(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#ffffff10';for(let i=1;i<10;i++){g.beginPath();g.moveTo(i*w/10,0);g.lineTo(i*w/10,h);g.stroke()}};
+ const label=(g,t,x,y,c='#8fb0a3')=>{g.fillStyle=c;g.font='11px IBM Plex Mono,monospace';g.fillText(t,x,y)};
+ /* motor widget */
+ const spd=document.getElementById('ewSpd'),mc=document.getElementById('ewMc');let wAng=0,cmd=150;
+ const drawM=()=>{cmd=+spd.value;const dirH=cmd<0,pwm=cmd>=0?cmd:255+cmd,run=Math.abs(cmd)/255;
+  document.getElementById('ewSpdO').textContent=cmd;document.getElementById('ewDir').textContent=dirH?'HIGH':'LOW';document.getElementById('ewPwm').textContent=pwm;
+  document.getElementById('ewBr').textContent=cmd===0?'brake':(dirH?'rev ':'fwd ')+Math.round(run*100)+'%';
+  document.getElementById('ewMt').innerHTML=cmd===0?'Both inputs LOW: the motor is held stopped.':(dirH?`Reverse: drives <b>${Math.round(run*100)}%</b> of each cycle, brakes the rest (both pins HIGH).`:`Forward: drives <b>${Math.round(run*100)}%</b> of each cycle at full battery voltage.`);
+  const [g,w,h]=fitC(mc);grid(g,w,h);const per=w/3,r1=[16,48],r2=[70,102];
+  const trace=(y0,y1,fn,col)=>{g.strokeStyle=col;g.lineWidth=2;g.beginPath();for(let x=0;x<=w;x++){const y=fn(x)?y0:y1;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()};
+  trace(r1[0],r1[1],x=>((x%per)/per)<pwm/255,'#ffd27a');trace(r2[0],r2[1],()=>dirH,'#43e0c6');
+  for(let k=0;k<3;k++){const x0=k*per;for(let x=0;x<per;x++){const on=(x/per)<pwm/255;const drive=dirH?!on:on;g.fillStyle=drive&&cmd!==0?'#ff7a1a':'#2d3a36';g.fillRect(x0+x,h-8,1,6)}}
+  label(g,'D9 PWM',4,12,'#ffd27a');label(g,'D8 DIR',4,66,'#43e0c6');label(g,'drive ■ / brake',w-104,h-12)};
+ spd.addEventListener('input',drawM);document.querySelectorAll('#ewPre button').forEach(b=>b.addEventListener('click',()=>{spd.value=b.dataset.v;drawM()}));
+ const wh=document.getElementById('ewWh');let lastT=performance.now();const spinW=t=>{const dt=(t-lastT)/1000;lastT=t;wAng+=cmd/255*360*1.4*dt;wh.setAttribute('transform',`rotate(${wAng.toFixed(1)})`);requestAnimationFrame(spinW)};
+ /* duty-cycle widget */
+ const dc=document.getElementById('ewDc'),dr=document.getElementById('ewDr'),jit=document.getElementById('ewJit');let duty=70,isTest=false,anim=0,edgeShift=[0,0];
+ const sampleRun=()=>{edgeShift=jit.checked?[Math.round(Math.random()*6-3),Math.round(Math.random()*6-3)]:[0,0];anim=performance.now()};
+ const drawD=t=>{const [g,w,h]=fitC(dc);grid(g,w,h);const per=w,hiY=22,loY=88;const k=Math.min(1,(t-anim)/1400),n=Math.round(k*100);
+  const edge=Math.max(1,Math.min(99,duty+edgeShift[0]));g.strokeStyle='#ffd27a';g.lineWidth=2;g.beginPath();g.moveTo(0,hiY);g.lineTo(edge/100*per,hiY);g.lineTo(edge/100*per,loY);g.lineTo(per,loY);g.stroke();
+  let hi=0;for(let i=0;i<n;i++){const H=i<edge;if(H)hi++;g.fillStyle=H?'#43e0c6':'#ff6b5b';g.beginPath();g.arc((i+.5)/100*per,H?hiY+10:loY-10,1.6,0,7);g.fill()}
+  if(k<1){g.strokeStyle='#43e0c6';g.beginPath();g.moveTo(n/100*per,0);g.lineTo(n/100*per,h);g.stroke()}
+  label(g,'one 10 ms period · 100 samples',6,h-8);
+  if(k<1)dr.innerHTML=`sampling… <b>${n}</b>/100 · HIGH <b>${hi}</b>`;else{const rounded=Math.round(hi/10)*10,err=Math.abs(rounded-duty);dr.innerHTML=`raw <b>${hi}%</b> → rounded <b>${rounded}%</b>${isTest?' (test clock)':''} · error ${err}% <span class="${err<=5?'ok':'bad'}">${err<=5?'✓ within ±5%':'✗'}</span>`}};
+ document.querySelectorAll('#ewDuty button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#ewDuty button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));duty=+b.dataset.v;isTest=!!b.dataset.t;sampleRun()}));
+ document.getElementById('ewRun').addEventListener('click',sampleRun);jit.addEventListener('change',sampleRun);
+ /* ultrasonic widget */
+ const ds=document.getElementById('ewDist'),uc=document.getElementById('ewUc');
+ const drawU=t=>{const d=+ds.value/100,us=Math.round(d*2/343*1e6);document.getElementById('ewDistO').textContent=d.toFixed(2)+' m';
+  document.getElementById('ewEw').textContent=us+' µs';document.getElementById('ewEd').textContent=(us*.0343/200).toFixed(2)+' m';const bl=d<.6;const el=document.getElementById('ewEl');el.textContent=bl?'blocked':'clear';el.style.color=bl?'#ff6b5b':'#43e0c6';
+  const [g,w,h]=fitC(uc);grid(g,w,h);const tmax=9000,X=v=>12+v/tmax*(w-24);
+  g.lineWidth=2;g.strokeStyle='#ffd27a';g.beginPath();g.moveTo(X(0),30);g.lineTo(X(150),30);g.lineTo(X(150),12);g.lineTo(X(260),12);g.lineTo(X(260),30);g.lineTo(w,30);g.stroke();
+  g.strokeStyle='#43e0c6';g.beginPath();const e0=600,e1=600+us;g.moveTo(X(0),62);g.lineTo(X(e0),62);g.lineTo(X(e0),44);g.lineTo(X(Math.min(e1,tmax)),44);g.lineTo(X(Math.min(e1,tmax)),62);g.lineTo(w,62);g.stroke();
+  label(g,'TRIG 10 µs',X(300),24,'#ffd27a');label(g,'ECHO',X(e0)+4,40,'#43e0c6');
+  const yb=96,sx=20,ox=sx+Math.min(1,d/1.5)*(w-60);g.fillStyle='#1e4fb0';g.fillRect(sx-12,yb-10,10,20);g.fillStyle=bl?'#ff6b5b':'#f1efe9';g.fillRect(ox,yb-14,10,28);
+  const ph=((t/1000)*.9)%1,pos=ph<.5?sx+(ox-sx)*ph*2:ox-(ox-sx)*(ph-.5)*2;g.strokeStyle='#43e0c6';g.lineWidth=2;g.beginPath();g.arc(pos,yb,6+4*Math.sin(ph*Math.PI),-.9,.9);g.stroke();label(g,'0.60 m',sx+.6/1.5*(w-60)-18,h-4);g.fillStyle='#ffffff40';g.fillRect(sx+.6/1.5*(w-60),yb-18,1,36)};
+ ds.addEventListener('input',()=>{});
+ let vis=false;const box=document.querySelector('.ewid');if(box){new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(box)}
+ const loop=t=>{if(vis){drawD(t);drawU(t)}requestAnimationFrame(loop)};
+ drawM();sampleRun();requestAnimationFrame(loop);requestAnimationFrame(spinW);addEventListener('resize',drawM);
+ window.elecUpd=()=>drawM();
+}
+/* ---------- keep sticky panels below the nav ---------- */
+{const nv=document.querySelector('nav');const setH=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');addEventListener('resize',setH);addEventListener('scroll',setH,{passive:true});new ResizeObserver(setH).observe(nv);setH();}
+/* ---------- in-page routing: home / project views ---------- */
+{const views={'light-switch':['proj','Occupancy Light Switch · Antoine Pham','projUpd'],'otv':['otvv','Over Terrain Vehicle · Antoine Pham','otvUpd2']};
+const home=document.getElementById('home');
+const route=()=>{const h=location.hash.slice(1),v=views[h];
+ home.hidden=!!v;for(const [k,[id]] of Object.entries(views))document.getElementById(id).hidden=k!==h;
+ document.title=v?v[1]:'Engineering Portfolio';
+ if(v){scrollTo(0,0);requestAnimationFrame(()=>window[v[2]]&&window[v[2]]())}
  else if(h){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}};
 addEventListener('hashchange',route);route();}
 </script>
