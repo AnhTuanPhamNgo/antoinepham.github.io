@@ -34,13 +34,21 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <style>
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--deep) 90%,transparent);backdrop-filter:blur(10px);color:#e5ece8;border-bottom:1px solid #ffffff14}
 :root{--big:1}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:calc(16px + var(--big) * 14px);padding:calc(8px + var(--big) * 46px) max(5vw,16px) calc(8px + var(--big) * 30px);flex-wrap:wrap}
-nav ul{opacity:calc(.55 + (1 - var(--big)) * .45)}
-.logo{font-family:Archivo;font-weight:800;font-size:calc(19px + var(--big) * (clamp(40px,12.5vw,210px) - 19px));line-height:.92;letter-spacing:calc(-.02em - var(--big) * .025em);text-decoration:none;display:flex;align-items:center;gap:calc(10px + var(--big) * 22px);will-change:font-size}
-.logo svg{width:calc(26px + var(--big) * (clamp(40px,9vw,140px) - 26px));height:auto;aspect-ratio:1;flex:none}
-.quote{flex:1 1 0;margin:0;text-align:center;font:italic 500 15px/1.3 Archivo,system-ui,sans-serif;color:#d7e6de;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:clamp(0,calc(1 - var(--big) * 1.6),1);transform:translateY(calc(var(--big) * 10px));pointer-events:none}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px max(5vw,16px);flex-wrap:wrap}
+nav .logo.ghost{opacity:0}
+@media(max-width:700px){nav ul{opacity:clamp(0,calc(1 - var(--big) * 3),1)}}
+#bigname{position:fixed;left:0;top:0;z-index:11;display:flex;align-items:center;gap:.5263em;font:800 clamp(40px,12.5vw,210px)/1 Archivo,system-ui,sans-serif;letter-spacing:-.03em;color:#e5ece8;white-space:nowrap;transform-origin:0 0;will-change:transform;pointer-events:none;opacity:0}
+#bigname svg{width:1.3684em;height:1.3684em;flex:none}
+.namespace{position:relative;transition:none;height:calc(clamp(40px,12.5vw,210px) * 1.37 + clamp(48px,7vw,110px));background:linear-gradient(180deg,var(--deep),#0b2a21)}
+.logo{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:19px;line-height:1;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:26px;height:auto;aspect-ratio:1;flex:none}
+.quote{flex:1 1 0;min-width:0;margin:0 auto 0 4px;max-width:520px;text-align:left;padding-left:12px;border-left:2px solid #c27b3e;font:italic 500 14px/1.3 Archivo,system-ui,sans-serif;color:#d7e6de;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;opacity:clamp(0,calc(1 - var(--big) * 1.6),1);transform:translateY(calc(var(--big) * 10px));pointer-events:none}
 .quote span{color:#43e0c6;font-style:normal;font-weight:700}
-@media(max-width:1000px){.quote{display:none}}
+@media(max-width:1000px){.quote{font-size:13px;max-width:none}nav ul{flex-basis:100%}}
+@media(max-width:700px){.quote{font-size:11.5px;padding-left:9px;-webkit-line-clamp:3}}
+.nsquote{position:absolute;right:max(5vw,16px);top:50%;transform:translateY(-50%);width:clamp(190px,24vw,360px);margin:0;padding:4px 0 4px 18px;border-left:3px solid #c27b3e;font:italic 500 clamp(15px,1.55vw,22px)/1.4 Archivo,system-ui,sans-serif;color:#cfe0d8;opacity:var(--big);text-wrap:balance}
+@media(max-width:700px){.nsquote{top:auto;transform:none;right:0;left:0;bottom:16px;width:auto;margin:0 16px;padding:2px 0 2px 12px;font-size:15px}}
+.nsquote span{color:#43e0c6;font-style:normal;font-weight:700}
 nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:#bccdc5;border-radius:6px}
 nav ul a:hover{color:#fff;background:#ffffff12}
@@ -50,8 +58,10 @@ nav ul a:hover{color:#fff;background:#ffffff12}
   <p class="quote" aria-label="Quote from Antoine Pham">“Making it work is the <span>result</span>. Understanding why is the <span>goal</span>.”</p>
   <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#process">Process</a></li><li><a href="#bench">Toolbench</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
+<div id="bigname" aria-hidden="true"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="5" width="16" height="16" rx="2" fill="none" stroke="#c27b3e" stroke-width="2"/><path d="M9 1v4M13 1v4M17 1v4M9 21v4M13 21v4M17 21v4M1 9h4M1 13h4M1 17h4M21 9h4M21 13h4M21 17h4" stroke="#c27b3e" stroke-width="1.6"/><circle cx="13" cy="13" r="3" fill="#43e0c6"/></svg><span>Antoine Pham</span></div>
 
 <div id="home">
+<div class="namespace"><p class="nsquote">“Making it work is the <span>result</span>. Understanding why is the <span>goal</span>.”</p></div>
 <style>
 .hero{position:relative;background:radial-gradient(110% 90% at 72% 45%,#114233 0%,var(--deep) 58%,#030e0b 100%);color:#eef5f0;overflow:hidden;min-height:min(90vh,780px);display:grid}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -772,7 +782,18 @@ SK.addEventListener('focusin',e=>{const li=e.target.closest('li');if(li)showTip(
 SK.addEventListener('focusout',hideTip);
 addEventListener('scroll',hideTip,{passive:true});addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
 document.getElementById('yr').textContent=new Date().getFullYear();
-let ticking=false;const shrink=()=>{ticking=false;const p=Math.min(1,Math.max(0,scrollY/560));document.documentElement.style.setProperty('--big',(1-p*p*(3-2*p)).toFixed(3))};
+let ticking=false;const bn=document.getElementById('bigname'),navLogo=document.querySelector('nav .logo'),nsp=document.querySelector('.namespace'),homeEl=document.getElementById('home'),navEl=document.querySelector('nav');
+const shrink=()=>{ticking=false;const onHome=!homeEl.hidden;const L=parseFloat(getComputedStyle(bn).fontSize)||100;const lr=navLogo.getBoundingClientRect();
+ const H=nsp.offsetHeight||1,D=Math.max(240,H*.95);let p=onHome?Math.min(1,Math.max(0,scrollY/D)):1;const k=p*p*(3-2*p);
+ document.documentElement.style.setProperty('--big',(1-k).toFixed(3));
+ if(k>=1){bn.style.opacity=0;navLogo.classList.remove('ghost');return}
+ navLogo.classList.add('ghost');bn.style.opacity=1;
+ const s0=1,s1=19/L,sc=s0+(s1-s0)*k;const hBig=L*1.3684;
+ const x0=lr.left,y0=navEl.offsetHeight+(H-qH()-hBig)/2-scrollY;const x=x0+(lr.left-x0)*k,y=y0+(lr.top-y0)*k;
+ bn.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${sc.toFixed(4)})`};
+const nsq=document.querySelector('.nsquote'),narrowQ=()=>innerWidth<=700,qH=()=>narrowQ()?(nsq?nsq.offsetHeight:0)+24:0,qW=()=>narrowQ()||!nsq?0:nsq.offsetWidth+Math.max(28,innerWidth*.03);
+const fitBig=()=>{bn.style.fontSize='';const lr=navLogo.getBoundingClientRect();const avail=document.documentElement.clientWidth-lr.left*2-qW();const w=bn.offsetWidth;let L=parseFloat(getComputedStyle(bn).fontSize)||100;if(w>avail)L=L*avail/w;bn.style.fontSize=L.toFixed(2)+'px';nsp.style.height=(L*1.3684+Math.max(48,Math.min(110,innerWidth*.07))+qH()).toFixed(1)+'px';shrink()};
+addEventListener('resize',fitBig);addEventListener('hashchange',()=>requestAnimationFrame(shrink));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBig);fitBig();
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(shrink)}},{passive:true});shrink();
 
 /* ---------- Three.js: ESP32-WROOM-32 module on a dev board (units: mm) ---------- */
