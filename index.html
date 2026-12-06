@@ -118,6 +118,13 @@ nav ul a:hover{color:#fff;background:#ffffff12}
 <style>
 #projects{background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s,border-color .25s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px #06201980;border-color:var(--sig)}
+.pcard .art{background:#071a15;height:170px}.pcard .art svg{width:100%;height:100%;display:block}
+.pcard .b{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pcard .rd{font:500 14px "IBM Plex Mono",monospace;color:var(--cu)}.pcard .rd i{font-style:normal;color:var(--sig);margin-left:8px}
+.pcard h3{font-size:21px}.pcard p{margin:0;color:var(--mute);font-size:15px}
+.pcard .go{margin-top:auto;font-weight:600;color:var(--sig)}
 .slot{position:relative;border:2px dashed var(--line);border-radius:10px;background:color-mix(in srgb,var(--card) 80%,transparent);padding:26px;min-height:280px;display:flex;flex-direction:column;gap:14px}
 .slot .rd{font:500 14px "IBM Plex Mono",monospace;color:var(--cu)}
 .slot svg{width:100%;height:120px}
@@ -132,7 +139,7 @@ nav ul a:hover{color:#fff;background:#ffffff12}
 <section class="band" id="projects"><div class="wrap">
   <h2>Projects</h2>
   <p class="lede">Each project is documented like a design review: the problem, the hardware decisions, how it was tested and what it achieved. The first builds are on the bench now.</p>
-  <div class="grid" id="grid"></div>
+    <div class="grid" id="grid"></div>
 </div></section>
 
 <style>
@@ -187,7 +194,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div>
     <h2>Let's build something.</h2>
     <p class="lede">I'm looking for electrical and hardware engineering roles. I'm always glad to walk through a schematic, a layout decision or a bring-up story.</p>
-    <a class="btn b1" href="#contact">Download résumé</a>
+    <a class="btn b1" href="Antoine_Pham_Resume.pdf" target="_blank" rel="noopener">View résumé (PDF)</a>
   </div>
   <div class="ways">
     <a href="tel:+17038485225"><b>Phone</b><span>(703) 848-5225</span></a>
@@ -204,7 +211,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* Add real projects here; while the list is empty, reserved slots are shown.
    {rd:"U1", t:"Title", tags:["ESP32","PCB"], p:"Problem", a:"Approach", r:"Result", link:"https://github.com/..."} */
 const projects=[];
-const slots=[["U1","ESP32 build in progress","Microcontroller-based hardware: schematic, layout, firmware and test results."],["U2","Next board on the bench","Reserved for the next design and its bring-up notes."],["U3","Reserved footprint","More hardware projects are on the way."]];
+const slots=[["U2","Next board on the bench","Reserved for the next design and its bring-up notes."],["U3","Reserved footprint","More hardware projects are on the way."]];
 const flow=[["IN","Requirements","Define the problem, constraints, power budget and interfaces."],["U1","Schematic","Choose parts, check datasheets and capture the circuit."],["U2","Layout","Place and route the PCB with attention to power, grounding and signal integrity."],["U3","Bring-up","Assemble, power up and verify every rail and peripheral."],["OUT","Test and iterate","Measure against the requirements, document and revise."]];
 const skills=[
  ["Programming",[["Python","Scripts to process data, automate repetitive tasks and prototype ideas quickly."],["C","Low-level firmware for microcontrollers: peripherals, timing and memory-aware code."],["C++","Wrote the control software for a VEX V5 competition robot ranked top 5 nationally."],["Arduino IDE","Fast firmware prototyping on ESP32 and Arduino boards, used throughout the UMDLOOP challenge."],["Verilog HDL","Describing digital logic as hardware for FPGA designs."]]],
@@ -215,7 +222,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const fp=n=>{let pads='';for(let i=0;i<6;i++){pads+=`<rect x="${92+i*36}" y="14" width="18" height="12" rx="2"/><rect x="${92+i*36}" y="94" width="18" height="12" rx="2"/>`}
  return `<svg viewBox="0 0 400 120" aria-hidden="true"><g fill="none" stroke="var(--line)" stroke-width="2"><rect x="80" y="30" width="240" height="60" rx="4" stroke-dasharray="6 5"/><circle cx="96" cy="46" r="4"/></g><g fill="var(--cu)" opacity=".55">${pads}</g><text x="200" y="66" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="14" fill="var(--mute)">${n?'DNP':'TBD'}</text></svg>`};
 const G=document.getElementById('grid');
-G.innerHTML=projects.length?projects.map(p=>`<article class="card"><div class="body"><span class="rd">${esc(p.rd)}</span><h3>${esc(p.t)}</h3><dl><div><dt>Problem: </dt><dd>${esc(p.p)}</dd></div><div><dt>Approach: </dt><dd>${esc(p.a)}</dd></div><div><dt>Result: </dt><dd>${esc(p.r)}</dd></div></dl><a href="${esc(p.link)}">Documentation →</a></div></article>`).join(''):slots.map(([rd,h,p],i)=>`<div class="slot"><span class="rd">${rd} · coming soon</span>${fp(i)}<h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+G.innerHTML=`<a class="pcard" href="light-switch.html"><div class="art"><svg viewBox="0 0 400 170" aria-hidden="true"><rect width="400" height="170" fill="#071a15"/><rect x="0" y="60" width="120" height="44" fill="#1d332c"/><rect x="200" y="60" width="40" height="44" fill="#1d332c"/><line x1="120" y1="72" x2="200" y2="72" stroke="#ff3b2f" stroke-width="3"/><line x1="120" y1="92" x2="200" y2="92" stroke="#ff3b2f" stroke-width="3"/><ellipse cx="160" cy="132" rx="20" ry="11" fill="#d6e4dd"/><circle cx="160" cy="132" r="7" fill="#9bb8ac"/><rect x="282" y="40" width="64" height="92" rx="8" fill="#e9e6df"/><rect x="306" y="58" width="16" height="30" rx="5" fill="#fbfaf6" stroke="#a9a497"/><rect x="352" y="70" width="40" height="30" rx="4" fill="#161a1e"/><path d="M360 85L318 64" stroke="#f2f2f2" stroke-width="6" stroke-linecap="round"/><circle cx="314" cy="22" r="10" fill="#ffd27a"/></svg></div><div class="b"><span class="rd">U1<i>In progress</i></span><h3>Autonomous occupancy-sensing light switch</h3><p>ESP32, IR break-beams and an MG996R servo that count people in a room and flick the light switch for them.</p><span class="go">See the build and animation →</span></div></a>`+(projects.length?projects.map(p=>`<article class="card"><div class="body"><span class="rd">${esc(p.rd)}</span><h3>${esc(p.t)}</h3><dl><div><dt>Problem: </dt><dd>${esc(p.p)}</dd></div><div><dt>Approach: </dt><dd>${esc(p.a)}</dd></div><div><dt>Result: </dt><dd>${esc(p.r)}</dd></div></dl><a href="${esc(p.link)}">Documentation →</a></div></article>`).join(''):slots.map(([rd,h,p],i)=>`<div class="slot"><span class="rd">${rd} · coming soon</span>${fp(i)}<h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join(''));
 document.getElementById('flow').innerHTML=flow.map(([pin,h,p])=>`<div class="st"><div class="blk"><span class="pin">${pin}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
 document.getElementById('sk').innerHTML=skills.map(([h,l])=>`<div class="sk"><h3>${esc(h)}</h3><ul>${l.map(([n,d])=>`<li tabindex="0" data-d="${esc(d)}">${esc(n)}</li>`).join('')}</ul></div>`).join('');
 const tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
@@ -351,6 +358,7 @@ if(window.THREE&&cv){
  if(!reduce){const loop=ms=>{if(vis)draw(ms/1000);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 }
 }
+
 </script>
 </body>
 </html>
