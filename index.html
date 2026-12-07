@@ -1927,15 +1927,15 @@ function buildMap(){const svg=document.getElementById('vmap'),tip=document.getEl
  inset('hs','Đà Nẵng',w0-40,330,150,110,a=>a[1]>14,'Quần đảo Hoàng Sa','Paracel Is. · Đà Nẵng');
  inset('ts','Khánh Hòa',w0-40,640,150,140,a=>a[1]<13,'Quần đảo Trường Sa','Spratly Is. · Khánh Hòa');
  const pos=(e)=>{const r=wrapEl.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
- let hov=null;const unhov=()=>{if(hov){hov.classList.remove('hov');hov=null}};
- lay.addEventListener('pointerover',e=>{const el=e.target.closest('.pv');if(!el||el===hov)return;unhov();hov=el;lay.appendChild(el);el.getBoundingClientRect();el.classList.add('hov');tip.textContent=(F[el.dataset.n]||{}).en||el.dataset.n;tip.style.opacity=1});
+ const toTop=el=>{if(lay.lastElementChild!==el)lay.appendChild(el)};let hov=null;const unhov=()=>{if(hov){hov.classList.remove('hov');hov=null}};
+ lay.addEventListener('pointerover',e=>{const el=e.target.closest('.pv');if(!el||el===hov)return;unhov();hov=el;toTop(el);el.getBoundingClientRect();el.classList.add('hov');tip.textContent=(F[el.dataset.n]||{}).en||el.dataset.n;tip.style.opacity=1});
  lay.addEventListener('pointermove',e=>{const [x,y]=pos(e);tip.style.left=x+'px';tip.style.top=y+'px'});
  lay.addEventListener('pointerout',e=>{const to=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.pv');if(to!==hov)unhov();if(!to)tip.style.opacity=0});
- lay.addEventListener('click',e=>{const el=e.target.closest('.pv');if(el)select(el.dataset.n,true)});
+ lay.addEventListener('pointerdown',e=>{const el=e.target.closest('.pv');if(el)toTop(el)});lay.addEventListener('click',e=>{const el=e.target.closest('.pv');if(el)select(el.dataset.n,true)});
  lay.addEventListener('keydown',e=>{const el=e.target.closest('.pv');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(el.dataset.n,true)}});
- lay.addEventListener('focusin',e=>{const el=e.target.closest('.pv');if(el)lay.appendChild(el)});
+ lay.addEventListener('focusin',e=>{const el=e.target.closest('.pv');if(el)toTop(el)});
  sel.addEventListener('change',()=>select(sel.value,true));
- function select(n,user){selName=n;for(const k in els)els[k].classList.toggle('sel',k===n);lay.appendChild(els[n]);sel.value=n;insets.forEach(([p,gI])=>gI.classList.toggle('sel',p===n));fact(n);
+ function select(n,user){selName=n;for(const k in els)els[k].classList.toggle('sel',k===n);toTop(els[n]);sel.value=n;insets.forEach(([p,gI])=>gI.classList.toggle('sel',p===n));fact(n);
   if(user&&innerWidth<=900)document.getElementById('ff').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
  selFn=select;select('TP. Hồ Chí Minh',false);
  const lbx=document.getElementById('lbx');lbx.addEventListener('click',()=>lbx.hidden=true);addEventListener('keydown',e=>{if(e.key==='Escape')lbx.hidden=true})}
