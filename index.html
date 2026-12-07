@@ -19,6 +19,26 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://antoinepham.com/og-image.jpg">
 
+<link rel="alternate" hreflang="en" href="https://antoinepham.com/">
+<link rel="alternate" hreflang="vi" href="https://antoinepham.com/?lang=vi">
+<link rel="alternate" hreflang="ko" href="https://antoinepham.com/?lang=ko">
+<link rel="alternate" hreflang="zh-Hans" href="https://antoinepham.com/?lang=zh">
+<link rel="alternate" hreflang="es" href="https://antoinepham.com/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://antoinepham.com/">
+<script>(function(){try{var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('lang');if(l&&l!=='en'&&/^(vi|ko|zh|es)$/.test(l))document.documentElement.classList.add('i18n-wait')}catch(e){}})()</script>
+<style>
+html.i18n-wait body{visibility:hidden}
+.langli{display:flex;align-items:center}
+.langpick{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px 0 10px;border-radius:6px;color:#c8bfdc;cursor:pointer}
+.langpick:hover{background:#ffffff12;color:#fff}
+.langpick svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+.langpick select{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:inherit;font:inherit;font-size:15px;padding:6px 18px 6px 0;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 7px) 55%,calc(100% - 3px) 55%;background-size:4px 4px;background-repeat:no-repeat}
+.langpick select:focus-visible{outline:3px solid var(--sig);outline-offset:2px;border-radius:4px}
+.langpick option{color:#160f24;background:#fff}
+html.l-ko body{word-break:keep-all}
+html.l-ko,html.l-zh{--cjk:1}
+html.l-ko .lede,html.l-zh .lede,html.l-ko p,html.l-zh p{line-height:1.75}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -2122,6 +2142,77 @@ const route=()=>{const h=location.hash.slice(1),v=views[h];
  if(v){scrollTo(0,0);requestAnimationFrame(()=>window[v[2]]&&window[v[2]]())}
  else if(h){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}};
 addEventListener('hashchange',route);route();}
+</script>
+<script>
+/* ---------- site translations: en (source) · vi · ko · zh-Hans · es ---------- */
+(()=>{
+const LANGS=[['en','English','EN'],['vi','Tiếng Việt','VI'],['ko','한국어','KO'],['zh','简体中文','中文'],['es','Español','ES']];
+const HTMLLANG={en:'en',vi:'vi',ko:'ko',zh:'zh-Hans',es:'es'};
+const q=new URLSearchParams(location.search).get('lang');
+let lang=(q||(()=>{try{return localStorage.getItem('lang')}catch(e){return null}})()||'en').toLowerCase();
+if(!HTMLLANG[lang])lang='en';
+try{if(q)localStorage.setItem('lang',lang)}catch(e){}
+/* picker */
+const ul=document.querySelector('nav ul');
+if(ul){const li=document.createElement('li');li.className='langli';
+ li.innerHTML=`<label class="langpick" data-noi18n><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.6 2.4 2.6 13.6 0 16M10 2c-2.6 2.4-2.6 13.6 0 16"/></svg><select aria-label="Language / Ngôn ngữ / 언어 / 语言 / Idioma">${LANGS.map(([c,n])=>`<option value="${c}"${c===lang?' selected':''}>${n}</option>`).join('')}</select></label>`;
+ ul.appendChild(li);
+ li.querySelector('select').addEventListener('change',e=>{const v=e.target.value;try{localStorage.setItem('lang',v)}catch(_){}
+  const u=new URL(location.href);if(v==='en')u.searchParams.delete('lang');else u.searchParams.set('lang',v);location.href=u.toString()})}
+const done=()=>document.documentElement.classList.remove('i18n-wait');
+if(lang==='en'){done();return}
+document.documentElement.lang=HTMLLANG[lang];document.documentElement.classList.add('l-'+lang);
+setTimeout(done,2500);
+fetch('/lang-'+lang+'.json',{cache:'force-cache'}).then(r=>r.json()).then(start).catch(done);
+function start(D){
+ const T=D.T,A=D.A,TT=D.D,W=D.W||{},P=D.P||{},OUT=new Set([...Object.values(T),...Object.values(W)]);
+ const norm=s=>s.replace(/\s+/g,' ').trim();
+ const tr=s=>T[s]!==undefined?T[s]:(T[s.replace(/&/g,'&amp;')]||T[s.replace(/&amp;/g,'&')]);
+ const name=s=>tr(s)||s;
+ const tpl=(s)=>{let m;
+  if(m=s.match(/^FACT FILE · (\d+)\/34$/))return P.fact.replace('$1',m[1]);
+  if(m=s.match(/^· (\d+) commune-level units$/))return P.communes.replace('$1',m[1]);
+  if(m=s.match(/^See (.+) on Wikipedia ↗$/))return P.wiki.replace('$1',name(m[1]));
+  if(m=s.match(/^Photos: Wikimedia Commons via (.*) \(click a photo to enlarge\)$/))return P.photos.replace('$1',m[1]);
+  if(/^(samples|raw|duty) /.test(s))return s.replace(/^samples\b/,P.samples).replace(/· high\b/,'· '+P.high).replace(/^raw\b/,P.raw).replace(/→ rounded\b/,'→ '+P.rounded).replace(/· error\b/,'· '+P.error).replace(/✓ within ±5%/,'✓ '+P.within).replace(/^duty\b/,P.duty);
+  return null};
+ const atpl=s=>{let m;
+  if(A[s])return A[s];
+  if(m=s.match(/^(.+) fact file$/))return P.factAria.replace('$1',name(m[1]));
+  if(m=s.match(/^(\d) of 5: (.+)$/))return P.nOf5.replace('$1',m[1]).replace('$2',name(m[2]));
+  if(m=s.match(/^Show (.+)$/))return P.show.replace('$1',name(m[1]));
+  return null};
+ const SKIP='script,style,noscript,pre,code,textarea,[data-noi18n]';
+ const inl=el=>{const d=getComputedStyle(el).display;return d==='inline'||el.tagName==='BR'||el.tagName==='tspan'};
+ const pure=el=>{for(const c of el.querySelectorAll('*')){if(!inl(c)||c.matches(SKIP))return false}return true};
+ const live=el=>el.querySelector('[id],animate,animateMotion,animateTransform');
+ function txt(t){const v=t.nodeValue,k=norm(v);if(!k||OUT.has(k)||!/[A-Za-z]{2}/.test(k))return;const r=tr(k)??W[k]??tpl(k);if(r!=null&&r!==k){const lead=v.match(/^\s*/)[0],trail=v.match(/\s*$/)[0];t.nodeValue=lead+r+trail}}
+ function unit(el){if(el.__i18n&&norm(el.innerHTML)===el.__i18n)return;
+  if(live(el)){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())txt(t);return}
+  const k=norm(el.innerHTML);if(OUT.has(k))return;const r=tr(k)??tpl(k);
+  if(r!=null){el.innerHTML=r;el.__i18n=norm(el.innerHTML)}else{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())txt(t)}}
+ function scan(root){if(!root||root.nodeType!==1||root.closest(SKIP))return;
+  const seen=new Set(),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t;const todo=[];
+  while(t=w.nextNode()){if(!/[A-Za-z]{2}/.test(t.nodeValue))continue;const p=t.parentElement;if(!p||p.closest(SKIP))continue;
+   let a=p;while(a&&a!==document.body&&inl(a)&&a.parentElement)a=a.parentElement;
+   if(a&&!seen.has(a)&&pure(a)){seen.add(a);todo.push(['e',a])}else if(!a||!seen.has(a))todo.push(['t',t])}
+  for(const [k,n] of todo)k==='e'?unit(n):txt(n);
+  attrs(root);root.querySelectorAll('*').forEach(attrs)}
+ function attrs(el){if(!el.getAttribute)return;for(const a of ['aria-label','alt','title','placeholder']){const v=el.getAttribute(a);if(!v||el.closest('[data-noi18n]'))continue;const r=atpl(norm(v));if(r&&r!==v)el.setAttribute(a,r)}}
+ /* document title (the router changes it per view) */
+ const fixTitle=()=>{const r=TT[document.title];if(r&&document.title!==r)document.title=r};
+ scan(document.body);fixTitle();done();
+ let pend=new Set(),raf=0;
+ const flush=()=>{raf=0;const s=[...pend];pend.clear();for(const n of s){if(!n.isConnected)continue;
+  if(n.nodeType===3){const p=n.parentElement;if(!p)continue;let a=p;while(a&&a!==document.body&&inl(a)&&a.parentElement)a=a.parentElement;if(a&&a!==document.body&&pure(a))unit(a);else txt(n)}
+  else{let a=n;while(a&&a!==document.body&&inl(a)&&a.parentElement)a=a.parentElement;scan(a&&a!==document.body&&pure(a)?a:n)}}};
+ new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){attrs(m.target);continue}
+   if(m.type==='characterData')pend.add(m.target);else{pend.add(m.target)}}
+  if(!raf)raf=requestAnimationFrame(flush)}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','alt','title','placeholder']});
+ new MutationObserver(fixTitle).observe(document.querySelector('title'),{childList:true,characterData:true,subtree:true});
+}
+})();
+
 </script>
 </body>
 </html>
