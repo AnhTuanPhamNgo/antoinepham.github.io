@@ -82,7 +82,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 nav .logo svg{transition:filter .2s}
 #bigname .bl{position:absolute;left:0;top:0;white-space:nowrap;transform-origin:0 0;will-change:transform;padding-bottom:.04em}
 #bigname .bl::after{content:"";position:absolute;left:-2%;right:-2%;height:max(2px,.035em);top:calc((1 - var(--e)) * 96%);background:linear-gradient(90deg,transparent,#fff6c8 20%,#ffd23f 50%,#fff6c8 80%,transparent);box-shadow:0 0 .12em .03em #ffd23f,0 0 .4em .05em #9d6bff;opacity:var(--sv);border-radius:2px}
-#bigname .bl.vi .gl{padding-top:.16em;margin-top:-.16em}
+#bigname .bl.vi .gl{padding:.16em 0 .14em;margin:-.16em 0 -.14em}
 #bigname .gl{display:inline-block;background-image:linear-gradient(110deg,#f2b705 0%,#ffc61a 28%,#ffd23f 40%,#fff3b8 46%,#ffd23f 52%,#e0a800 66%,#e8a600 100%);background-size:260% calc(var(--e) * 100%);background-repeat:no-repeat;background-position-y:100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:max(1px,.012em) rgba(255,210,63,calc((1 - var(--e)) * .95));text-shadow:0 0 calc((1 - var(--e)) * .08em) rgba(157,107,255,calc((1 - var(--e)) * .9));animation:sheen 7s ease-in-out infinite}
 @keyframes sheen{0%{background-position-x:100%}55%,100%{background-position-x:0%}}
 @media (prefers-reduced-motion:reduce){#bigname .gl{animation:none;background-position-x:60%}}
@@ -108,7 +108,7 @@ nav ul a:hover{color:#fff;background:#ffffff12}
   <p class="quote" aria-label="Quote from Antoine Pham">“Making it work is the <span>result</span>. Understanding why is the <span>goal</span>.”</p>
   <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#process">Process</a></li><li><a href="#bench">Toolbench</a></li><li><a href="#story">My Story</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
-<svg id="ntr" aria-hidden="true"></svg><div id="bigname" aria-hidden="true"><span class="bl" id="bl1"><span class="gl">A</span><span class="gl">n</span><span class="gl">t</span><span class="gl">o</span><span class="gl">i</span><span class="gl">n</span><span class="gl">e</span></span><span class="bl" id="bl2"><span class="gl">P</span><span class="gl">h</span><span class="gl">a</span><span class="gl">m</span></span></div><script>(function(){try{var q=new URLSearchParams(location.search).get('lang'),l=(q||localStorage.getItem('lang')||'').toLowerCase();if(l!=='vi')return;var b=document.getElementById('bl1');b.textContent='';'Anh\u00a0Tu\u1ea5n'.split('').forEach(function(c){var s=document.createElement('span');s.className='gl';s.textContent=c;b.appendChild(s)});b.classList.add('vi')}catch(e){}})()</script>
+<svg id="ntr" aria-hidden="true"></svg><div id="bigname" aria-hidden="true"><span class="bl" id="bl1"><span class="gl">A</span><span class="gl">n</span><span class="gl">t</span><span class="gl">o</span><span class="gl">i</span><span class="gl">n</span><span class="gl">e</span></span><span class="bl" id="bl2"><span class="gl">P</span><span class="gl">h</span><span class="gl">a</span><span class="gl">m</span></span></div><script>var LHF=.86;(function(){try{var q=new URLSearchParams(location.search).get('lang'),l=(q||localStorage.getItem('lang')||'').toLowerCase();if(l!=='vi')return;LHF=1.1;[['bl1','Ph\u1ea1m\u00a0Ng\u00f4'],['bl2','Anh\u00a0Tu\u1ea5n']].forEach(function(x){var b=document.getElementById(x[0]);b.textContent='';x[1].split('').forEach(function(c){var s=document.createElement('span');s.className='gl';s.textContent=c;b.appendChild(s)});b.classList.add('vi')})}catch(e){}})()</script>
 
 <div id="home">
 <style>
@@ -1317,9 +1317,9 @@ let ticking=false;const bn=document.getElementById('bigname'),bl1=document.getEl
 const nsq=document.querySelector('.nsquote'),narrowQ=()=>innerWidth<=700;let L=120,W1=300,padT=24;
 const fitBig=()=>{bn.style.fontSize='100px';const w100=bl1.offsetWidth||330,w2=bl2.offsetWidth||220;const lr=navLogo.getBoundingClientRect();const cw=document.documentElement.clientWidth;
  const qw=narrowQ()||!nsq?0:nsq.offsetWidth+Math.max(32,cw*.03);const avail=cw-lr.left*2-qw;
- const full=cw-lr.left*2;L=Math.min(360,full/(w100/100),avail/(w2/100),(innerHeight-navEl.offsetHeight)*.8/(2*.86));L=Math.max(56,L);bn.style.fontSize=L.toFixed(1)+'px';W1=bl1.offsetWidth;
+ const full=cw-lr.left*2;L=Math.min(360,full/(w100/100),avail/(w2/100),(innerHeight-navEl.offsetHeight)*.8/(2*LHF));L=Math.max(56,L);bn.style.fontSize=L.toFixed(1)+'px';W1=bl1.offsetWidth;
  padT=Math.max(14,Math.min(44,cw*.025));const qh=narrowQ()&&nsq?nsq.offsetHeight+30:0;
- nsp.style.height=(padT+2*L*.86+Math.max(40,Math.min(84,cw*.05))+qh).toFixed(1)+'px';shrink()};
+ nsp.style.height=(padT+2*L*LHF+Math.max(40,Math.min(84,cw*.05))+qh).toFixed(1)+'px';shrink()};
 const ntr=document.getElementById('ntr'),navLt=navLogo.querySelector('.lt'),navLed=navSvg.querySelector('.led'),SVN='http://www.w3.org/2000/svg';
 const NT=6,tb=[],tl=[],pu=[],pd=[];for(let i=0;i<NT;i++){const a=document.createElementNS(SVN,'path');a.setAttribute('class','tb');const b=document.createElementNS(SVN,'path');b.setAttribute('class','tl');const d=document.createElementNS(SVN,'circle');d.setAttribute('class','pd');d.setAttribute('r','3.2');ntr.append(a,b,d);tb.push(a);tl.push(b);pd.push(d);for(let j=0;j<2;j++){const c=document.createElementNS(SVN,'circle');c.setAttribute('class','pu');c.setAttribute('r','2.6');ntr.append(c);pu.push(c)}}
 const sstep=(e0,e1,v)=>{const t=Math.max(0,Math.min(1,(v-e0)/(e1-e0)));return t*t*(3-2*t)};let curP=0,trOn=false;
@@ -1342,7 +1342,7 @@ const shrink=()=>{ticking=false;const onHome=!homeEl.hidden;const H=nsp.offsetHe
  document.documentElement.style.setProperty('--big',(1-k).toFixed(3));
  if(k>=1||p<=0){glitch(0,0);}trOn=k<1&&p>0;if(!trOn){ntr.style.opacity=0}
  if(k>=1){bn.style.opacity=0;navLt.style.opacity='';navSvg.style.opacity='';navSvg.style.filter='';navLed.setAttribute('r','3');return}
- const lr=navLogo.getBoundingClientRect(),sr=navSvg.getBoundingClientRect();const lh=L*.86,s1=19/L*1.12,ps=1-Math.pow(1-p,2.4),sc=1+(s1-1)*ps;
+ const lr=navLogo.getBoundingClientRect(),sr=navSvg.getBoundingClientRect();const lh=L*LHF,s1=19/L*1.12,ps=1-Math.pow(1-p,2.4),sc=1+(s1-1)*ps;
  const x0=lr.left,y0=navEl.offsetHeight+padT-Math.min(scrollY,D)*.3,tx=sr.right+10,ty=lr.top+lr.height/2-lh*s1/2;
  const ss=(e0,e1,v)=>{const t=Math.max(0,Math.min(1,(v-e0)/(e1-e0)));return t*t*(3-2*t)};const ax=x0+(tx-x0)*k,ay=y0+(ty-y0)*ps,e1=ss(0,.5,p),e2=ss(.35,.85,p),bx=ax+(W1+L*.2)*sc*e1,by=ay+lh*sc*(1-e2);
  bl1.style.transform=`translate3d(${ax.toFixed(2)}px,${ay.toFixed(2)}px,0) scale(${sc.toFixed(4)})`;bl2.style.transform=`translate3d(${bx.toFixed(2)}px,${by.toFixed(2)}px,0) scale(${sc.toFixed(4)})`;glitch(p,L);
