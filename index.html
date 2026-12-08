@@ -219,21 +219,84 @@ nav ul a:hover{color:#fff;background:#ffffff12}
 </div></section>
 
 <style>
-#process{background:var(--card);border-block:1px solid var(--line)}
-.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
-.st{position:relative;padding:22px 22px 22px 0}
-.st .blk{border:2px solid var(--ink);border-radius:6px;padding:16px;background:var(--bg);position:relative;height:100%}
-.st:not(:last-child)::after{content:"";position:absolute;top:44px;right:0;width:22px;height:2px;background:var(--sig)}
-.st:not(:last-child)::before{content:"";position:absolute;top:39px;right:-2px;border:6px solid transparent;border-left:8px solid var(--sig);z-index:1}
-.st h3{font-size:18px;margin-bottom:8px}
-.st p{margin:0;font-size:15px;color:var(--mute)}
-.pin{font:500 13px "IBM Plex Mono",monospace;color:var(--cu);display:block;margin-bottom:6px}
-@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.st{padding:0 0 26px 0}.st:not(:last-child)::after{top:auto;bottom:4px;right:auto;left:28px;width:2px;height:22px}.st:not(:last-child)::before{top:auto;bottom:-4px;right:auto;left:23px;border:6px solid transparent;border-top:8px solid var(--sig)}}
+#process{background:var(--card);border-block:1px solid var(--line);overflow:hidden}
+#process .kick{display:inline-flex;align-items:center;gap:8px;font:600 12.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--cu);margin-bottom:10px}
+#process .kick i{width:8px;height:8px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 4px color-mix(in srgb,var(--sig) 25%,transparent)}
+#process h2 em{font-style:normal;color:var(--cu)}
+.itg{position:relative;display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) minmax(0,230px);align-items:center;gap:24px;margin-top:34px}
+.iwire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.iwire path{fill:none;stroke:var(--sig);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.iwire .ah{fill:var(--sig);stroke:none}
+.iwire .ok{stroke-dasharray:6 6}
+.iwire text{font:600 12px 'IBM Plex Mono',monospace;fill:var(--cu)}
+.ibox{border:2px solid var(--ink);border-radius:8px;padding:16px;background:var(--bg);position:relative;z-index:1}
+.ibox.in{align-self:start;margin-top:4%}
+.ibox .pin{font:500 13px "IBM Plex Mono",monospace;color:var(--cu);display:block;margin-bottom:6px}
+.ibox h3{font-size:17px;margin:0 0 6px}.ibox p{margin:0;font-size:14.5px;color:var(--mute)}
+.ibox.out{border-style:dashed;transition:border-color .4s,background .4s}
+.ibox.out.pass{border-style:solid;border-color:#1f9d55;background:color-mix(in srgb,#1f9d55 9%,var(--bg))}
+.ibox.out .gate{display:inline-block;margin-top:10px;font:600 12px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.ibox.out.pass .gate{border-color:#1f9d55;color:#1f9d55}
+.loopw{position:relative;max-width:540px;width:100%;margin:0 auto;aspect-ratio:1;z-index:1}
+.loopw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.loopw .trk{fill:none;stroke:var(--line);stroke-width:14}
+.loopw .trk2{fill:none;stroke:var(--sig);stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round;opacity:.65}
+.loopw .arr{fill:var(--sig)}
+.loopw .trail{fill:none;stroke:var(--sig);stroke-width:6;stroke-linecap:round}
+.loopw .pulse{fill:var(--sig)}
+.loopw .halo{fill:var(--sig);opacity:.25}
+.lc{position:absolute;inset:25%;display:grid;place-items:center;text-align:center;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--cu) 10%,transparent),transparent 70%)}
+.lc .it{display:block;font:800 clamp(24px,3.3vw,44px)/1 Archivo,system-ui,sans-serif;font-stretch:80%;letter-spacing:.02em;color:var(--ink)}
+.lc .rev{display:inline-block;margin-top:10px;font:600 14px "IBM Plex Mono",monospace;color:var(--cu);padding:4px 10px;border:1.5px solid var(--cu);border-radius:999px;min-width:6.5em}
+.lc small{display:block;margin:10px auto 0;font-size:13.5px;line-height:1.4;color:var(--mute);max-width:15em;min-height:4.2em}
+.lc small b{color:var(--ink)}
+.lcm{display:none}
+.nd{position:absolute;width:min(34%,176px);transform:translate(-50%,-50%);text-align:left;border:2px solid var(--ink);border-radius:8px;background:var(--bg);padding:11px 13px;cursor:pointer;font:inherit;color:inherit;transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .35s,border-color .35s}
+.nd .pin{font:500 12px "IBM Plex Mono",monospace;color:var(--cu);display:block;margin-bottom:3px}
+.nd h3{font-size:16px;margin:0}
+.nd p{display:none}
+.nd.on{border-color:var(--sig);box-shadow:0 0 0 4px color-mix(in srgb,var(--sig) 28%,transparent),0 10px 26px -10px #0006;transform:translate(-50%,-50%) scale(1.06);z-index:2}
+.nd:focus-visible{outline:3px solid var(--cu);outline-offset:3px}
+.nd.n0{left:50%;top:12.5%}.nd.n1{left:87.5%;top:50%}.nd.n2{left:50%;top:87.5%}.nd.n3{left:12.5%;top:50%}
+.ilog{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ilog div{border-left:3px solid var(--sig);padding:4px 0 4px 14px}
+.ilog b{display:block;font-size:15.5px;margin-bottom:3px}
+.ilog span{font-size:14.5px;color:var(--mute)}
+@media(max-width:1000px){.itg{grid-template-columns:minmax(0,1fr);gap:40px}.iwire{display:none}.ibox{max-width:520px;width:100%;justify-self:center;margin-top:0}
+ .ibox.in::after,.ibox.out::before{content:"";position:absolute;left:50%;width:2.5px;height:30px;background:var(--sig);transform:translateX(-50%)}.ibox.in::after{bottom:-34px}.ibox.out::before{top:-34px}
+ .ibox.in::before,.ibox.out::after{content:"";position:absolute;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top:9px solid var(--sig)}.ibox.in::before{bottom:-40px}.ibox.out::after{top:-12px}}
+@media(max-width:620px){.lc .it{font-size:21px}.lc .rev{font-size:12px;margin-top:6px}.loopw{width:86%}.nd{width:40%;padding:8px 9px}.nd .pin{font-size:11px}.nd h3{font-size:14px}.lc small{display:none}.lcm{display:block;margin:-18px auto 0;max-width:520px;text-align:center;font-size:14px;color:var(--mute);min-height:4.4em}.lcm b{color:var(--ink)}.ilog{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.nd{transition:none}}
 </style>
 <section class="band" id="process"><div class="wrap">
-  <h2>How I take a board from idea to working hardware</h2>
-  <p class="lede">The same signal path runs through every project, and each write-up shows the evidence from every stage.</p>
-  <div class="flow" id="flow"></div>
+  <span class="kick"><i></i>Process</span>
+  <h2>Build it, test it, learn, <em>build it again</em>.</h2>
+  <p class="lede">Iteration is the one rule I don't break. Every design starts as a quick prototype, gets tested against real measurements, and goes back around the loop until the data says it works. Each write-up shows the revisions it took to get there.</p>
+  <div class="itg" id="itg"><svg class="iwire" id="iwire" aria-hidden="true"></svg>
+    <div class="ibox in"><span class="pin">IN</span><h3>Requirements</h3><p>Define the problem, constraints, power budget and what “working” has to mean in numbers.</p></div>
+    <div class="loopw" id="loopw">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <circle class="trk" cx="200" cy="200" r="150"/>
+        <circle class="trk2" cx="200" cy="200" r="150"/>
+        <path class="trail" id="ltrail" d=""/>
+        <g id="larr"></g>
+        <circle class="halo" id="lhalo" r="16" cx="200" cy="50"/>
+        <circle class="pulse" id="lpulse" r="7" cx="200" cy="50"/>
+      </svg>
+      <div class="lc"><div><b class="it">ITERATE</b><span class="rev" id="lrev" data-noi18n>rev A</span><small id="lcap" aria-live="polite">Each lap is a new revision.</small></div></div>
+      <button type="button" class="nd n0" data-i="0"><span class="pin">01</span><h3>Prototype</h3><p>Build the quickest version that can answer a question: breadboard, dev board or a first PCB spin.</p></button>
+      <button type="button" class="nd n1" data-i="1"><span class="pin">02</span><h3>Test</h3><p>Power it up under real conditions: scope the rails, log the sensors and try hard to break it.</p></button>
+      <button type="button" class="nd n2" data-i="2"><span class="pin">03</span><h3>Measure &amp; learn</h3><p>Compare the data with the requirements and pin down what failed, and why.</p></button>
+      <button type="button" class="nd n3" data-i="3"><span class="pin">04</span><h3>Revise</h3><p>Change the schematic, layout or firmware, then go around again with the next revision.</p></button>
+    </div>
+    <p class="lcm" id="lcapm">Each lap is a new revision.</p>
+    <div class="ibox out" id="lout"><span class="pin">OUT</span><h3>Release</h3><p>Only once every requirement is met on the bench, and documented.</p><span class="gate" id="lgate">Gate: all tests pass</span></div>
+  </div>
+  <div class="ilog">
+    <div><b>Prototype early</b><span>A rough build on the bench teaches more than another hour on the schematic.</span></div>
+    <div><b>Test to fail</b><span>I look for the conditions that break a design before anyone else finds them.</span></div>
+    <div><b>Keep every revision</b><span>Each change is logged with the measurement that justified it.</span></div>
+  </div>
 </div></section>
 
 <style>
@@ -1294,7 +1357,42 @@ const fp=n=>{let pads='';for(let i=0;i<6;i++){pads+=`<rect x="${92+i*36}" y="14"
  return `<svg viewBox="0 0 400 120" aria-hidden="true"><g fill="none" stroke="var(--line)" stroke-width="2"><rect x="80" y="30" width="240" height="60" rx="4" stroke-dasharray="6 5"/><circle cx="96" cy="46" r="4"/></g><rect x="82" y="32" width="3" height="56" fill="var(--sig)" opacity=".6"><animate attributeName="x" values="82;315;82" dur="4s" repeatCount="indefinite"/></rect><g fill="var(--cu)" opacity=".55">${pads}</g><text x="200" y="66" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="14" fill="var(--mute)">${n?'DNP':'TBD'}</text></svg>`};
 const G=document.getElementById('grid');
 G.innerHTML=`<a class="pcard" href="#light-switch"><div class="art"><svg viewBox="0 0 400 170" aria-hidden="true"><rect width="400" height="170" fill="#140b2a"/><rect x="0" y="60" width="120" height="44" fill="#2c1f45"/><rect x="200" y="60" width="40" height="44" fill="#2c1f45"/><rect class="glow" x="0" y="104" width="240" height="66" fill="#ffd23f" opacity="0"><animate attributeName="opacity" values="0;0;.16;.16;0" keyTimes="0;.47;.52;.9;1" dur="5s" repeatCount="indefinite"/></rect><line x1="120" y1="72" x2="200" y2="72" stroke="#ff3b2f" stroke-width="3"><animate attributeName="stroke-opacity" values="1;1;.12;.12;1;1" keyTimes="0;.21;.22;.31;.32;1" dur="5s" repeatCount="indefinite"/></line><line x1="120" y1="92" x2="200" y2="92" stroke="#ff3b2f" stroke-width="3"><animate attributeName="stroke-opacity" values="1;1;.12;.12;1;1" keyTimes="0;.30;.31;.39;.40;1" dur="5s" repeatCount="indefinite"/></line><circle cx="116" cy="72" r="4" fill="#9d6bff"/><circle cx="116" cy="92" r="4" fill="#9d6bff"/><g><animateTransform attributeName="transform" type="translate" values="0 -122;0 18;0 18" keyTimes="0;.6;1" dur="5s" repeatCount="indefinite"/><ellipse cx="160" cy="132" rx="20" ry="11" fill="#e4ddf2"/><circle cx="160" cy="132" r="7" fill="#ab9cc9"/></g><rect x="282" y="40" width="64" height="92" rx="8" fill="#e9e6df"/><rect x="306" y="56" width="16" height="64" rx="4" fill="#d3cfc5"/><g><animateTransform attributeName="transform" type="translate" values="0 30;0 30;0 0;0 0;0 30" keyTimes="0;.45;.48;.92;1" dur="5s" repeatCount="indefinite"/><rect x="306" y="58" width="16" height="30" rx="5" fill="#fbfaf6" stroke="#a9a497"/></g><rect x="352" y="70" width="40" height="30" rx="4" fill="#161a1e"/><path d="M360 85L318 64" stroke="#f2f2f2" stroke-width="6" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="30 360 85;30 360 85;-8 360 85;-8 360 85;30 360 85" keyTimes="0;.42;.48;.92;1" dur="5s" repeatCount="indefinite"/></path><circle cx="314" cy="22" r="22" fill="#ffd23f" opacity="0"><animate attributeName="opacity" values="0;0;.35;.35;0" keyTimes="0;.47;.5;.92;1" dur="5s" repeatCount="indefinite"/></circle><circle cx="314" cy="22" r="10" fill="#2c1f45" stroke="#a99cc6" stroke-width="2"><animate attributeName="fill" values="#2c1f45;#2c1f45;#fff3b8;#fff3b8;#2c1f45" keyTimes="0;.47;.5;.92;1" dur="5s" repeatCount="indefinite"/></circle><text x="12" y="20" font-family="IBM Plex Mono,monospace" font-size="12" fill="#a99cc6">count <tspan fill="#ffd23f">0<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.39;.4;.95;1" dur="5s" repeatCount="indefinite"/></tspan></text><text x="64" y="20" font-family="IBM Plex Mono,monospace" font-size="12" fill="#ffd23f" opacity="0">1<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.39;.4;.95;1" dur="5s" repeatCount="indefinite"/></text></svg></div><div class="b"><span class="rd">U1<i>In progress</i></span><h3>Autonomous occupancy-sensing light switch</h3><p>ESP32, IR break-beams and an MG996R servo that count people in a room and flick the light switch for them.</p><span class="go">See the build and animation →</span></div></a><a class="pcard" href="#otv"><div class="art"><svg viewBox="0 0 400 170" aria-hidden="true"><rect width="400" height="170" fill="#140b2a"/><rect x="20" y="30" width="360" height="120" fill="#3a3d40" stroke="#9a7048" stroke-width="4"/><rect x="326" y="32" width="52" height="116" fill="#ffd23f" opacity="0"><animate attributeName="opacity" values="0;0;.28;0" keyTimes="0;.8;.88;1" dur="7s" repeatCount="indefinite"/></rect><rect x="150" y="45" width="16" height="40" fill="#f1efe9"/><rect x="230" y="100" width="16" height="40" fill="#f1efe9"/><rect x="320" y="34" width="6" height="112" fill="#5b3a24"/><path id="u2path" d="M70 120Q120 110 140 100T200 92T262 70T360 100" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="7 6" stroke-opacity=".7"><animate attributeName="stroke-dashoffset" values="26;0" dur="1s" repeatCount="indefinite"/></path><circle cx="62" cy="62" r="11" fill="#151719" stroke="#c9ced4" stroke-width="3"/><circle cx="62" cy="62" r="11" fill="none" stroke="#ffd23f" stroke-width="2" opacity="0"><animate attributeName="r" values="11;11;22" keyTimes="0;.02;.18" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.02;.18;1" dur="7s" repeatCount="indefinite"/></circle><path d="M40 20L200 20" stroke="#c5cbd1" stroke-width="3"/><rect x="113" y="16" width="14" height="10" rx="2" fill="#111"/><path d="M120 26L60 140M120 26L200 140" stroke="#ffd23f" stroke-opacity=".3"><animate attributeName="stroke-opacity" values=".15;.45;.15" dur="2s" repeatCount="indefinite"/></path><g><animateMotion dur="7s" repeatCount="indefinite" rotate="auto" keyPoints="0;0;1;1" keyTimes="0;.12;.82;1" calcMode="linear"><mpath href="#u2path"/></animateMotion><circle r="10" fill="none" stroke="#9d6bff" stroke-width="2" opacity=".0"><animate attributeName="r" values="4;26" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="1.2s" repeatCount="indefinite"/></circle><rect x="-17" y="-12" width="34" height="24" rx="3" fill="#d8b98b"/><rect x="6" y="-4" width="8" height="8" fill="#22a34a"/><rect x="-14" y="-15" width="10" height="5" rx="1" fill="#161616"/><rect x="-14" y="10" width="10" height="5" rx="1" fill="#161616"/><path d="M17 0l9 -7v14z" fill="#ffd23f" opacity=".85"><animate attributeName="opacity" values=".2;.9;.2" dur=".8s" repeatCount="indefinite"/></path></g><text x="26" y="163" font-family="IBM Plex Mono,monospace" font-size="11" fill="#a99cc6">x, y, θ over Wi-Fi</text></svg></div><div class="b"><span class="rd">U2<i>ENES100</i></span><h3>Over Terrain Vehicle (OTV)</h3><p>Autonomous rover that reads a hidden signal\u2019s duty cycle from a payload pylon and navigates an obstacle arena using overhead vision over Wi-Fi.</p><span class="go">See the mission story →</span></div></a>`+(projects.length?projects.map(p=>`<article class="card"><div class="body"><span class="rd">${esc(p.rd)}</span><h3>${esc(p.t)}</h3><dl><div><dt>Problem: </dt><dd>${esc(p.p)}</dd></div><div><dt>Approach: </dt><dd>${esc(p.a)}</dd></div><div><dt>Result: </dt><dd>${esc(p.r)}</dd></div></dl><a href="${esc(p.link)}">Documentation →</a></div></article>`).join(''):slots.map(([rd,h,p],i)=>`<div class="slot"><span class="rd">${rd} · coming soon</span>${fp(i)}<h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join(''));
-document.getElementById('flow').innerHTML=flow.map(([pin,h,p])=>`<div class="st"><div class="blk"><span class="pin">${pin}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
+/* ---------- process: iteration loop ---------- */
+(function(){const w=document.getElementById('loopw');if(!w)return;
+ const C=200,R=150,pulse=document.getElementById('lpulse'),halo=document.getElementById('lhalo'),trail=document.getElementById('ltrail'),rev=document.getElementById('lrev'),out=document.getElementById('lout'),gate=document.getElementById('lgate');
+ const nodes=[...w.querySelectorAll('.nd')],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* arrowheads between the four stages (clockwise) */
+ const ag=document.getElementById('larr');for(const d of [45,135,225,315]){const a=(d-90)*Math.PI/180,x=C+R*Math.cos(a),y=C+R*Math.sin(a);
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','arr');p.setAttribute('d','M-7,-9 L9,0 L-7,9 Z');p.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${d})`);ag.appendChild(p)}
+ const pos=t=>{const a=t*2*Math.PI-Math.PI/2;return [C+R*Math.cos(a),C+R*Math.sin(a)]};
+ const LETTERS='ABCDEF';let lap=0,pinned=-1,t=0,last=0,vis=false,raf=0;
+ const cap=document.getElementById('lcap'),capm=document.getElementById('lcapm');let shown=-1;
+ const setOn=i=>{nodes.forEach((n,k)=>{n.classList.toggle('on',k===i);n.setAttribute('aria-pressed',String(k===i&&pinned===k))});
+  if(i!==shown){shown=i;const h=nodes[i].querySelector('h3').textContent,p=nodes[i].querySelector('p').textContent;for(const el of [cap,capm]){el.textContent='';const b=document.createElement('b');b.textContent=h+'. ';el.append(b,p)}}};
+ const setRev=()=>{rev.textContent='rev '+LETTERS[Math.min(lap,LETTERS.length-1)];const pass=lap>=LETTERS.length-1;out.classList.toggle('pass',pass);gate.textContent=pass?'✓ All tests pass':'Gate: all tests pass'};
+ function draw(){const [x,y]=pos(t);pulse.setAttribute('cx',x.toFixed(1));pulse.setAttribute('cy',y.toFixed(1));halo.setAttribute('cx',x.toFixed(1));halo.setAttribute('cy',y.toFixed(1));
+  const t0=Math.max(0,t-.12),[x0,y0]=pos(t0);trail.setAttribute('d',`M${x0.toFixed(1)},${y0.toFixed(1)} A${R},${R} 0 0 1 ${x.toFixed(1)},${y.toFixed(1)}`);
+  halo.setAttribute('r',(14+4*Math.sin(performance.now()/180)).toFixed(1));
+  if(pinned<0)setOn(Math.floor(((t+.125)%1)*4)%4)}
+ function frame(now){raf=0;if(!vis)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+  if(pinned<0){t+=dt/7.2;if(t>=1){t-=1;lap=(lap+1)%(LETTERS.length+1);if(lap===LETTERS.length)lap=0;setRev()}}
+  draw();raf=requestAnimationFrame(frame)}
+ nodes.forEach((n,i)=>n.addEventListener('click',()=>{if(pinned===i){pinned=-1;last=0}else{pinned=i;t=i/4;draw()}setOn(i)}));
+ /* wires: requirements feed the prototype, a passing test exits to release */
+ const itg=document.getElementById('itg'),wire=document.getElementById('iwire'),inB=itg.querySelector('.ibox.in');
+ function wires(){if(getComputedStyle(wire).display==='none')return;const g=itg.getBoundingClientRect(),rel=r=>({l:r.left-g.left,r:r.right-g.left,t:r.top-g.top,b:r.bottom-g.top,cy:(r.top+r.bottom)/2-g.top,cx:(r.left+r.right)/2-g.left});
+  const a=rel(inB.getBoundingClientRect()),p=rel(nodes[0].getBoundingClientRect()),t=rel(nodes[1].getBoundingClientRect()),o=rel(out.getBoundingClientRect());
+  const x1=a.r,y1=a.t+34,x2=p.l,y2=p.cy,mx=Math.min(x2-24,x1+(x2-x1)*.5);
+  const x3=t.r,y3=t.cy,x4=o.l,y4=o.cy,m2=x3+(x4-x3)*.5;
+  wire.setAttribute('viewBox',`0 0 ${g.width} ${g.height}`);
+  wire.innerHTML=`<path d="M${x1},${y1} H${mx} V${y2} H${x2-9}"/><path class="ah" d="M${x2-1},${y2} l-11,-6.5 v13 z"/>`+
+   `<path class="ok" d="M${x3},${y3} H${m2} V${y4} H${x4-9}"/><path class="ah" d="M${x4-1},${y4} l-11,-6.5 v13 z"/>`+
+   `<text x="${(x3+x4)/2}" y="${Math.min(y3,y4)-10}" text-anchor="middle">pass ✓</text>`}
+ addEventListener('resize',wires);new ResizeObserver(wires).observe(itg);
+ setRev();draw();setOn(0);wires();
+ if(RM){return}
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf){last=0;raf=requestAnimationFrame(frame)}}).observe(w);
+})();
 document.getElementById('sk').innerHTML=skills.map(([h,l])=>`<div class="sk"><h3>${esc(h)}</h3><ul>${l.map(([n,d])=>`<li tabindex="0" data-d="${esc(d)}">${esc(n)}</li>`).join('')}</ul></div>`).join('');
 const tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
 let tipFor=null;
