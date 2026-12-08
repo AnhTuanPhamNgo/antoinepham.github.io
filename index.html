@@ -249,7 +249,7 @@ nav ul a:hover{color:#fff;background:#ffffff12}
 .lc .it{display:block;font:800 clamp(24px,3.3vw,44px)/1 Archivo,system-ui,sans-serif;font-stretch:80%;letter-spacing:.02em;color:var(--ink)}
 .lc .rev{display:inline-block;margin-top:10px;font:600 14px "IBM Plex Mono",monospace;color:var(--cu);padding:4px 10px;border:1.5px solid var(--cu);border-radius:999px;min-width:6.5em}
 .lc small{display:block;margin:10px auto 0;font-size:13.5px;line-height:1.4;color:var(--mute);max-width:15em;min-height:4.2em}
-.lc small b{color:var(--ink)}
+.lc small b,.lcm b{display:block;color:var(--ink);margin-bottom:2px}
 .lcm{display:none}
 .nd{position:absolute;width:min(34%,176px);transform:translate(-50%,-50%);text-align:left;border:2px solid var(--ink);border-radius:8px;background:var(--bg);padding:11px 13px;cursor:pointer;font:inherit;color:inherit;transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .35s,border-color .35s}
 .nd .pin{font:500 12px "IBM Plex Mono",monospace;color:var(--cu);display:block;margin-bottom:3px}
@@ -1368,8 +1368,9 @@ G.innerHTML=`<a class="pcard" href="#light-switch"><div class="art"><svg viewBox
  const LETTERS='ABCDEF';let lap=0,pinned=-1,t=0,last=0,vis=false,raf=0;
  const cap=document.getElementById('lcap'),capm=document.getElementById('lcapm');let shown=-1;
  const setOn=i=>{nodes.forEach((n,k)=>{n.classList.toggle('on',k===i);n.setAttribute('aria-pressed',String(k===i&&pinned===k))});
-  if(i!==shown){shown=i;const h=nodes[i].querySelector('h3').textContent,p=nodes[i].querySelector('p').textContent;for(const el of [cap,capm]){el.textContent='';const b=document.createElement('b');b.textContent=h+'. ';el.append(b,p)}}};
- const setRev=()=>{rev.textContent='rev '+LETTERS[Math.min(lap,LETTERS.length-1)];const pass=lap>=LETTERS.length-1;out.classList.toggle('pass',pass);gate.textContent=pass?'✓ All tests pass':'Gate: all tests pass'};
+  if(i!==shown){shown=i;const h=nodes[i].querySelector('h3').textContent,p=nodes[i].querySelector('p').textContent;for(const el of [cap,capm]){el.textContent='';const b=document.createElement('b');b.textContent=h;const s=document.createElement('span');s.textContent=p;el.append(b,s)}}};
+ const REVW={vi:'Phiên bản',ko:'리비전',zh:'版本',es:'Rev.'},pageLang=()=>{try{return(new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||'en').toLowerCase()}catch(e){return'en'}};
+ const setRev=()=>{rev.textContent=(REVW[pageLang()]||'rev')+' '+LETTERS[Math.min(lap,LETTERS.length-1)];const pass=lap>=LETTERS.length-1;out.classList.toggle('pass',pass);gate.textContent=pass?'✓ All tests pass':'Gate: all tests pass'};
  function draw(){const [x,y]=pos(t);pulse.setAttribute('cx',x.toFixed(1));pulse.setAttribute('cy',y.toFixed(1));halo.setAttribute('cx',x.toFixed(1));halo.setAttribute('cy',y.toFixed(1));
   const t0=Math.max(0,t-.12),[x0,y0]=pos(t0);trail.setAttribute('d',`M${x0.toFixed(1)},${y0.toFixed(1)} A${R},${R} 0 0 1 ${x.toFixed(1)},${y.toFixed(1)}`);
   halo.setAttribute('r',(14+4*Math.sin(performance.now()/180)).toFixed(1));
