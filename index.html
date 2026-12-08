@@ -1605,7 +1605,7 @@ if(window.THREE&&host){
  const W=1.0,DEP=2.0,H=2.4;
  const wallM=M(0xffffff,{map:blockTex,roughness:.95});
  const plane=(w,h,mat,pos,rot)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),mat);m.position.set(...pos);m.rotation.set(...rot);sc.add(m);return m};
- plane(W,DEP+1.2,M(0xcfc8bd,{map:floorTex,roughness:.8}),[0,0,DEP/2-.4],[-Math.PI/2,0,0]);
+ plane(W,DEP+.2,M(0xcfc8bd,{map:floorTex,roughness:.8}),[0,0,(DEP+.2)/2],[-Math.PI/2,0,0]);/* room floor stops at the door wall */
  plane(DEP+.4,H,wallM,[-W/2,H/2,DEP/2-.2],[0,Math.PI/2,0]);
  plane(DEP+.4,H,wallM,[W/2,H/2,DEP/2-.2],[0,-Math.PI/2,0]);
  /* door wall with doorway */
@@ -1614,7 +1614,7 @@ if(window.THREE&&host){
  const trim=M(0xf3efe4,{roughness:.5});
  [[-dW/2-.03,dH/2,.02,.06,dH],[dW/2+.03,dH/2,.02,.06,dH],[0,dH+.03,.02,dW+.12,.06]].forEach(([x,y,z,w,h])=>{const b=new T.Mesh(new T.BoxGeometry(w,h,.04),trim);b.position.set(x,y,z);sc.add(b)});
  plane(dW,dH,M(0x1a1426,{roughness:1}),[0,dH/2,-.9],[0,0,0]);/* dim hallway */
- plane(dW,1.0,M(0x2a2236),[0,0,-.45],[-Math.PI/2,0,0]);
+ plane(dW+.02,.9,M(0x2a2236,{roughness:1}),[0,-.002,-.45],[-Math.PI/2,0,0]);
  const door=new T.Group();door.position.set(dW/2,0,-.01);sc.add(door);
  const leaf=new T.Mesh(new T.BoxGeometry(dW,dH,.045),M(0xffffff,{map:woodTex,roughness:.55}));leaf.position.set(-dW/2,dH/2,0);door.add(leaf);door.rotation.y=-1.25;
  const handle=new T.Mesh(new T.BoxGeometry(.14,.02,.03),M(0xb8bcc2,{metalness:.8,roughness:.3}));handle.position.set(-dW+.1,1.0,.05);door.add(handle);
