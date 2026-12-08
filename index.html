@@ -488,7 +488,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="istep" aria-live="polite">
         <div class="inav"><button type="button" id="iPrev" aria-label="Previous step">←</button><ol id="iDots"></ol><button type="button" id="iNext" aria-label="Next step">→</button></div>
         <span class="ik" id="iK"></span><h3 id="iH"></h3><p id="iP"></p>
-        <div class="iacts"><button type="button" class="iplay" id="iPlay">▶ Play the tour</button><button type="button" class="iphotos" id="iPhotos">Find it in the photos ↓</button></div>
+        <div class="iacts"><button type="button" class="iplay" id="iPlay">▶ Play the tour</button><button type="button" class="iphotos" id="iPhotos">Find it in the photos ↓</button><button type="button" class="iclear" id="iClear" hidden>✕ Clear selection</button></div>
       </div>
       <div class="ihud">
         <div><span>D26 · outer beam</span><b id="i26">3.3 V · 1</b></div>
@@ -499,7 +499,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="iser"><span>Serial monitor · 115200 baud</span><pre id="iSer" data-noi18n>Occupancy light switch ready. People in room: 0</pre></div>
     </div>
   </div>
-  <div class="iphh"><h3>The real build</h3><p>Each number matches a label in the 3D model. Tap one to fly the model to that part.</p></div>
+  <div class="iphh"><h3>The real build</h3><p>Each number matches a label in the 3D model. Tap one to fly the model to that part, and tap it again to deselect.</p></div>
   <div class="iph">
     <figure><div class="iphw"><img src="proto-switch-wall.jpg" alt="The controller beside the light switch: power input, power distribution board, two buck converters, breadboard and ESP32, with the IR receivers" width="1500" height="2000" loading="lazy" decoding="async"><button type="button" class="ipin l" data-k="jack" aria-pressed="false" style="left:67.8%;top:36.7%;--c:#ff6b5b"><b>1</b><span>DC input jack</span></button><button type="button" class="ipin l" data-k="pdb" aria-pressed="false" style="left:70.2%;top:12.5%;--c:#ff6b5b"><b>2</b><span>Power distribution board</span></button><button type="button" class="ipin l" data-k="buckL" aria-pressed="false" style="left:77.8%;top:17.5%;--c:#f7a8ff"><b>3</b><span>Buck converter · logic rail</span></button><button type="button" class="ipin u" data-k="buckS" aria-pressed="false" style="left:63.9%;top:9.6%;--c:#ffb347"><b>4</b><span>Buck converter · servo rail</span></button><button type="button" class="ipin l" data-k="bb" aria-pressed="false" style="left:69.3%;top:24.0%;--c:#e8d9ff"><b>5</b><span>Breadboard · rails + pull-ups</span></button><button type="button" class="ipin l" data-k="esp" aria-pressed="false" style="left:63.9%;top:46.7%;--c:#ffd23f"><b>6</b><span>ESP32 DevKit</span></button><button type="button" class="ipin r" data-k="usb" aria-pressed="false" style="left:55%;top:80%;--c:#9a8fb3"><b>7</b><span>USB · programming + serial</span></button><button type="button" class="ipin r" data-k="rxO" aria-pressed="false" style="left:50.6%;top:52.9%;--c:#ffd23f"><b>8</b><span>IR receiver · outer → D26</span></button><button type="button" class="ipin l" data-k="rxI" aria-pressed="false" style="left:74.4%;top:74.6%;--c:#ffd23f"><b>9</b><span>IR receiver · inner → D27</span></button><button type="button" class="ipin r" data-k="sw" aria-pressed="false" style="left:41.1%;top:35%;--c:#c9c0dd"><b>13</b><span>Light switch</span></button></div><figcaption>Light-switch wall: DC input, power distribution board, two buck converters, breadboard, ESP32 and the two IR receivers. The servo hanging below isn't fitted yet. <a href="proto-switch-wall.jpg" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure>
     <figure><div class="iphw"><img src="proto-mirror-wall.jpg" alt="The two IR emitters on the mirror wall, with their wires running down and along the floor" width="1500" height="2000" loading="lazy" decoding="async"><button type="button" class="ipin r" data-k="emO" aria-pressed="false" style="left:49.4%;top:22.1%;--c:#9d6bff"><b>10</b><span>IR emitter · outer</span></button><button type="button" class="ipin r" data-k="emI" aria-pressed="false" style="left:15.6%;top:36.7%;--c:#9d6bff"><b>11</b><span>IR emitter · inner</span></button><button type="button" class="ipin r" data-k="floor" aria-pressed="false" style="left:46.7%;top:87%;--c:#f7a8ff"><b>12</b><span>Wires run along the floor</span></button></div><figcaption>Mirror wall: the two IR emitters, wired back along the floor to the controller. <a href="proto-mirror-wall.jpg" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure>
@@ -551,6 +551,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .iplay{align-self:flex-start;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #ffd23f;background:transparent;color:#ffd23f;font:600 13.5px Archivo,system-ui,sans-serif;cursor:pointer}
 .iphotos{min-height:40px;padding:0 12px;border:0;background:none;color:#c9b8f5;font:600 13.5px Archivo,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .iphotos:hover{color:#fff}
+.iclear{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #ffffff40;background:#170e2e;color:#fff;font:600 13.5px Archivo,system-ui,sans-serif;cursor:pointer}
+.iclear:hover{border-color:#ffd23f}
+.iclear[hidden]{display:none}
 .iphh{margin-top:28px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
 .iphh h3{margin:0;color:#fff;font-size:clamp(18px,1.6vw,22px)}
 .iphh p{margin:0;color:#b3a8cc;font-size:14.5px}
@@ -1720,8 +1723,8 @@ if(window.THREE&&host){
   {h:'7 · Someone walks out',p:'Now the inner beam breaks first, then the outer. The ESP32 subtracts one (never below zero). When the room is empty, the light should go off.',v:[0,1.0,.4,.14,.08,2.25],tags:'emO emI rxO rxI esp',flow:['sigO','sigI'],act:'out'},
   {h:'8 · The control loop',p:'The firmware reads both beams on every loop, debounces each one for 30 ms, and gives a crossing 1.5 s to finish. After every event it ignores the sensors for 5 s so a swinging door can’t count twice. The USB cable is for programming and the serial monitor.',v:[.42,1.32,.8,-1.15,.08,.85],tags:'esp usb bb rxO rxI',flow:['sigO','sigI','log','usb']}];
  const dots=$('iDots');STEPS.forEach((s,i)=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i===0?'Overview':'Step '+i));b.onclick=()=>{stopTour();go(i)};li.appendChild(b);dots.appendChild(li)});
- let cur=0,activeFlow=new Set(),tour=null;
- function go(i){cur=(i+STEPS.length)%STEPS.length;const s=STEPS[cur];
+ let cur=0,activeFlow=new Set(),tour=null,sel=null;const clearBtn=$('iClear');
+ function go(i){sel=null;clearBtn.hidden=true;cur=(i+STEPS.length)%STEPS.length;const s=STEPS[cur];
   $('iK').textContent=cur===0?'Overview':('Step '+cur+' of '+(STEPS.length-1));$('iH').textContent=s.h;$('iP').textContent=s.p;
   [...dots.querySelectorAll('button')].forEach((b,j)=>b.classList.toggle('on',j===cur));
   goal.t.set(s.v[0],s.v[1],s.v[2]);goal.th=s.v[3];goal.ph=s.v[4];goal.r=s.v[5];
@@ -1751,8 +1754,11 @@ if(window.THREE&&host){
   else if(p.x>0){goal.t.set(p.x-.03,p.y,p.z);goal.th=-1.22;goal.ph=.06;goal.r=k==='usb'?.75:.55}
   else{goal.t.set(p.x+.03,p.y,p.z);goal.th=1.3;goal.ph=.06;goal.r=.6}
   $('iK').textContent='Part '+NUM[k];$('iH').textContent=TAGS[k][0];$('iP').textContent=PART[k][0];
-  [...dots.querySelectorAll('button')].forEach(b=>b.classList.remove('on'));hilite(new Set([k]));setFlow(PART[k][1])}
- pins.forEach(p=>p.addEventListener('click',()=>{focusPart(p.dataset.k);const b=host.getBoundingClientRect();if(b.top<0||b.bottom>innerHeight)host.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}));
+  [...dots.querySelectorAll('button')].forEach(b=>b.classList.remove('on'));hilite(new Set([k]));setFlow(PART[k][1]);sel=k;clearBtn.hidden=false}
+ function clearSel(){if(sel)go(cur)}
+ clearBtn.onclick=clearSel;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)clearSel()});
+ pins.forEach(p=>p.addEventListener('click',()=>{if(sel===p.dataset.k){clearSel();return}focusPart(p.dataset.k);const b=host.getBoundingClientRect();if(b.top<0||b.bottom>innerHeight)host.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}));
  $('iPhotos').onclick=()=>{const g=document.querySelector('#installed .iph');g.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};
  $('iPrev').onclick=()=>{stopTour();go(cur-1)};$('iNext').onclick=()=>{stopTour();go(cur+1)};
  const playBtn=$('iPlay');
