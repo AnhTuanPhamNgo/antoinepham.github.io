@@ -1977,6 +1977,14 @@ if(window.THREE&&host){
   hornP.add(fork)}
  /* centre the assembly */
  const bb=new T.Box3().setFromObject(asm),c=bb.getCenter(new T.Vector3());asm.position.sub(c);const piv=new T.Group();sc.add(piv);piv.add(asm);
+ /* servo lead: brown / red / orange, out of the back of the case, down and away, fading out */
+ {const fc=document.createElement('canvas');fc.width=256;fc.height=4;const fg=fc.getContext('2d'),gr=fg.createLinearGradient(0,0,256,0);gr.addColorStop(0,'#fff');gr.addColorStop(.45,'#fff');gr.addColorStop(1,'#000');fg.fillStyle=gr;fg.fillRect(0,0,256,4);
+  const fade=new T.CanvasTexture(fc);
+  const path=[[-24.5,77.5,90.5],[-31,76,99],[-38,66,104],[-42,40,100],[-44,5,90],[-46,-35,80],[-48,-80,72]];
+  [[0x6b3e1f,-2.1],[0xd23b2e,0],[0xf2a23a,2.1]].forEach(([col,off])=>{
+   const crv=new T.CatmullRomCurve3(path.map(([x,y,z],i)=>new T.Vector3(x+(i?0:0),y,z+off*(i?1:.6))));
+   const m=new T.Mesh(new T.TubeGeometry(crv,90,.95,8,false),new T.MeshStandardMaterial({color:col,roughness:.6,transparent:true,alphaMap:fade,depthWrite:false}));
+   servo.add(m)})}
  const wall=new T.GridHelper(260,26,0xffd23f,0x3a2a5c);wall.rotation.x=Math.PI/2;wall.position.set(0,0,-c.z-.5);wall.material.transparent=true;wall.material.opacity=.35;piv.add(wall);
  let ry=-.75,rx=.22,drag=null,auto=true,ex=0,exG=0,flip=0,flipT=-1,togOn=false;
  host.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=[e.clientX,e.clientY,ry,rx];auto=false;host.setPointerCapture(e.pointerId)});
