@@ -219,6 +219,10 @@ nav ul a:hover{color:#fff;background:#ffffff12}
 </div></section>
 
 <style>
+.asb{margin:0;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:18px;align-items:center;padding:16px 18px;background:#150a2b;border-top:1px solid #ffffff1f;border-bottom:1px solid #ffffff1f}
+.asb img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+.asb figcaption{font-size:14.5px;color:#b3a8cc;line-height:1.5}.asb figcaption b{display:block;color:#fff;font-size:15.5px;margin-bottom:4px}
+@media(max-width:480px){.asb{grid-template-columns:minmax(0,120px) minmax(0,1fr)}}
 #process{background:var(--card);border-block:1px solid var(--line);overflow:hidden}
 #process .kick{display:inline-flex;align-items:center;gap:8px;font:600 12.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--cu);margin-bottom:10px}
 #process .kick i{width:8px;height:8px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 4px color-mix(in srgb,var(--sig) 25%,transparent)}
@@ -542,7 +546,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 <section class="band inst" id="installed"><div class="wrap">
   <h2>Installed at the door</h2>
-  <p class="lede">The final-design prototype, mounted at my dorm-room entrance. Step through the 3D model to see how power reaches every part and how the ESP32 turns two broken beams into a people count. The servo isn't fitted to the switch yet, so it's left out for now.</p>
+  <p class="lede">The final-design prototype, mounted at my dorm-room entrance. Step through the 3D model to see how power reaches every part and how the ESP32 turns two broken beams into a people count. The servo now sits on the switch in its 3D-printed mount.</p>
   <div class="ig">
     <div class="iv" id="instv"><canvas aria-label="Interactive 3D model of the prototype installed at the doorway"></canvas><div class="itags" id="itags" aria-hidden="true"></div>
       <div class="ivtools"><button type="button" id="iEnter" class="ienter">Someone enters →</button><button type="button" id="iLeave">← Someone leaves</button></div>
@@ -565,8 +569,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
   <div class="iphh"><h3>The real build</h3><p>Each number matches a label in the 3D model. Tap one to fly the model to that part, and tap it again to deselect.</p></div>
   <div class="iph">
-    <figure><div class="iphw"><img src="proto-switch-wall.jpg" alt="The controller beside the light switch: power input, power distribution board, two buck converters, breadboard and ESP32, with the IR receivers" width="1500" height="2000" loading="lazy" decoding="async"><button type="button" class="ipin l" data-k="jack" aria-pressed="false" style="left:67.8%;top:36.7%;--c:#ff6b5b"><b>1</b><span>DC input jack</span></button><button type="button" class="ipin l" data-k="pdb" aria-pressed="false" style="left:70.2%;top:12.5%;--c:#ff6b5b"><b>2</b><span>Power distribution board</span></button><button type="button" class="ipin l" data-k="buckL" aria-pressed="false" style="left:77.8%;top:17.5%;--c:#f7a8ff"><b>3</b><span>Buck converter · logic rail</span></button><button type="button" class="ipin u" data-k="buckS" aria-pressed="false" style="left:63.9%;top:9.6%;--c:#ffb347"><b>4</b><span>Buck converter · servo rail</span></button><button type="button" class="ipin l" data-k="bb" aria-pressed="false" style="left:69.3%;top:24.0%;--c:#e8d9ff"><b>5</b><span>Breadboard · rails + pull-ups</span></button><button type="button" class="ipin l" data-k="esp" aria-pressed="false" style="left:63.9%;top:46.7%;--c:#ffd23f"><b>6</b><span>ESP32 DevKit</span></button><button type="button" class="ipin r" data-k="usb" aria-pressed="false" style="left:55%;top:80%;--c:#9a8fb3"><b>7</b><span>USB · programming + serial</span></button><button type="button" class="ipin r" data-k="rxO" aria-pressed="false" style="left:50.6%;top:52.9%;--c:#ffd23f"><b>8</b><span>IR receiver · outer → D26</span></button><button type="button" class="ipin l" data-k="rxI" aria-pressed="false" style="left:74.4%;top:74.6%;--c:#ffd23f"><b>9</b><span>IR receiver · inner → D27</span></button><button type="button" class="ipin r" data-k="sw" aria-pressed="false" style="left:41.1%;top:35%;--c:#c9c0dd"><b>13</b><span>Light switch</span></button></div><figcaption>Light-switch wall: DC input, power distribution board, two buck converters, breadboard, ESP32 and the two IR receivers. The servo hanging below isn't fitted yet. <a href="proto-switch-wall.jpg" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure>
+    <figure><div class="iphw"><img src="proto-switch-wall.jpg" alt="The controller beside the light switch: power input, power distribution board, two buck converters, breadboard and ESP32, with the IR receivers" width="1500" height="2000" loading="lazy" decoding="async"><button type="button" class="ipin l" data-k="jack" aria-pressed="false" style="left:67.8%;top:36.7%;--c:#ff6b5b"><b>1</b><span>DC input jack</span></button><button type="button" class="ipin l" data-k="pdb" aria-pressed="false" style="left:70.2%;top:12.5%;--c:#ff6b5b"><b>2</b><span>Power distribution board</span></button><button type="button" class="ipin l" data-k="buckL" aria-pressed="false" style="left:77.8%;top:17.5%;--c:#f7a8ff"><b>3</b><span>Buck converter · logic rail</span></button><button type="button" class="ipin u" data-k="buckS" aria-pressed="false" style="left:63.9%;top:9.6%;--c:#ffb347"><b>4</b><span>Buck converter · servo rail</span></button><button type="button" class="ipin l" data-k="bb" aria-pressed="false" style="left:69.3%;top:24.0%;--c:#e8d9ff"><b>5</b><span>Breadboard · rails + pull-ups</span></button><button type="button" class="ipin l" data-k="esp" aria-pressed="false" style="left:63.9%;top:46.7%;--c:#ffd23f"><b>6</b><span>ESP32 DevKit</span></button><button type="button" class="ipin r" data-k="usb" aria-pressed="false" style="left:55%;top:80%;--c:#9a8fb3"><b>7</b><span>USB · programming + serial</span></button><button type="button" class="ipin r" data-k="rxO" aria-pressed="false" style="left:50.6%;top:52.9%;--c:#ffd23f"><b>8</b><span>IR receiver · outer → D26</span></button><button type="button" class="ipin l" data-k="rxI" aria-pressed="false" style="left:74.4%;top:74.6%;--c:#ffd23f"><b>9</b><span>IR receiver · inner → D27</span></button><button type="button" class="ipin r" data-k="sw" aria-pressed="false" style="left:41.1%;top:35%;--c:#c9c0dd"><b>13</b><span>Light switch</span></button></div><figcaption>Light-switch wall: DC input, power distribution board, two buck converters, breadboard, ESP32 and the two IR receivers. The servo hanging below was later fitted to the switch (see the close-up). <a href="proto-switch-wall.jpg" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure>
     <figure><div class="iphw"><img src="proto-mirror-wall.jpg" alt="The two IR emitters on the mirror wall, with their wires running down and along the floor" width="1500" height="2000" loading="lazy" decoding="async"><button type="button" class="ipin r" data-k="emO" aria-pressed="false" style="left:49.4%;top:22.1%;--c:#9d6bff"><b>10</b><span>IR emitter · outer</span></button><button type="button" class="ipin r" data-k="emI" aria-pressed="false" style="left:15.6%;top:36.7%;--c:#9d6bff"><b>11</b><span>IR emitter · inner</span></button><button type="button" class="ipin r" data-k="floor" aria-pressed="false" style="left:46.7%;top:87%;--c:#f7a8ff"><b>12</b><span>Wires run along the floor</span></button></div><figcaption>Mirror wall: the two IR emitters, wired back along the floor to the controller. <a href="proto-mirror-wall.jpg" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure>
+    <figure><div class="iphw"><img src="proto-servo-mount.jpg" alt="The 3D-printed mount clamped around the light switch, with the MG996R servo on its side arm and a fork on the servo horn straddling the toggle" width="1500" height="2000" loading="lazy" decoding="async"><button type="button" class="ipin l" data-k="mount" aria-pressed="false" style="left:62%;top:17%;--c:#e8d9ff"><b>16</b><span>3D-printed mount</span></button><button type="button" class="ipin r" data-k="sw" aria-pressed="false" style="left:55%;top:43%;--c:#c9c0dd"><b>13</b><span>Light switch</span></button><button type="button" class="ipin r" data-k="fork" aria-pressed="false" style="left:54%;top:58%;--c:#ffb347"><b>15</b><span>Horn + fork</span></button><button type="button" class="ipin r" data-k="servo" aria-pressed="false" style="left:27%;top:64%;--c:#ffb347"><b>14</b><span>MG996R servo</span></button></div><figcaption>Servo mount: the printed bracket clamps around the switch plate, and the fork on the horn pushes the toggle up or down. <a href="proto-servo-mount.jpg" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure>
   </div>
 </div></section>
 <style>
@@ -621,7 +626,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .iphh{margin-top:28px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
 .iphh h3{margin:0;color:#fff;font-size:clamp(18px,1.6vw,22px)}
 .iphh p{margin:0;color:#b3a8cc;font-size:14.5px}
-.iph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px;scroll-margin-top:90px}
+.iph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px;scroll-margin-top:90px}
 .iph figure{margin:0}
 .iphw{position:relative;border-radius:12px;overflow:hidden;border:1px solid #ffffff1c;background:#0c0718}
 .iphw img{display:block;width:100%;height:auto;aspect-ratio:3/4}
@@ -641,6 +646,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .iph figcaption{margin-top:8px;color:#b3a8cc;font-size:14px}
 .iph figcaption a{color:#c9b8f5;white-space:nowrap}
 @media(max-width:960px){.ig{grid-template-columns:minmax(0,1fr)}.istep{min-height:0}}
+@media(max-width:900px){.iph{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.iph{grid-template-columns:minmax(0,1fr)}.ipin span{font-size:11.5px}.ivhint{display:none}.itag{font-size:11px;padding:2px 6px}}
 </style>
 
@@ -880,15 +886,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <ul class="log">
       <li><span class="st d">Done</span><span>Circuit captured in KiCad: servo, controller, connectors, battery and decoupling capacitors.</span></li>
       <li><span class="st d">Done</span><span>Main mounting bracket modelled in CAD (shown in 3D).</span></li>
+      <li><span class="st d">Done</span><span>Bracket 3D-printed and fitted over the light switch, with the MG996R on its side arm and a printed fork on the horn straddling the toggle.</span></li>
       <li><span class="st t">Testing</span><span>MG996R servo and IR break-beam sensors, each tested on its own before integration.</span></li>
       <li><span class="st t">Debugging</span><span>Intermittent “Device Descriptor Request Failed” on the dev board's USB-C / CP2102 bridge. Ruled out cables (two tested) and the laptop, traced it to the board's USB hardware, and am replacing the board.</span></li>
-      <li><span class="st n">Next</span><span>Integrate sensor and servo code into one program, implement and test the occupancy algorithm, then mount the servo on a demonstration switch.</span></li>
+      <li><span class="st n">Next</span><span>Integrate sensor and servo code into one program, then implement and test the occupancy algorithm with the mounted servo.</span></li>
     </ul>
-    <p class="safe">The prototype operates a low-voltage demonstration switch only, never household mains, so it can be developed and tested safely.</p>
+    <p class="safe">The servo only pushes the toggle from outside the faceplate. No wiring behind the wall is opened or touched, so it can be developed and tested safely.</p>
     <div class="tags"><span>ESP32</span><span>IR sensing</span><span>Servo control</span><span>Power design</span><span>KiCad</span><span>CAD</span><span>Arduino IDE</span></div>
   </div>
   <div class="vis">
     <div class="viewer" id="stlv"><canvas aria-label="3D model of the main mounting bracket; drag to rotate"></canvas><span class="vcap">Main mounting bracket · 90 × 155 × 85 mm · drag to rotate</span></div>
+    <figure class="asb"><a href="proto-servo-mount.jpg" target="_blank" rel="noopener"><img src="proto-servo-mount.jpg" alt="The printed bracket fitted over the light switch, with the MG996R servo on its side arm and a fork on the servo horn around the toggle" width="1500" height="2000" loading="lazy" decoding="async"></a><figcaption><b>As built</b>The same bracket, printed and fitted over the light switch. The MG996R sits on the side arm, and a fork on its horn straddles the toggle.</figcaption></figure>
     <div class="diag"><p>System overview</p><svg viewBox="0 0 640 250" role="img" aria-label="System block diagram: DC supply feeds two buck converters, one powering the ESP32 and sensors, one powering the servo; IR sensors A and B feed the ESP32, which drives the MG996R servo on GPIO25 to move the light switch">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd23f"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9d6bff"/></marker></defs>
 <g font-family="IBM Plex Sans,Arial,sans-serif" font-size="13" fill="#ece7f6" text-anchor="middle">
@@ -1725,7 +1733,15 @@ if(window.THREE&&host){
  /* mirror + light switch plate */
  onWall(boxG(.42,1.25,.012,M(0x9aa6b2,{metalness:.35,roughness:.2})),-1,.55,1.32,.006);
  onWall(boxG(.075,.12,.008,M(0x9aa0a6,{metalness:.7,roughness:.35})),1,.22,1.2,.004);
- onWall(boxG(.012,.032,.016,M(0x222222)),1,.22,1.21,.012);
+ const togP=new T.Group();{const tg=boxG(.012,.03,.012,M(0x222222));tg.position.set(0,0,.006);togP.add(tg)}onWall(togP,1,.22,1.2,.008);
+ /* 3D-printed servo mount: clamps around the switch plate, MG996R on the door-side arm, horn fork straddles the toggle */
+ const mount=new T.Group(),pla=M(0xf2f0ea,{roughness:.6});
+ for(const [w,h,d,x,y,z] of [[.11,.026,.034,.005,.075,.017],[.11,.022,.03,.005,-.077,.015],[.016,.175,.024,.058,0,.012],[.012,.175,.03,-.05,0,.015],[.008,.21,.095,-.062,-.01,.05]]){const b=boxG(w,h,d,pla);b.position.set(x,y,z);mount.add(b)}
+ const servoB=boxG(.03,.042,.044,M(0x161616,{roughness:.55}));servoB.position.set(-.083,-.035,.06);mount.add(servoB);
+ const hornP=new T.Group();hornP.position.set(-.054,-.035,.06);mount.add(hornP);
+ {const d=new T.Mesh(new T.CylinderGeometry(.017,.017,.005,24),pla);d.rotation.z=Math.PI/2;hornP.add(d);
+  for(const [w,h,dd,x,y,z] of [[.006,.006,.03,.006,.0,-.02],[.006,.07,.006,.006,.035,-.04],[.05,.006,.006,.03,.067,-.04],[.05,.006,.006,.03,.013,-.04]]){const b=boxG(w,h,dd,pla);b.position.set(x,y,z);hornP.add(b)}}
+ onWall(mount,1,.22,1.2,.0);
  /* ---- components (slightly enlarged so they read at room scale) ---- */
  const S=1.5,comp={};
  const pcb=(w,h,col)=>{const g=new T.Group();g.add(boxG(w*S,h*S,.003*S,M(col,{roughness:.5})));return g};
@@ -1776,8 +1792,9 @@ if(window.THREE&&host){
  wire([RW(1.0,1.7,.008),RW(.98,1.66,.012),RW(.95,1.63,.008)],C.log,.003,'log');
  wire([RW(.78,1.6,.008),RW(.74,1.46,.014),RW(.79,1.33,.008)],C.log,.003,'log');
  wire([RW(.82,1.6,.008),RW(.86,1.45,.016),RW(.81,1.32,.008)],C.gnd,.003);
- /* servo rail output, not connected yet */
- const stub=wire([RW(.58,1.8,.008),RW(.52,1.68,.014),RW(.5,1.56,.016)],C.srv,.003,'srv');
+ /* servo rail from its buck converter down to the MG996R; PWM on GPIO25 */
+ wire([RW(.58,1.8,.008),RW(.5,1.66,.012),RW(.3,1.5,.012),RW(.11,1.4,.012),RW(.095,1.26,.03),RW(.1,1.17,.07),RW(.118,1.16,.1)],C.srv,.003,'srv');
+ wire([RW(.78,1.27,.01),RW(.6,1.02,.012),RW(.3,.96,.012),RW(.11,1.0,.02),RW(.1,1.1,.06),RW(.118,1.15,.095)],C.sig,.0028,'pwm');
  /* ESP32 USB cable (programming + serial monitor) */
  wire([RW(.8,1.25,.01),RW(.82,.9,.014),RW(.86,.3,.012),RW(.9,.02,.02),new T.Vector3(.35,.01,1.55),new T.Vector3(.1,.01,2.1)],C.usb,.004,'usb');
  /* receivers: power from breadboard, signal back to D26 / D27 */
@@ -1808,20 +1825,21 @@ if(window.THREE&&host){
   bb:['Breadboard · rails + pull-ups',RW(.86,1.66,.02),'#e8d9ff'],esp:['ESP32 DevKit',RW(.8,1.35,.03),'#ffd23f'],usb:['USB · programming + serial',RW(.86,.45,.03),'#9a8fb3'],
   emO:['IR emitter · outer',LW(BZ.o,BYk.o+.02,.02),'#9d6bff'],emI:['IR emitter · inner',LW(BZ.i,BYk.i+.02,.02),'#9d6bff'],
   rxO:['IR receiver · outer → D26',RW(BZ.o,BYk.o+.02,.02),'#ffd23f'],rxI:['IR receiver · inner → D27',RW(BZ.i,BYk.i+.02,.02),'#ffd23f'],
-  floor:['Wires run along the floor',new T.Vector3(0,.04,.13),'#f7a8ff'],sw:['Light switch',RW(.22,1.27,.02),'#c9c0dd']};
- const NUM={jack:1,pdb:2,buckL:3,buckS:4,bb:5,esp:6,usb:7,rxO:8,rxI:9,emO:10,emI:11,floor:12,sw:13};
+  floor:['Wires run along the floor',new T.Vector3(0,.04,.13),'#f7a8ff'],sw:['Light switch',RW(.22,1.27,.02),'#c9c0dd'],servo:['MG996R servo',RW(.137,1.12,.11),'#ffb347'],fork:['Horn + fork',RW(.25,1.235,.065),'#ffb347'],mount:['3D-printed mount',RW(.225,1.31,.04),'#e8d9ff']};
+ const NUM={jack:1,pdb:2,buckL:3,buckS:4,bb:5,esp:6,usb:7,rxO:8,rxI:9,emO:10,emI:11,floor:12,sw:13,servo:14,fork:15,mount:16};
  const tagEls={};for(const k in TAGS){const d=document.createElement('div');d.className='itag';d.innerHTML=`<i class="${NUM[k]?'n':''}" style="background:${TAGS[k][2]}">${NUM[k]||''}</i>`;const s=document.createElement('span');s.textContent=TAGS[k][0];d.appendChild(s);tagsEl.appendChild(d);tagEls[k]=d}
  /* ---- steps ---- */
  const STEPS=[
   {h:'The installed prototype',p:'The final design, wired up at my dorm-room door. The controller sits beside the light switch, and two infrared beams cross the entryway. Drag to look around, or press play for a guided tour.',v:[0,1.05,.45,.08,.1,2.35],tags:'all',flow:[]},
   {h:'1 · Power comes in',p:'A DC wall adapter plugs into the input jack. The power distribution board splits that supply so it can feed two separate buck converters.',v:[.5,1.68,.86,-1.3,.12,.8],tags:'adapter jack pdb buckL buckS',flow:['in']},
-  {h:'2 · Two regulated rails',p:'One buck converter makes the logic rail (about 5 V) for the ESP32. The other is set up for the servo rail, so the motor’s current spikes will never sag the controller’s supply. The servo isn’t fitted yet, so that rail is idle for now.',v:[.5,1.74,.82,-1.25,.1,.62],tags:'buckL buckS pdb',flow:['in','log','srv']},
+  {h:'2 · Two regulated rails',p:'One buck converter makes the logic rail (about 5 V) for the ESP32. The other feeds the servo rail, so the motor’s current spikes never sag the controller’s supply.',v:[.5,1.74,.82,-1.25,.1,.62],tags:'buckL buckS pdb servo',flow:['in','log','srv']},
   {h:'3 · Breadboard and ESP32',p:'The logic rail feeds the ESP32’s VIN pin through the breadboard, which also shares the ground and 3.3 V with the sensors. The two 4.7 kΩ pull-up resistors live here too, holding D26 and D27 at 3.3 V by default.',v:[.5,1.48,.82,-1.2,.05,.72],tags:'bb esp usb',flow:['log']},
   {h:'4 · Emitters on the mirror wall',p:'Power runs from the breadboard down the switch wall, along the floor at the doorway and up the mirror wall to the two IR emitters. Each one shines an invisible infrared beam across the entryway.',v:[-.45,1.0,.58,1.35,.12,1.1],tags:'emO emI floor',flow:['sens']},
   {h:'5 · Receivers on the switch wall',p:'Each beam lands on a receiver opposite its emitter. The outer receiver (nearest the door) reports on D26 and the inner one on D27. While a beam is clear its pin reads 3.3 V, a 1.',v:[.45,1.05,.62,-1.18,.16,.9],tags:'rxO rxI',flow:['sigO','sigI','sens']},
-  {h:'6 · Someone walks in',p:'The outer beam breaks first, then the inner one. Outer then inner means someone entered, so the ESP32 adds one to the count. With the count above zero, the light should be on; until the servo is fitted, that decision goes to the serial monitor.',v:[0,1.0,.4,-.14,.08,2.25],tags:'emO emI rxO rxI esp',flow:['sigO','sigI'],act:'in'},
-  {h:'7 · Someone walks out',p:'Now the inner beam breaks first, then the outer. The ESP32 subtracts one (never below zero). When the room is empty, the light should go off.',v:[0,1.0,.4,.14,.08,2.25],tags:'emO emI rxO rxI esp',flow:['sigO','sigI'],act:'out'},
-  {h:'8 · The control loop',p:'The firmware reads both beams on every loop, debounces each one for 30 ms, and gives a crossing 1.5 s to finish. After every event it ignores the sensors for 5 s so a swinging door can’t count twice. The USB cable is for programming and the serial monitor.',v:[.42,1.32,.8,-1.15,.08,.85],tags:'esp usb bb rxO rxI',flow:['sigO','sigI','log','usb']}];
+  {h:'6 · Someone walks in',p:'The outer beam breaks first, then the inner one. Outer then inner means someone entered, so the ESP32 adds one to the count. With the count above zero, the ESP32 has the servo switch the light on.',v:[0,1.0,.4,-.14,.08,2.25],tags:'emO emI rxO rxI esp servo',flow:['sigO','sigI','pwm'],act:'in'},
+  {h:'7 · Someone walks out',p:'Now the inner beam breaks first, then the outer. The ESP32 subtracts one (never below zero). When the room is empty, the servo switches the light off.',v:[0,1.0,.4,.14,.08,2.25],tags:'emO emI rxO rxI esp servo',flow:['sigO','sigI','pwm'],act:'out'},
+  {h:'8 · The control loop',p:'The firmware reads both beams on every loop, debounces each one for 30 ms, and gives a crossing 1.5 s to finish. After every event it ignores the sensors for 5 s so a swinging door can’t count twice. The USB cable is for programming and the serial monitor.',v:[.42,1.32,.8,-1.15,.08,.85],tags:'esp usb bb rxO rxI',flow:['sigO','sigI','log','usb']},
+  {h:'9 · The servo flips the switch',p:'A 3D-printed bracket clamps around the switch plate and holds the MG996R beside it. A fork on the servo horn straddles the toggle, so turning the horn pushes the switch up for ON or down for OFF, then returns to neutral so the servo isn’t stalled against it. The servo runs from its own rail and takes its signal from GPIO25.',v:[.4,1.2,.2,-1.05,.12,.42],tags:'servo fork mount sw',flow:['srv','pwm'],act:'in'}];
  const dots=$('iDots');STEPS.forEach((s,i)=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i===0?'Overview':'Step '+i));b.onclick=()=>{stopTour();go(i)};li.appendChild(b);dots.appendChild(li)});
  let cur=0,activeFlow=new Set(),tour=null,sel=null;const clearBtn=$('iClear');
  function go(i){sel=null;clearBtn.hidden=true;cur=(i+STEPS.length)%STEPS.length;const s=STEPS[cur];
@@ -1838,7 +1856,7 @@ if(window.THREE&&host){
   jack:['Where the DC wall adapter plugs in. Everything on the board is powered from this one input.',['in']],
   pdb:['The green A|B board splits the incoming supply into two branches, one for each buck converter.',['in']],
   buckL:['Steps the input down to about 5 V for the logic rail, which feeds the ESP32’s VIN pin through the breadboard.',['in','log']],
-  buckS:['Steps the input down for the servo rail, kept separate so the motor’s current spikes can’t sag the ESP32’s supply. It sits idle until the servo is fitted.',['in','srv']],
+  buckS:['Steps the input down for the servo rail, kept separate so the motor’s current spikes can’t sag the ESP32’s supply.',['in','srv']],
   bb:['Shares 5 V, 3.3 V and ground with the sensors, and holds the two 4.7 kΩ pull-up resistors on D26 and D27.',['log']],
   esp:['The brain. It reads both beams, works out which way each person crossed, keeps the count and decides whether the light should be on.',['log','sigO','sigI']],
   usb:['Used to flash the firmware and to read the serial monitor.',['usb']],
@@ -1847,10 +1865,14 @@ if(window.THREE&&host){
   emO:['The emitter nearest the door. It shines the outer infrared beam across to its receiver on the switch wall.',['sens']],
   emI:['The emitter further into the room. The order in which the two beams break tells the ESP32 which way someone is walking.',['sens']],
   floor:['Power for the emitters runs down the switch wall, across the floor at the doorway and up the mirror wall.',['sens']],
-  sw:['The room’s existing light switch. The servo will press it eventually; for now the ESP32’s decision goes to the serial monitor.',[]]};
+  sw:['The room’s existing light switch. The servo pushes its toggle from outside the faceplate, so no wiring behind the wall is touched.',['pwm']],
+  servo:['An MG996R servo on the side of the printed mount. It runs from the servo rail and takes its PWM signal from GPIO25.',['srv','pwm']],
+  fork:['A fork on the servo horn straddles the toggle. Turning the horn pushes the switch up for ON or down for OFF, then the horn returns to neutral.',['pwm']],
+  mount:['The 3D-printed bracket clamps around the switch plate and holds the servo beside it, so nothing is screwed into the wall.',[]]};
  const pins=[...document.querySelectorAll('#installed .ipin')];
  function focusPart(k){stopTour();const p=TAGS[k][1];
-  if(k==='floor'){goal.t.set(0,.12,.2);goal.th=.25;goal.ph=.38;goal.r=1.25}
+  if(k==='servo'||k==='fork'||k==='mount'){goal.t.set(.42,1.2,.19);goal.th=-1.0;goal.ph=.1;goal.r=.4}
+  else if(k==='floor'){goal.t.set(0,.12,.2);goal.th=.25;goal.ph=.38;goal.r=1.25}
   else if(p.x>0){goal.t.set(p.x-.03,p.y,p.z);goal.th=-1.22;goal.ph=.06;goal.r=k==='usb'?.75:.55}
   else{goal.t.set(p.x+.03,p.y,p.z);goal.th=1.3;goal.ph=.06;goal.r=.6}
   $('iK').textContent='Part '+NUM[k];$('iH').textContent=TAGS[k][0];$('iP').textContent=PART[k][0];
@@ -1868,6 +1890,7 @@ if(window.THREE&&host){
  /* ---- particles on active wires ---- */
  const parts=flows.map((f,j)=>{const ps=[];for(let i=0;i<5;i++){const m=new T.Mesh(new T.SphereGeometry(.0075,8,8),new T.MeshBasicMaterial({color:f.col===C.cab?0xff6b5b:f.col===C.usb?0xffffff:f.col}));m.visible=false;sc.add(m);ps.push(m)}return{f,ps,o:j*.17}});
  /* ---- firmware simulation (mirrors the sketch) ---- */
+ let srvMove=null,togTarget=-1;
  const fw={count:0,light:false,first:null,firstT:0,cool:false,coolT:0,prev:{o:false,i:false},log:['Occupancy light switch ready. People in room: 0']};
  const ser=$('iSer');const println=s=>{fw.log.push(s);if(fw.log.length>6)fw.log.shift();ser.textContent=fw.log.join('\n')};
  let walk=null,queued=null;const bEnter=$('iEnter'),bLeave=$('iLeave');
@@ -1881,12 +1904,14 @@ if(window.THREE&&host){
   if(!fw.first){if(edge.o&&!edge.i){fw.first='o';fw.firstT=now}else if(edge.i&&!edge.o){fw.first='i';fw.firstT=now}}
   else if(fw.first==='o'&&edge.i){fw.count++;println('Person entered. People in room: '+fw.count);decide();fw.cool=true;fw.coolT=now;fw.first=null;println('Cooldown started (5 s)')}
   else if(fw.first==='i'&&edge.o){if(fw.count>0)fw.count--;println('Person left. People in room: '+fw.count);decide();fw.cool=true;fw.coolT=now;fw.first=null;println('Cooldown started (5 s)')}}
- function decide(){const on=fw.count>0;$('iCnt').textContent=fw.count;if(on!==fw.light){fw.light=on;println(on?'Light ON':'Light OFF')}const d=$('iDec');d.textContent=fw.light?'ON':'OFF';d.classList.toggle('on',fw.light)}
+ function decide(){const on=fw.count>0;$('iCnt').textContent=fw.count;if(on!==fw.light){fw.light=on;println(on?'Light ON':'Light OFF');srvMove={t:0,dir:on?1:-1}}const d=$('iDec');d.textContent=fw.light?'ON':'OFF';d.classList.toggle('on',fw.light)}
  /* ---- loop ---- */
  let vis=false,last=performance.now(),simT=0;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(host);
  const projv=document.getElementById('proj');
  const v=new T.Vector3();
  function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(!vis||(projv&&projv.hidden))return;
+  if(srvMove){srvMove.t+=dt;const t=srvMove.t,A=.42,e=t<.35?t/.35:t<.75?1:t<1.15?1-(t-.75)/.4:0;hornP.rotation.x=srvMove.dir*A*e*e*(3-2*e);if(e>.6)togTarget=srvMove.dir;if(t>1.2){hornP.rotation.x=0;srvMove=null}}
+  togP.rotation.x+=((-togTarget*.38)-togP.rotation.x)*Math.min(1,dt*14);
   const w=host.clientWidth,h=host.clientHeight;if(cvs.width!==Math.round(w*r.getPixelRatio())||cvs.height!==Math.round(h*r.getPixelRatio())){r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
   const k=RM?1:Math.min(1,dt*3.2);rig.t.lerp(goal.t,k);rig.th+=(goal.th-rig.th)*k;rig.ph+=(goal.ph-rig.ph)*k;rig.r+=(goal.r-rig.r)*k;place();
   /* person walking */
