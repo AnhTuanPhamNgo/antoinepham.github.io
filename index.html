@@ -2205,6 +2205,11 @@ if(window.THREE&&host){
  const solid=(x,y)=>{const o=box(2,2.8,5,white,AX(x),1.4,AZ(y));obsB.push({x,y,o});return o};
  solid(1.5,1.6);solid(2.3,.4);
  for(let i=0;i<5;i++){const r=add(new T.Mesh(new T.CylinderGeometry(.16,.16,5,12,1,false,0,Math.PI),white));r.rotation.x=Math.PI/2;r.rotation.y=Math.PI/2;r.position.set(AX(1.5)-.8+i*.4,0,AZ(1.0))}
+ /* rollable bumps for the wheels: [axis x, radius, z min, z max] (half-cylinders lying across the lane) */
+ const BUMPS=[[AX(3.4),.5,AZ(.5)-5,AZ(.5)+5]];for(let i=0;i<5;i++)BUMPS.push([AX(1.5)-.8+i*.4,.16,AZ(1.0)-2.5,AZ(1.0)+2.5]);
+ /* height of a wheel centre (radius r) resting at world x,z: touches the floor or the top of a bump, blended with a soft max so contact changes stay smooth */
+ const smax=(a,b,e=.035)=>(a+b+Math.sqrt((a-b)*(a-b)+e*e))/2;
+ const hubY=(x,z,r,rc=r)=>{let y=r;for(const [bx,R,z0,z1] of BUMPS){if(z<z0-.4||z>z1+.4)continue;const d=x-bx,S=R+rc+.01;if(Math.abs(d)<S){y=smax(y,Math.sqrt(S*S-d*d))}}return y};
  /* log (bottom half) and limbo (top half) at x = 3.4 m */
  {const lg=add(new T.Mesh(new T.CylinderGeometry(.5,.5,10,24,1,false,0,Math.PI),M({color:0x5b3a24,roughness:.6})));lg.rotation.x=Math.PI/2;lg.rotation.y=Math.PI/2;lg.position.set(AX(3.4),0,AZ(.5));
   const lw=M({color:0x6a4429,roughness:.6});box(.6,1.84,2.2,lw,AX(3.4),.92,AZ(1.11));box(.6,1.84,2.2,lw,AX(3.4),.92,AZ(1.89));
@@ -2237,7 +2242,7 @@ if(window.THREE&&host){
  const rub=M({color:0x161616,roughness:.8}),band=M({color:0xe8dcc0,roughness:.6}),rimM=M({color:0x2a2a2a,roughness:.4,metalness:.3});
  const wheels=[];
  const rwheel=(x,z)=>{const g=new T.Group();g.position.set(x,.55,z);bod.add(g);const w=add(new T.Mesh(new T.CylinderGeometry(.55,.55,.38,28),rub),g);w.rotation.x=Math.PI/2;const r=add(new T.Mesh(new T.CylinderGeometry(.34,.34,.4,6),rimM),g);r.rotation.x=Math.PI/2;
-  for(const dz of [-.1,0,.1]){const b=add(new T.Mesh(new T.TorusGeometry(.56,.025,6,32),band),g);b.position.z=dz}wheels.push({g,r:.55});return g};
+  for(const dz of [-.1,0,.1]){const b=add(new T.Mesh(new T.TorusGeometry(.535,.022,6,32),band),g);b.position.z=dz}wheels.push({g,r:.55});return g};
  rwheel(.9,1.55);rwheel(.9,-1.55);
  const omni=(x,z)=>{const g=new T.Group();g.position.set(x,.45,z);bod.add(g);const h=add(new T.Mesh(new T.CylinderGeometry(.3,.3,.3,16),M({color:0x1b1b1b})),g);h.rotation.x=Math.PI/2;
   for(let i=0;i<10;i++){const a=i/10*Math.PI*2;const rl=add(new T.Mesh(new T.CylinderGeometry(.09,.09,.22,10),M({color:0x9a9a96,roughness:.7})),g);rl.position.set(Math.cos(a)*.37,Math.sin(a)*.37,0);rl.rotation.z=a}wheels.push({g,r:.45});return g};
@@ -2303,9 +2308,9 @@ if(window.THREE&&host){
  drv(7,.3,.55,1.31);spinTo(7,.7,0);drv(7,.6,.9,1.31);spinTo(7,.6,Math.PI/2);drv(7,.5,.9,1.6);spinTo(7,.6,0);drv(7,.4,1.1,1.6);hold(7,.9,{ping:'blocked',ob:0});spinTo(7,.6,-Math.PI/2);drv(7,.8,1.1,1.0);spinTo(7,.6,0);hold(7,.7,{ping:'clear'});drv(7,1.6,1.98,1.0,{rumble:1});hold(7,.5,{ping:'clear'});drv(7,1.4,2.9,1.0);
  spinTo(8,.6,-Math.PI/2);drv(8,.8,2.9,.5);spinTo(8,.6,0);drv(8,1.8,3.8,.5,{log:1});hold(8,.8,{done:1});
  const NS=9;let distAcc=0;seg.forEach(sg=>{sg.d0=distAcc;if(sg.type==='drive')distAcc+=Math.hypot(sg.to.x-sg.from.x,sg.to.y-sg.from.y)});
- const ez=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+ const ez=t=>t<.5?2*t*t:1-(-2*t+2)**2/2,ez5=t=>t*t*t*(t*(t*6-15)+10);
  const evalPose=(i,p)=>{const L=seg.filter(s=>s.s===i);const W=L.reduce((a,s)=>a+s.d,0);let acc=0;
-  for(const s of L){const e=(acc+s.d)/W;if(p<=e||s===L[L.length-1]){const q=Math.max(0,Math.min(1,(p-acc/W)/(s.d/W)));const k=ez(q);const f=s.from,t=s.to;
+  for(const s of L){const e=(acc+s.d)/W;if(p<=e||s===L[L.length-1]){const q=Math.max(0,Math.min(1,(p-acc/W)/(s.d/W)));const k=s.type==='hold'?0:ez5(q);const f=s.from,t=s.to;
     return {x:f.x+(t.x-f.x)*k,y:f.y+(t.y-f.y)*k,th:f.th+(t.th-f.th)*k,q,s,dist:s.d0+(s.type==='drive'?Math.hypot(t.x-f.x,t.y-f.y)*k:0),spin:s.type==='spin'?(t.th-f.th)*k:0}}acc+=s.d}};
  /* ===== HUD ===== */
  const $=id=>document.getElementById(id);
@@ -2353,7 +2358,8 @@ if(window.THREE&&host){
    case 5:return [V(ox-7,9,oz+9),V(ox+1,1,oz-1)];
    case 6:return [V(AX(PY.x)+4.6,2.7,AZ(PY.y)-2.2),V(AX(PY.x)-.1,1.0,AZ(PY.y)+.2)];
    case 7:return [V(ox-5,15,oz+15),V(ox+4,0,oz)];
-   default:return t>.9?[V(10,22,22),V(8,0,0)]:[V(ox-7,9,oz+10),V(ox+3,.5,oz)]}};
+   default:if(p>.4&&p<.86)return [V(ox-1.6,2.4,oz+7.2),V(ox-.9,.8,oz)];/* low side-on tracking shot while the wheels climb the log */
+    return t>.9?[V(10,22,22),V(8,0,0)]:[V(ox-7,9,oz+10),V(ox+3,.5,oz)]}};
  let last=performance.now(),seeded=false;
  const frame=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
   const G=SI+SP;if(gS===null)gS=G;gS+=(G-gS)*(1-Math.exp(-dt*3.2));if(Math.abs(G-gS)<1e-4)gS=G;
@@ -2361,10 +2367,12 @@ if(window.THREE&&host){
   const pose=evalPose(i,p);const ex=pose.s.ex||{};
   /* place OTV */
   otv.position.set(AX(pose.x),0,AZ(pose.y));otv.rotation.set(0,pose.th,0);
-  let lift=0,pitch=0;
-  if(ex.rumble&&pose.x>1.38&&pose.x<1.62){lift=Math.abs(Math.sin(pose.x*80))*.18;pitch=Math.sin(pose.x*80)*.03}
-  if(ex.log){const dx=(pose.x-3.4)*10;if(Math.abs(dx)<1.6){lift=Math.max(0,.5*Math.cos(dx/1.6*Math.PI/2));pitch=-Math.sin(dx/1.6*Math.PI)*.12}}
-  otv.position.y=lift;otv.rotation.z=pitch;
+  {const X0=AX(pose.x),Z0=AZ(pose.y),cx=Math.cos(pose.th),sz=-Math.sin(pose.th);let ph=0,y0=0;
+   for(let it=0;it<4;it++){const sp=Math.sin(ph),cp=Math.cos(ph);
+    const fx=-.55*sp,rx=-2.2*cp-.45*sp;/* axle positions along the heading, in the pitched frame */
+    const yf=hubY(X0+cx*fx,Z0+sz*fx,.55,.557),yr=hubY(X0+cx*rx,Z0+sz*rx,.45,.46);
+    ph=Math.asin(Math.max(-.6,Math.min(.6,(yf-yr-.1*cp)/2.2)));y0=yf-.55*Math.cos(ph)}
+   otv.position.y=y0;otv.rotation.z=ph}
   wheels.forEach((w,k)=>{const side=w.g.position.z>0?1:-1;w.g.rotation.z=-(pose.dist*10)/w.r+side*pose.spin*1.6/w.r});
   /* calibration visuals */
   const cal=i===4,cv=cal?Math.min(1,pose.s.ex.calib?pose.q*1.5:0):0;piv.material.opacity=cal?.35+.5*cv:0;pivDot.material.opacity=cal?.9:0;piv.scale.setScalar(1+.3*Math.sin(t*4));
