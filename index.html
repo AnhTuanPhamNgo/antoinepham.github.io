@@ -2897,5 +2897,68 @@ function start(D){
 })();
 
 </script>
+<!-- ===== seasonal theme: switches itself on 1 Dec – 31 Jan only (override with ?festive=1 / ?festive=0) ===== -->
+<style>
+#xsnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.xlights{position:absolute;left:0;right:0;bottom:-15px;height:18px;pointer-events:none;overflow:hidden}
+.xlights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.xlights .wire{fill:none;stroke:#1d3b22;stroke-width:1.6}
+.xlights .b{animation:xtw 2.4s ease-in-out infinite}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.35}}
+.xhatg{filter:drop-shadow(0 1px 1px #0006)}
+.xpill{position:fixed;left:16px;bottom:16px;z-index:11;display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:999px;background:#0e2416ee;border:1px solid #ffffff2a;color:#f3eee0;font:600 13.5px Archivo,system-ui,sans-serif;box-shadow:0 8px 24px -10px #000a}
+.xpill svg{width:18px;height:18px;flex:none}
+.xpill button{min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid #ffffff40;background:transparent;color:#fff;font:600 12.5px Archivo,system-ui,sans-serif;cursor:pointer}
+.xpill button:hover{border-color:#ffd23f;color:#ffd23f}
+.xpill .x{min-height:32px;width:32px;padding:0;border:0;font-size:16px;color:#cfc6b0}
+@media(max-width:600px){.xpill{left:10px;bottom:10px;font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.xlights .b{animation:none}}
+</style>
+<script>
+(function(){
+ var q=new URLSearchParams(location.search).get('festive'),m=new Date().getMonth();
+ var on=q==='1'?true:q==='0'?false:(m===11||m===0);
+ if(!on)return;
+ document.documentElement.classList.add('xmas');
+ var nav=document.querySelector('nav'),logo=nav&&nav.querySelector('.logo');
+ /* string of lights hanging under the menu bar */
+ if(nav){var L=document.createElement('div');L.className='xlights';L.setAttribute('aria-hidden','true');nav.appendChild(L);
+  var cols=['#ff4d4d','#ffd23f','#3ddc84','#5ab4ff','#ff9bd2'];
+  var draw=function(){var w=nav.clientWidth,step=34,n=Math.ceil(w/step)+1,s='<svg viewBox="0 0 '+w+' 18" preserveAspectRatio="none"><path class="wire" d="M0 2';
+   for(var i=0;i<n;i++){var x=i*step;s+=' Q'+(x+step/2)+' 9 '+(x+step)+' 2'}s+='"/>';
+   for(i=0;i<n;i++){var cx=i*step+step/2,c=cols[i%cols.length];
+    s+='<g class="b" style="animation-delay:'+((i*0.37)%2.4).toFixed(2)+'s"><rect x="'+(cx-1.6)+'" y="4.6" width="3.2" height="2.6" rx=".6" fill="#2b2b2b"/><ellipse cx="'+cx+'" cy="10.6" rx="3.1" ry="4.4" fill="'+c+'"/><ellipse cx="'+cx+'" cy="10.6" rx="7" ry="7" fill="'+c+'" opacity=".22"/></g>'}
+   L.innerHTML=s+'</svg>'};
+  draw();addEventListener('resize',draw)}
+ /* Santa hat on the chip logo */
+ var chip=logo&&logo.querySelector('svg');
+ if(chip){chip.style.overflow='visible';var h=document.createElementNS('http://www.w3.org/2000/svg','g');h.setAttribute('class','xhatg');h.setAttribute('transform','translate(-2 -9) rotate(-18 12 11) scale(.95)');
+  h.innerHTML='<path d="M3 17 C5 8 10 3 16 4 C19 5 21 9 21 12 L17 9 C14 9 10 12 9 17Z" fill="#d62f3a"/><rect x="1" y="15.5" width="13" height="4.5" rx="2.2" fill="#f6f3ec"/><circle cx="21" cy="12.5" r="2.6" fill="#f6f3ec"/>';chip.appendChild(h)}
+ /* greeting + snow switch */
+ var still=matchMedia('(prefers-reduced-motion: reduce)').matches,key='snow',pref=null;try{pref=localStorage.getItem(key)}catch(e){}
+ var snowOn=pref?pref==='1':!still;
+ var pill=document.createElement('div');pill.className='xpill';pill.setAttribute('role','region');pill.setAttribute('aria-label','Holiday greeting');
+ pill.innerHTML='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1 L15 12 H3Z" fill="#2fae5b"/><path d="M9 5 L16 16 H2Z" fill="#23944c"/><rect x="7.8" y="15.5" width="2.4" height="2.5" fill="#7a4b2a"/><circle cx="9" cy="1.6" r="1.4" fill="#ffd23f"/><circle cx="7" cy="10" r=".9" fill="#ff4d4d"/><circle cx="11.5" cy="13" r=".9" fill="#5ab4ff"/></svg><span>Happy holidays!</span><button type="button" class="xs"></button><button type="button" class="x" aria-label="Hide greeting">×</button>';
+ document.body.appendChild(pill);var btn=pill.querySelector('.xs');
+ pill.querySelector('.x').onclick=function(){pill.remove()};
+ /* snowfall */
+ var cv=document.createElement('canvas');cv.id='xsnow';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+ var g=cv.getContext('2d'),F=[],W=0,H=0,dpr=1,raf=0,last=0;
+ var size=function(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+  var n=Math.round(Math.min(110,W*H/14000));while(F.length<n)F.push(mk(true));F.length=n};
+ var mk=function(any){var r=Math.random()*2.2+.8;return{x:Math.random()*W,y:any?Math.random()*H:-8,r:r,v:12+r*14+Math.random()*10,a:Math.random()*6.28,s:.4+Math.random()*.8,o:.45+Math.random()*.45}};
+ var tick=function(now){raf=0;if(!snowOn)return;var dt=Math.min(.05,(now-(last||now))/1000);last=now;g.clearRect(0,0,W,H);g.fillStyle='#fff';g.strokeStyle='rgba(84,70,140,.45)';g.lineWidth=.7;
+  for(var i=0;i<F.length;i++){var f=F[i];f.a+=dt*f.s;f.y+=f.v*dt;f.x+=Math.sin(f.a)*12*dt;
+   if(f.y>H+8){F[i]=mk(false);continue}if(f.x<-8)f.x=W+8;if(f.x>W+8)f.x=-8;
+   g.globalAlpha=f.o;g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fill();g.stroke()}
+  g.globalAlpha=1;raf=requestAnimationFrame(tick)};
+ var setSnow=function(v){snowOn=v;try{localStorage.setItem(key,v?'1':'0')}catch(e){}btn.textContent=v?'Stop the snow':'Let it snow';btn.setAttribute('aria-pressed',String(v));
+  if(v){cv.style.display='';last=0;if(!raf)raf=requestAnimationFrame(tick)}else{cv.style.display='none';if(raf){cancelAnimationFrame(raf);raf=0}}};
+ btn.onclick=function(){setSnow(!snowOn)};
+ size();addEventListener('resize',size);
+ document.addEventListener('visibilitychange',function(){if(document.hidden){if(raf){cancelAnimationFrame(raf);raf=0}}else if(snowOn&&!raf){last=0;raf=requestAnimationFrame(tick)}});
+ setSnow(snowOn);
+})();
+</script>
 </body>
 </html>
