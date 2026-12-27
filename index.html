@@ -3078,5 +3078,57 @@ function start(D){
  setSnow(snowOn);
 })();
 </script>
+<style id="lightbrand">
+/* Bright, premium light mode (devices set to light). Dark mode is unchanged. */
+@media (prefers-color-scheme: light){
+:root{--bg:#fbfaf7;--ink:#141414;--mute:#5f5c57;--card:#fff;--line:#e6e2da;--grid:#f1eee8;--cu:#3e3a9a;--sig:#3e3a9a}
+body{background:var(--bg)}
+nav{background:rgba(251,250,247,.86);color:#141414;border-bottom:1px solid #e6e2da}
+nav ul a,.langpick{color:#4b4943}
+nav ul a:hover,.langpick:hover{color:#141414;background:#0000000a}
+nav ol button::after{background:#00000024}
+nav ol button.on::after{background:#3e3a9a;box-shadow:none}
+nav .logo svg rect,nav .logo svg path{stroke:#3e3a9a}
+nav .logo svg .led{fill:#b8935a}
+.quote{color:#4b4943;border-left-color:#c9c4ba}
+.quote span{color:#141414}
+.namespace{background:radial-gradient(90% 120% at 15% 10%,#ffffff 0%,#f7f4ee 58%,#efeae1 100%)}
+.namespace::before{background-image:radial-gradient(#0000000c 1px,transparent 1px)}
+#bigname .gl{background-image:linear-gradient(110deg,#141414 0%,#232323 28%,#2e2e2e 40%,#6a6a6a 46%,#2e2e2e 52%,#141414 66%,#0e0e0e 100%)!important;-webkit-text-stroke-color:rgba(20,20,20,.5)!important}
+#bigname .bl{filter:none!important}
+.nsquote{color:#4b4943;border-left-color:#3e3a9a}
+.nsquote span{color:#141414}
+.ntrace{background:linear-gradient(90deg,#3e3a9a,#3e3a9a 70%,#3e3a9a00)}
+.ntrace::before,.ntrace::after{border-color:#3e3a9a;background:#fbfaf7}
+.hero{background:radial-gradient(110% 90% at 72% 45%,#ffffff 0%,#f6f3ec 55%,#ece7dd 100%);color:#141414}
+.frame{border-color:#00000017}
+.zx,.zy{color:#0000003d}
+.hero p{color:#55524c}
+.hero h1 em{color:#3e3a9a}
+.shade{background:linear-gradient(90deg,#fbfaf7e0 0%,#fbfaf766 42%,transparent 68%),linear-gradient(180deg,transparent 62%,#fbfaf7b3 100%)}
+.b1,.btn.p{background:#141414;color:#fff}.b1:hover,.btn.p:hover{background:#2f2f2f}
+.b2,.btn.s{border-color:#00000030;color:#141414}.b2:hover{background:#0000000a}
+.tb{border-color:#0000001c;background:rgba(255,255,255,.78)}
+.tb div{border-bottom-color:#00000012}.tb div:nth-child(odd){border-right-color:#00000012;color:#6b6862}
+.tb .v{color:#141414}
+.contact{background:#f3f0ea;color:#141414}
+.contact .lede{color:#5f5c57}
+.ways a{border-color:#e2ddd3;background:#fff;color:#141414}
+.ways a:hover{background:#fff;border-color:#3e3a9a}
+.ways span{color:#5f5c57}
+#ntr .tb{stroke:#3e3a9a;stroke-opacity:.18}
+#ntr .tl{stroke:#3e3a9a;filter:none}
+#ntr .pu{fill:#3e3a9a;filter:none}
+#ntr .pd{fill:#fbfaf7;stroke:#3e3a9a}
+#ctrace .base{stroke:#bdb7ab;stroke-opacity:.5}
+#ctrace .lit{stroke:#3e3a9a;filter:none}
+#ctrace .pad,#ctrace .via{fill:#fbfaf7;stroke:#bdb7ab}
+#ctrace .pad.on{fill:#3e3a9a;stroke:#3e3a9a;filter:none}
+#ctrace .head{fill:#3e3a9a;filter:none}
+#ctrace .lbl{fill:#8a867e}#ctrace .lbl.on{fill:#3e3a9a}
+footer{background:#fbfaf7;color:#6b6862;border-top:1px solid #e6e2da}
+}
+@media (prefers-color-scheme: light) and (max-width:860px){.shade{background:linear-gradient(180deg,transparent 20%,#fbfaf7e6 70%)}}
+</style>
 </body>
 </html>
