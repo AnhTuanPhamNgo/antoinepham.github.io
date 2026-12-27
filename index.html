@@ -74,7 +74,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 @media(max-width:700px){nav ul{opacity:clamp(0,calc(1 - var(--big) * 3),1)}}
 #bigname{position:fixed;left:0;top:0;width:0;height:0;z-index:11;font:800 100px/.86 Archivo,system-ui,sans-serif;font-stretch:72%;letter-spacing:-.01em;pointer-events:none;opacity:0}
 #bigname{--e:1;--sv:0;--gw:0}
-#bigname .bl{filter:drop-shadow(0 0 calc(var(--gw) * .09em) rgba(200,195,230,calc(var(--gw) * .22)))}
+#bigname .bl{filter:none}
 #ntr{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:10;pointer-events:none;overflow:visible;opacity:0}
 #ntr .tb{fill:none;stroke:#a397e1;stroke-opacity:.35;stroke-width:1.5}
 #ntr .tl{fill:none;stroke:#eac754;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 3px #eac754)}
@@ -1560,7 +1560,7 @@ const fitBig=()=>{bn.style.fontSize='100px';const w100=bl1.offsetWidth||330,w2=b
  const qw=narrowQ()||!nsq?0:nsq.offsetWidth+Math.max(32,cw*.03);const avail=cw-lr.left*2-qw;
  const full=cw-lr.left*2;L=Math.min(360,full/(w100/100),avail/(w2/100),(innerHeight-navEl.offsetHeight)*.8/(2*LHF));L=Math.max(56,L);bn.style.fontSize=L.toFixed(1)+'px';W1=bl1.offsetWidth;
  padT=Math.max(14,Math.min(44,cw*.025));const qh=narrowQ()&&nsq?nsq.offsetHeight+30:0;
- nsp.style.height=(padT+2*L*LHF+Math.max(40,Math.min(84,cw*.05))+qh).toFixed(1)+'px';shrink()};
+ nsp.style.height=(padT+2*L*LHF+Math.max(40,Math.min(84,cw*.05))+qh).toFixed(1)+'px';NG=null;shrink()};
 const ntr=document.getElementById('ntr'),navLt=navLogo.querySelector('.lt'),navLed=navSvg.querySelector('.led'),SVN='http://www.w3.org/2000/svg';
 const NT=6,tb=[],tl=[],pu=[],pd=[];for(let i=0;i<NT;i++){const a=document.createElementNS(SVN,'path');a.setAttribute('class','tb');const b=document.createElementNS(SVN,'path');b.setAttribute('class','tl');const d=document.createElementNS(SVN,'circle');d.setAttribute('class','pd');d.setAttribute('r','3.2');ntr.append(a,b,d);tb.push(a);tl.push(b);pd.push(d);for(let j=0;j<2;j++){const c=document.createElementNS(SVN,'circle');c.setAttribute('class','pu');c.setAttribute('r','2.6');ntr.append(c);pu.push(c)}}
 const sstep=(e0,e1,v)=>{const t=Math.max(0,Math.min(1,(v-e0)/(e1-e0)));return t*t*(3-2*t)};let curP=0,trOn=false;
@@ -1578,18 +1578,25 @@ const drawTr=t=>{const p=curP;const grow=sstep(.03,.42,p),fade=1-sstep(.6,.8,p),
  const led=sstep(.35,.85,p);navSvg.style.filter=`drop-shadow(0 0 ${(led*8).toFixed(1)}px rgba(255,210,63,${(led*.9).toFixed(2)}))`;navLed.setAttribute('r',(3+led*1.2).toFixed(2))};
 const trLoop=t=>{if(trOn)drawTr(t);requestAnimationFrame(trLoop)};requestAnimationFrame(trLoop);
 const glitch=(p)=>{bn.style.setProperty('--gw',Math.sin(Math.PI*Math.max(0,Math.min(1,p))).toFixed(3));curP=p};
-const shrink=()=>{ticking=false;const onHome=!homeEl.hidden;const H=nsp.offsetHeight||1,D=Math.max(260,H*.9);
- const p=onHome?Math.min(1,Math.max(0,scrollY/D)):1;const k=p*p*(3-2*p);
- document.documentElement.style.setProperty('--big',(1-k).toFixed(3));
+let NG=null;const geo=()=>{NG={lr:navLogo.getBoundingClientRect(),sr:navSvg.getBoundingClientRect(),nh:navEl.offsetHeight,H:nsp.offsetHeight||1}};
+let sy=scrollY,syT=scrollY,smRaf=0,smLast=0;
+const shrink=()=>{ticking=false;if(!NG)geo();const onHome=!homeEl.hidden;const H=NG.H,D=Math.max(260,H*.9);
+ const p=onHome?Math.min(1,Math.max(0,sy/D)):1;const k=p*p*(3-2*p);
+ const bv=(1-k).toFixed(3);navEl.style.setProperty('--big',bv);nsp.style.setProperty('--big',bv);
  if(k>=1||p<=0){glitch(0,0);}trOn=k<1&&p>0;if(!trOn){ntr.style.opacity=0}
  if(k>=1){bn.style.opacity=0;navLt.style.opacity='';navSvg.style.opacity='';navSvg.style.filter='';navLed.setAttribute('r','3');return}
- const lr=navLogo.getBoundingClientRect(),sr=navSvg.getBoundingClientRect();const lh=L*LHF,s1=19/L*1.12,ps=1-Math.pow(1-p,2.4),sc=1+(s1-1)*ps;
- const x0=lr.left,y0=navEl.offsetHeight+padT-Math.min(scrollY,D)*.3,tx=sr.right+10,ty=lr.top+lr.height/2-lh*s1/2;
+ const lr=NG.lr,sr=NG.sr;const lh=L*LHF,s1=19/L*1.12,ps=1-Math.pow(1-p,2.4),sc=1+(s1-1)*ps;
+ const x0=lr.left,y0=NG.nh+padT-Math.min(sy,D)*.3,tx=sr.right+10,ty=lr.top+lr.height/2-lh*s1/2;
  const ss=(e0,e1,v)=>{const t=Math.max(0,Math.min(1,(v-e0)/(e1-e0)));return t*t*(3-2*t)};const ax=x0+(tx-x0)*k,ay=y0+(ty-y0)*ps,e1=ss(0,.5,p),e2=ss(.35,.85,p),bx=ax+(W1+L*.2)*sc*e1,by=ay+lh*sc*(1-e2);
  bl1.style.transform=`translate3d(${ax.toFixed(2)}px,${ay.toFixed(2)}px,0) scale(${sc.toFixed(4)})`;bl2.style.transform=`translate3d(${bx.toFixed(2)}px,${by.toFixed(2)}px,0) scale(${sc.toFixed(4)})`;glitch(p,L);
  const f=k<.9?0:(k-.9)/.1;bn.style.opacity=(1-f).toFixed(3);navLt.style.opacity=f.toFixed(3);navSvg.style.opacity=sstep(.0,.12,p).toFixed(3);navLogo.style.opacity=''};
-addEventListener('resize',fitBig);addEventListener('hashchange',()=>requestAnimationFrame(shrink));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBig);fitBig();
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(shrink)}},{passive:true});shrink();
+addEventListener('resize',()=>{NG=null;fitBig()});addEventListener('hashchange',()=>{NG=null;sy=syT=scrollY;requestAnimationFrame(shrink)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBig);fitBig();
+/* follow the scroll position with a short, frame-rate-independent ease so wheel steps glide instead of jumping */
+const RMq=matchMedia('(prefers-reduced-motion: reduce)');
+const smStep=t=>{const dt=Math.min(64,t-(smLast||t));smLast=t;const d=syT-sy;
+ if(RMq.matches||Math.abs(d)<.4||Math.abs(d)>innerHeight*3){sy=syT}else{sy+=d*(1-Math.exp(-dt/70))}
+ shrink();if(sy!==syT){smRaf=requestAnimationFrame(smStep)}else{smRaf=0;smLast=0}};
+addEventListener('scroll',()=>{syT=scrollY;if(!smRaf){smLast=0;smRaf=requestAnimationFrame(smStep)}},{passive:true});shrink();
 
 /* ---------- Three.js: ESP32-WROOM-32 module on a dev board (units: mm) ---------- */
 const cv=document.getElementById('pcb');
