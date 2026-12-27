@@ -107,7 +107,7 @@ nav li.ncert{display:none}@media(min-width:1280px){nav li.ncert{display:list-ite
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="5" width="16" height="16" rx="2" fill="none" stroke="#9d6bff" stroke-width="2"/><path d="M9 1v4M13 1v4M17 1v4M9 21v4M13 21v4M17 21v4M1 9h4M1 13h4M1 17h4M21 9h4M21 13h4M21 17h4" stroke="#9d6bff" stroke-width="1.6"/><circle class="led" cx="13" cy="13" r="3" fill="#ffd23f"/></svg><span class="lt">Antoine Pham</span></a>
   <p class="quote" aria-label="Quote from Antoine Pham">“Making it work is the <span>result</span>. Understanding why is the <span>goal</span>.”</p>
-  <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#process">Process</a></li><li><a href="#bench">Toolbench</a></li><li class="ncert"><a href="#certs">Certificates</a></li><li><a href="#story">My Story</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#process">Process</a></li><li class="ncert"><a href="#certs">Certificates</a></li><li><a href="#bench">Toolbench</a></li><li><a href="#story">My Story</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 <svg id="ntr" aria-hidden="true"></svg><div id="bigname" aria-hidden="true"><span class="bl" id="bl1"><span class="gl">A</span><span class="gl">n</span><span class="gl">t</span><span class="gl">o</span><span class="gl">i</span><span class="gl">n</span><span class="gl">e</span></span><span class="bl" id="bl2"><span class="gl">P</span><span class="gl">h</span><span class="gl">a</span><span class="gl">m</span></span></div><script>var LHF=.86;(function(){try{var q=new URLSearchParams(location.search).get('lang'),l=(q||localStorage.getItem('lang')||'').toLowerCase();if(l!=='vi')return;LHF=1.1;[['bl1','Ph\u1ea1m\u00a0Ng\u00f4'],['bl2','Anh\u00a0Tu\u1ea5n']].forEach(function(x){var b=document.getElementById(x[0]);b.textContent='';x[1].split('').forEach(function(c){var s=document.createElement('span');s.className='gl';s.textContent=c;b.appendChild(s)});b.classList.add('vi')})}catch(e){}})()</script>
 
@@ -312,23 +312,6 @@ nav li.ncert{display:none}@media(min-width:1280px){nav li.ncert{display:list-ite
 </div></section>
 
 <style>
-.bench{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
-.sk{border-top:3px solid var(--cu);padding-top:16px}
-.sk h3{font-size:20px;margin-bottom:12px}
-.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.sk li{padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:15px;cursor:help;transition:border-color .2s,background .2s,color .2s}
-.sk li:hover,.sk li:focus-visible,.sk li.on{border-color:var(--sig);color:var(--sig);background:color-mix(in srgb,var(--sig) 8%,var(--card))}
-.tip{position:fixed;z-index:50;max-width:280px;padding:12px 14px;border-radius:8px;background:#150a2b;color:#ece8f5;font-size:14px;line-height:1.45;box-shadow:0 14px 34px -12px #000a;border:1px solid #ffd23f55;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
-.tip.show{opacity:1;transform:none}
-.tip b{display:block;font-family:Archivo;font-size:15px;color:#ffd23f;margin-bottom:3px}
-</style>
-<section class="band" id="bench"><div class="wrap">
-  <h2>Toolbench</h2>
-  <p class="lede">The tools, parts and protocols I work with. Hover over or tap a skill to see what I've done with it.</p>
-  <div class="bench" id="sk"></div>
-</div></section>
-
-<style>
 .certs .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
 .cfloat{perspective:1400px;padding:22px 10px 54px;position:relative}
 .cbob{animation:cbob 6.5s ease-in-out infinite;transform-style:preserve-3d}
@@ -380,6 +363,23 @@ nav li.ncert{display:none}@media(min-width:1280px){nav li.ncert{display:list-ite
  w.addEventListener('pointerleave',function(){['--rx','--ry','--gx','--gy'].forEach(function(k){c.style.removeProperty(k)})});
 })();
 </script>
+
+<style>
+.bench{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.sk{border-top:3px solid var(--cu);padding-top:16px}
+.sk h3{font-size:20px;margin-bottom:12px}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:15px;cursor:help;transition:border-color .2s,background .2s,color .2s}
+.sk li:hover,.sk li:focus-visible,.sk li.on{border-color:var(--sig);color:var(--sig);background:color-mix(in srgb,var(--sig) 8%,var(--card))}
+.tip{position:fixed;z-index:50;max-width:280px;padding:12px 14px;border-radius:8px;background:#150a2b;color:#ece8f5;font-size:14px;line-height:1.45;box-shadow:0 14px 34px -12px #000a;border:1px solid #ffd23f55;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.tip.show{opacity:1;transform:none}
+.tip b{display:block;font-family:Archivo;font-size:15px;color:#ffd23f;margin-bottom:3px}
+</style>
+<section class="band" id="bench"><div class="wrap">
+  <h2>Toolbench</h2>
+  <p class="lede">The tools, parts and protocols I work with. Hover over or tap a skill to see what I've done with it.</p>
+  <div class="bench" id="sk"></div>
+</div></section>
 
 <style>
 .contact{background:var(--deep);color:#ece8f5}
@@ -2546,7 +2546,7 @@ if(sv&&info){
 /* ---------- scroll-drawn circuit trace down the page ---------- */
 {const home=document.getElementById('home'),sv=document.getElementById('ctrace');
 if(home&&sv){const NS='http://www.w3.org/2000/svg';let path,lit,head,len=0,pads=[],built=false;
- const secs=[['about','J1 · ABOUT'],['projects','J2 · PROJECTS'],['process','J3 · PROCESS'],['bench','J4 · TOOLBENCH'],['certs','J5 · CERTIFICATES'],['contact','J6 · CONTACT']];
+ const secs=[['about','J1 · ABOUT'],['projects','J2 · PROJECTS'],['process','J3 · PROCESS'],['certs','J4 · CERTIFICATES'],['bench','J5 · TOOLBENCH'],['contact','J6 · CONTACT']];
  const build=()=>{if(home.hidden)return;const H=home.scrollHeight,hr=home.getBoundingClientRect(),top0=hr.top+scrollY;const x0=Math.max(10,Math.min(26,innerWidth*.014)),x1=x0+16;
   sv.setAttribute('height',H);sv.setAttribute('viewBox',`0 0 64 ${H}`);sv.style.height=H+'px';sv.innerHTML='';
   const start=(document.querySelector('.namespace')?.offsetHeight||300)*.6;let d=`M${x0} ${start}`,x=x0;const marks=[];
