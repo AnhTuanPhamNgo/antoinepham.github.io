@@ -312,120 +312,113 @@ nav li.ncert{display:none}@media(min-width:1280px){nav li.ncert{display:list-ite
 </div></section>
 
 <style>
-.certs .chead{max-width:62ch;margin-bottom:clamp(18px,3vw,36px)}
-.crow{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
-.cshow{position:relative}
-.ctrack{display:grid}
-.cslide{grid-area:1/1;opacity:0;visibility:hidden;transform:translateX(var(--from,40px));transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s linear .55s}
-.cslide.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.cctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:clamp(18px,3vw,30px)}
-.carr{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .2s,color .2s,transform .2s}
-.carr:hover{border-color:var(--sig);color:var(--sig);transform:scale(1.06)}
-.carr svg{width:20px;height:20px}
-.cdots{display:flex;gap:8px}
-.cdots button{width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-.cdots button::before{content:"";width:10px;height:10px;border-radius:999px;background:var(--line);transition:width .3s,background .3s}
-.cdots button[aria-current=true]::before{width:26px;background:var(--sig)}
-.ccount{font:500 13px "IBM Plex Mono",monospace;color:var(--mute);min-width:3.2em;text-align:center}
-.carr:focus-visible,.cdots button:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
-.cfloat{perspective:1400px;padding:22px 10px 54px;position:relative}
-.cbob{animation:cbob 6.5s ease-in-out infinite;transform-style:preserve-3d}
-@keyframes cbob{0%,100%{transform:translateY(0) rotateZ(-1.2deg)}50%{transform:translateY(-16px) rotateZ(.6deg)}}
-.ccard{position:relative;display:block;border-radius:10px;overflow:hidden;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-9deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 2px 0 #ffffff14 inset,0 30px 60px -22px #0b061acc,0 12px 24px -12px #0b061a99;background:#fff}
-.ccard img{display:block;width:100%;height:auto}
-.ccard .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),#ffffff66,transparent 55%);mix-blend-mode:soft-light;opacity:.9}
-.ccard:focus-visible{outline:3px solid var(--sig);outline-offset:4px}
-.cshadow{position:absolute;left:12%;right:12%;bottom:14px;height:26px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--cu) 55%,transparent),transparent);filter:blur(6px);animation:cshadow 6.5s ease-in-out infinite;pointer-events:none}
-@keyframes cshadow{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.82);opacity:.55}}
-.cmeta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;font:500 13px "IBM Plex Mono",monospace;color:var(--cu)}
+.certs .chead{max-width:64ch;margin-bottom:clamp(8px,2vw,18px)}
+.certs{overflow-x:clip}
+.wroul{position:relative;height:var(--wh,380px);perspective:1500px;touch-action:pan-y;user-select:none;cursor:grab;outline:none}
+.wroul.drag{cursor:grabbing}
+.wroul:focus-visible{outline:3px solid var(--sig);outline-offset:6px;border-radius:14px}
+.wptr{position:absolute;left:50%;top:0;width:0;height:0;margin-left:-13px;border-left:13px solid transparent;border-right:13px solid transparent;border-top:20px solid var(--sig);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--sig) 70%,transparent));z-index:5;transform-origin:50% 0;transition:transform .08s}
+.wptr.tk{transform:rotate(-14deg)}
+.wring{position:absolute;left:50%;top:34px;width:var(--cw);height:calc(var(--wh,380px) - 44px);margin-left:calc(var(--cw) / -2);transform-style:preserve-3d;pointer-events:none}
+.wc{position:absolute;left:0;top:0;width:100%;display:block;text-decoration:none;color:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:filter .3s}
+.wc .wbob{display:block;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 22px 44px -18px #0b061acc,0 8px 18px -10px #0b061a99;transition:box-shadow .3s,transform .3s}
+.wc img{display:block;width:100%;height:auto}
+.wc .wl{display:block;text-align:center;margin-top:12px;opacity:0;transition:opacity .3s}
+.wc .wl b{display:block;font-size:16px;color:var(--ink)}.wc .wl i{font-style:normal;font:500 12px "IBM Plex Mono",monospace;color:var(--cu)}
+.wc.on .wl{opacity:1}
+.wc.on .wbob{animation:wbob 6s ease-in-out infinite;box-shadow:0 0 0 2px color-mix(in srgb,var(--sig) 70%,transparent),0 30px 60px -22px #0b061acc,0 0 46px -8px color-mix(in srgb,var(--cu) 60%,transparent)}
+.wc:not(.on){filter:saturate(.75) brightness(.82)}
+@keyframes wbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.wctl{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.wctl button{min-height:46px;min-width:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Archivo,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;transition:border-color .2s,color .2s}
+.wctl button:hover{border-color:var(--sig);color:var(--sig)}
+.wctl .spin{background:var(--sig);color:var(--bg);border-color:var(--sig);padding:0 22px}.wctl .spin:hover{color:var(--bg);filter:brightness(1.08)}
+.wctl button:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.wdots{position:relative;z-index:3;display:flex;gap:8px;justify-content:center;align-items:center;margin-top:10px}
+.wdots button{width:32px;height:32px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.wdots button::after{content:"";width:9px;height:9px;border-radius:999px;background:var(--line);transition:all .25s}
+.wdots button[aria-current=true]::after{background:var(--sig);width:24px}
+.wdots .ccount{font:500 12.5px "IBM Plex Mono",monospace;color:var(--mute);margin-left:6px}
+.cdets{margin-top:clamp(18px,3vw,30px);border-top:1px solid var(--line);padding-top:clamp(18px,3vw,28px)}
+.cdet{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);animation:cdin .45s ease both}
+.cdet[hidden]{display:none}
+@keyframes cdin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cdet .calt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cmeta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;font:500 13px "IBM Plex Mono",monospace;color:var(--cu)}
 .certs h3{font-size:clamp(24px,2.4vw,30px);margin:0 0 4px}
-.certs .issuer{margin:0 0 16px;color:var(--mute);font-size:15.5px}
-.certs .ov{margin:0 0 20px;font-size:16.5px;line-height:1.6}
-.cskills{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.certs .issuer{margin:0 0 14px;color:var(--mute);font-size:15.5px}
+.certs .ov{margin:0;font-size:16.5px;line-height:1.6}
+.cskills{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
 .cskills li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;font-size:15px;line-height:1.5;color:var(--mute)}
 .cskills li b{display:block;color:var(--ink);font-size:15.5px}
 .cskills svg{width:22px;height:22px;margin-top:1px;color:var(--sig)}
 .clinks{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .clinks .vlink{color:var(--cu);font-weight:600;text-underline-offset:3px}
-@media(max-width:900px){.crow{grid-template-columns:minmax(0,1fr)}.cfloat{max-width:640px;margin:0 auto}}
-@media(prefers-reduced-motion:reduce){.cbob,.cshadow{animation:none}.ccard{transition:none}.cslide,.cslide.is-on{transition:none;transform:none}}
+@media(max-width:860px){.cdet{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.wc.on .wbob,.cdet{animation:none}}
 </style>
 <section class="band certs" id="certs"><div class="wrap">
-  <div class="chead"><h2>Certificates</h2><p class="lede">Courses I’ve completed alongside my degree, and what each one lets me do on the job. Use the arrows to flip through them.</p></div>
-
-  <div class="cshow" id="cshow" role="region" aria-roledescription="carousel" aria-label="Certificates">
-  <div class="ctrack">
-  <div class="crow cslide is-on" role="group" aria-roledescription="slide" aria-label="1 / 2">
-    <div class="cfloat">
-      <div class="cbob"><a class="ccard" href="matlab-onramp-certificate.pdf" target="_blank" rel="noopener" aria-label="Open the MATLAB Onramp certificate (PDF)"><img src="matlab-onramp-certificate.jpg" alt="MathWorks Training Services course completion certificate: Ngo-Anh-Tuan Pham has successfully completed 100% of the self-paced training course MATLAB Onramp, course length 3 hours 35 minutes, 27 December 2026" width="1600" height="1132" loading="lazy" decoding="async"><span class="glare" aria-hidden="true"></span></a></div>
-      <div class="cshadow" aria-hidden="true"></div>
-    </div>
-    <div>
-    <div class="cmeta"><span>MathWorks · Training Services</span><span>Completed 100%</span><span>27 Dec 2026</span></div>
+  <div class="chead"><h2>Certificates</h2><p class="lede">Courses I’ve completed alongside my degree, and what each one lets me do on the job. Spin the wheel, drag it or use the arrows to flip through them.</p></div>
+  <div class="wroul" id="wroul" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Certificates. Use left and right arrow keys to rotate.">
+    <div class="wptr" id="wptr" aria-hidden="true"></div>
+    <div class="wring" id="wring" aria-hidden="true"><a class="wc" data-c="0" href="matlab-onramp-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="matlab-onramp-certificate.jpg" alt="" width="1600" height="1132" loading="lazy" decoding="async"></span><span class="wl"><b>MATLAB Onramp</b><i>MathWorks · Training Services</i></span></a><a class="wc" data-c="1" href="gatech-intro-electronics-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="gatech-intro-electronics-certificate.jpg" alt="" width="1600" height="1228" loading="lazy" decoding="async"></span><span class="wl"><b>Introduction to Electronics</b><i>Georgia Tech · Coursera</i></span></a><a class="wc" data-c="0" href="matlab-onramp-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="matlab-onramp-certificate.jpg" alt="" width="1600" height="1132" loading="lazy" decoding="async"></span><span class="wl"><b>MATLAB Onramp</b><i>MathWorks · Training Services</i></span></a><a class="wc" data-c="1" href="gatech-intro-electronics-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="gatech-intro-electronics-certificate.jpg" alt="" width="1600" height="1228" loading="lazy" decoding="async"></span><span class="wl"><b>Introduction to Electronics</b><i>Georgia Tech · Coursera</i></span></a><a class="wc" data-c="0" href="matlab-onramp-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="matlab-onramp-certificate.jpg" alt="" width="1600" height="1132" loading="lazy" decoding="async"></span><span class="wl"><b>MATLAB Onramp</b><i>MathWorks · Training Services</i></span></a><a class="wc" data-c="1" href="gatech-intro-electronics-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="gatech-intro-electronics-certificate.jpg" alt="" width="1600" height="1228" loading="lazy" decoding="async"></span><span class="wl"><b>Introduction to Electronics</b><i>Georgia Tech · Coursera</i></span></a><a class="wc" data-c="0" href="matlab-onramp-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="matlab-onramp-certificate.jpg" alt="" width="1600" height="1132" loading="lazy" decoding="async"></span><span class="wl"><b>MATLAB Onramp</b><i>MathWorks · Training Services</i></span></a><a class="wc" data-c="1" href="gatech-intro-electronics-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="gatech-intro-electronics-certificate.jpg" alt="" width="1600" height="1228" loading="lazy" decoding="async"></span><span class="wl"><b>Introduction to Electronics</b><i>Georgia Tech · Coursera</i></span></a></div>
+  </div>
+  <div class="wctl"><button type="button" id="wprev" aria-label="Previous certificate">←</button><button type="button" class="spin" id="wspin">Spin the wheel</button><button type="button" id="wnext" aria-label="Next certificate">→</button></div>
+  <div class="wdots" id="wdots"><span class="ccount" id="wcount" data-noi18n>1 / 2</span></div>
+  <div class="cdets" id="cdets" aria-live="polite"><div class="cdet" data-c="0"><div class="cdl"><div class="cmeta"><span>MathWorks · Training Services</span><span>Completed 100%</span><span>27 Dec 2026</span></div>
     <h3>MATLAB Onramp</h3>
     <p class="issuer">Course completion certificate · self-paced, 3 h 35 min</p>
     <p class="ov">MATLAB Onramp is MathWorks’ official introduction to MATLAB, the numerical computing environment used across engineering for analysis, modelling and test data. The course works through hands-on exercises with automated grading: commands and variables, vectors and matrices, indexing and array maths, calling functions, importing and plotting data, logical arrays, and writing scripts with conditions and loops, ending with a short project.</p>
-    <ul class="cskills">
+    <p class="calt">MathWorks Training Services course completion certificate: Ngo-Anh-Tuan Pham has successfully completed 100% of the self-paced training course MATLAB Onramp, course length 3 hours 35 minutes, 27 December 2026</p></div><div class="cdr"><ul class="cskills">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4M4 5v14h4M20 5h-4M20 5v14h-4M9 9h2M13 9h2M9 13h2M13 13h2M9 17h2M13 17h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Matrix and vector computation</b>Writing engineering maths directly as array operations instead of element-by-element loops.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Data analysis and visualisation</b>Importing measured data, pulling out what matters with indexing and logical masks, and turning it into clear plots for reports and design reviews.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Scripting and automation</b>Writing scripts with conditions and loops so an analysis can be rerun exactly on new data.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Working from documentation</b>Finding and applying built-in functions quickly, the way MATLAB is used day to day in industry labs.</span></li>
     </ul>
-    <div class="clinks"><a class="btn b1" href="matlab-onramp-certificate.pdf" target="_blank" rel="noopener">View certificate (PDF)</a></div>
-    </div>
-  </div>
-
-  <div class="crow cslide" role="group" aria-roledescription="slide" aria-label="2 / 2">
-    <div class="cfloat">
-      <div class="cbob"><a class="ccard" href="gatech-intro-electronics-certificate.pdf" target="_blank" rel="noopener" aria-label="Open the Introduction to Electronics certificate (PDF)"><img src="gatech-intro-electronics-certificate.jpg" alt="Coursera course certificate: Anh Tuan Ngo Pham has successfully completed Introduction to Electronics, an online course authorized by Georgia Institute of Technology, signed by Professor Bonnie H. Ferri and Dr. Allen Robinson, 27 June 2025" width="1600" height="1228" loading="lazy" decoding="async"><span class="glare" aria-hidden="true"></span></a></div>
-      <div class="cshadow" aria-hidden="true"></div>
-    </div>
-    <div>
-    <div class="cmeta"><span>Georgia Tech · Coursera</span><span>Verified</span><span>27 Jun 2025</span></div>
+    <div class="clinks"><a class="btn b1" href="matlab-onramp-certificate.pdf" target="_blank" rel="noopener">View certificate (PDF)</a></div></div></div><div class="cdet" data-c="1" hidden><div class="cdl"><div class="cmeta"><span>Georgia Tech · Coursera</span><span>Verified</span><span>27 Jun 2025</span></div>
     <h3>Introduction to Electronics</h3>
     <p class="issuer">Course certificate · School of Electrical and Computer Engineering, Georgia Institute of Technology</p>
     <p class="ov">A university-level course from Georgia Tech’s School of Electrical and Computer Engineering, taught by Professor Bonnie H. Ferri and Dr. Allen Robinson. It builds from circuit-theory review into the three core building blocks of electronics, operational amplifiers, diodes and transistors, covering how each works and how to analyse the circuits built from them, with graded problem sets in every module.</p>
-    <ul class="cskills">
+    <p class="calt">Coursera course certificate: Anh Tuan Ngo Pham has successfully completed Introduction to Electronics, an online course authorized by Georgia Institute of Technology, signed by Professor Bonnie H. Ferri and Dr. Allen Robinson, 27 June 2025</p></div><div class="cdr"><ul class="cskills">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6v12l12-6z M17 12h3M2 9h3M2 15h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Op-amp circuit analysis</b>Analysing amplifier configurations and active filters, and reading their behaviour from transfer functions.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h6M15 12h6M9 6v12l6-6z M15 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Diode circuits</b>Understanding PN-junction behaviour and using voltage transfer characteristics to predict what a diode circuit will do.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M9 12l7-5M9 12l7 5M16 7V3M16 17v4M3 12h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Transistors as amplifiers and switches</b>Analysing BJT circuits and using MOSFETs as switches, the same ideas behind the motor driver on my OTV.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z M4 12h5l2-4 2 8 2-4h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Circuit-analysis fundamentals</b>Applying Kirchhoff’s laws and impedance to work out voltages and currents before building anything.</span></li>
     </ul>
-    <div class="clinks"><a class="btn b1" href="gatech-intro-electronics-certificate.pdf" target="_blank" rel="noopener">View certificate (PDF)</a><a class="vlink" href="https://coursera.org/verify/JV9RVJS4NZM3" target="_blank" rel="noopener">Verify on Coursera ↗</a></div>
-    </div>
-  </div>
-  </div>
-  <div class="cctrl">
-    <button type="button" class="carr" id="cPrev" aria-label="Previous certificate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="cdots" id="cDots"></div>
-    <span class="ccount" id="cCount" aria-live="polite" data-noi18n>1 / 2</span>
-    <button type="button" class="carr" id="cNext" aria-label="Next certificate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </div>
-  </div>
+    <div class="clinks"><a class="btn b1" href="gatech-intro-electronics-certificate.pdf" target="_blank" rel="noopener">View certificate (PDF)</a><a class="vlink" href="https://coursera.org/verify/JV9RVJS4NZM3" target="_blank" rel="noopener">Verify on Coursera ↗</a></div></div></div></div>
 </div></section>
 <script>
-(function(){var root=document.getElementById('cshow');if(!root)return;
- var slides=[].slice.call(root.querySelectorAll('.cslide')),dots=document.getElementById('cDots'),count=document.getElementById('cCount'),cur=0,n=slides.length;
- slides.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+' / '+n);b.onclick=function(){go(i)};dots.appendChild(b)});
- function go(i){var to=(i+n)%n;if(to===cur&&slides[cur].classList.contains('is-on')){paint();return}
-  var dir=(i>cur||(cur===n-1&&to===0&&i>=n))?1:-1;
-  slides[cur].style.setProperty('--from',(-40*dir)+'px');slides[cur].classList.remove('is-on');slides[cur].inert=true;slides[cur].setAttribute('aria-hidden','true');
-  slides[to].style.setProperty('--from',(40*dir)+'px');void slides[to].offsetWidth;slides[to].classList.add('is-on');slides[to].inert=false;slides[to].removeAttribute('aria-hidden');
-  cur=to;paint()}
- function paint(){[].forEach.call(dots.children,function(b,k){b.setAttribute('aria-current',String(k===cur))});count.textContent=(cur+1)+' / '+n}
- slides.forEach(function(s,i){if(i!==cur){s.inert=true;s.setAttribute('aria-hidden','true')}});paint();
- document.getElementById('cPrev').onclick=function(){go(cur-1)};document.getElementById('cNext').onclick=function(){go(cur+1)};
- root.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}else if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}});
- var sx=null,sy=null;root.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
- root.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(cur+(dx<0?1:-1));sx=null},{passive:true});
-})();
-(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover: hover)').matches)return;
- document.querySelectorAll('#certs .cfloat').forEach(function(w){var c=w.querySelector('.ccard');if(!c)return;
-  w.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-   c.style.setProperty('--ry',((x-.5)*16).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*12).toFixed(2)+'deg');
-   c.style.setProperty('--gx',(x*100).toFixed(1)+'%');c.style.setProperty('--gy',(y*100).toFixed(1)+'%')});
-  w.addEventListener('pointerleave',function(){['--rx','--ry','--gx','--gy'].forEach(function(k){c.style.removeProperty(k)})})});
-})();
+(function(){var rl=document.getElementById('wroul');if(!rl)return;
+ var ring=document.getElementById('wring'),cards=[].slice.call(ring.children),M=cards.length,STEP=360/M,ptr=document.getElementById('wptr');
+ var dets=[].slice.call(document.querySelectorAll('#cdets .cdet')),N=dets.length,dots=document.getElementById('wdots'),count=document.getElementById('wcount');
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,ang=0,R=500,anim=null,last=-1,shown=0;
+ for(var i=0;i<N;i++){(function(i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+' / '+N);b.onclick=function(){goCert(i)};dots.insertBefore(b,count)})(i)}
+ var db=[].slice.call(dots.querySelectorAll('button'));
+ function layout(){var w=rl.clientWidth,cw=Math.round(Math.min(420,Math.max(220,w*(w<600?.62:.34))));rl.style.setProperty('--cw',cw+'px');
+  var ch=cw*(1132/1600);rl.style.setProperty('--wh',Math.round(ch+112)+'px');
+  R=Math.round(cw/2/Math.tan(Math.PI/M)*1.16);cards.forEach(function(c,i){c.style.transform='rotateY('+(i*STEP)+'deg) translateZ('+R+'px)'});draw()}
+ function slot(){return((Math.round(-ang/STEP)%M)+M)%M}
+ function draw(){ring.style.transform='translateZ('+(-R)+'px) rotateY('+ang+'deg)';var k=slot();
+  cards.forEach(function(c,i){var d=((i*STEP+ang)%360+540)%360-180,a=Math.abs(d);c.style.opacity=a>100?0:Math.max(0,1-a/120);c.style.pointerEvents=a<70?'auto':'none';c.classList.toggle('on',i===k&&a<6)});
+  var ci=+cards[k].dataset.c;db.forEach(function(b,i){b.setAttribute('aria-current',String(i===ci))});count.textContent=(ci+1)+' / '+N;
+  if(k!==last){if(last>=0&&!RM){ptr.classList.add('tk');setTimeout(function(){ptr.classList.remove('tk')},70)}last=k}
+  if(ci!==shown){dets[shown].hidden=true;dets[ci].hidden=false;shown=ci}}
+ var eo=function(t){return 1-Math.pow(1-t,3)};
+ function tween(to,dur,fn){fn=fn||eo;cancelAnimationFrame(anim);var from=ang,t0=performance.now();if(RM)dur=1;
+  var st=function(t){var k=Math.min(1,Math.max(0,(t-t0)/dur));ang=from+(to-from)*fn(k);draw();if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+ function goSlot(s){var cur=slot(),d=((s-cur)%M+M)%M;if(d>M/2)d-=M;tween(Math.round(ang/STEP)*STEP-d*STEP,650)}
+ function goCert(c){var cur=slot(),best=null;for(var d=0;d<=M/2;d++){for(var sg=1;sg>=-1;sg-=2){var s=((cur+sg*d)%M+M)%M;if(best===null&&+cards[s].dataset.c===c)best=s}}if(best!==null)goSlot(best)}
+ document.getElementById('wprev').onclick=function(){goSlot((slot()-1+M)%M)};document.getElementById('wnext').onclick=function(){goSlot((slot()+1)%M)};
+ document.getElementById('wspin').onclick=function(){var d=M+Math.floor(Math.random()*M)+1;tween(Math.round(ang/STEP)*STEP-(M+d)*STEP,3200,function(t){return 1-Math.pow(1-t,4)})};
+ rl.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();goSlot((slot()-1+M)%M)}if(e.key==='ArrowRight'){e.preventDefault();goSlot((slot()+1)%M)}});
+ var dx=null,a0=0,moved=0;
+ rl.addEventListener('pointerdown',function(e){dx=e.clientX;a0=ang;moved=0;cancelAnimationFrame(anim);rl.classList.add('drag')});
+ rl.addEventListener('pointermove',function(e){if(dx===null)return;moved=e.clientX-dx;if(Math.abs(moved)>4){ang=a0+moved*.22;draw()}});
+ var up=function(){if(dx===null)return;dx=null;rl.classList.remove('drag');if(Math.abs(moved)>4)tween(Math.round(ang/STEP)*STEP,450)};
+ rl.addEventListener('pointerup',up);rl.addEventListener('pointercancel',up);rl.addEventListener('pointerleave',up);
+ /* a click on a side card turns the wheel to it; only the card under the pointer opens its PDF */
+ cards.forEach(function(c,i){c.addEventListener('click',function(e){if(Math.abs(moved)>4){e.preventDefault();return}if(!c.classList.contains('on')){e.preventDefault();goSlot(i)}})});
+ new ResizeObserver(layout).observe(rl);layout()})();
 </script>
 
 <style>
