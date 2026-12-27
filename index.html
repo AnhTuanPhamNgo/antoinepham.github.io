@@ -355,16 +355,23 @@ nav li.ncert{display:none}@media(min-width:1280px){nav li.ncert{display:list-ite
 .clinks{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .clinks .vlink{color:var(--cu);font-weight:600;text-underline-offset:3px}
 @media(max-width:860px){.cdet{grid-template-columns:minmax(0,1fr)}}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:start}
+.cwl{position:sticky;top:96px;overflow-x:clip;padding-bottom:6px}
+.cgrid .cdets{margin-top:0;border-top:0;padding-top:clamp(20px,3vw,34px)}
+.cgrid .cdet{grid-template-columns:minmax(0,1fr);gap:20px}
+@media(max-width:960px){.cgrid{grid-template-columns:minmax(0,1fr);gap:0}.cwl{position:static}.cgrid .cdets{margin-top:clamp(18px,3vw,30px);border-top:1px solid var(--line);padding-top:clamp(18px,3vw,28px)}}
 @media(prefers-reduced-motion:reduce){.wc.on .wbob,.cdet{animation:none}}
 </style>
 <section class="band certs" id="certs"><div class="wrap">
   <div class="chead"><h2>Certificates</h2><p class="lede">Courses I’ve completed alongside my degree, and what each one lets me do on the job. Spin the wheel, drag it or use the arrows to flip through them.</p></div>
+  <div class="cgrid"><div class="cwl">
   <div class="wroul" id="wroul" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Certificates. Use left and right arrow keys to rotate.">
     <div class="wptr" id="wptr" aria-hidden="true"></div>
     <div class="wring" id="wring" aria-hidden="true"><a class="wc" data-c="0" href="matlab-onramp-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="matlab-onramp-certificate.jpg" alt="" width="1600" height="1132" loading="lazy" decoding="async"></span><span class="wl"><b>MATLAB Onramp</b><i>MathWorks · Training Services</i></span></a><a class="wc" data-c="1" href="gatech-intro-electronics-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="gatech-intro-electronics-certificate.jpg" alt="" width="1600" height="1228" loading="lazy" decoding="async"></span><span class="wl"><b>Introduction to Electronics</b><i>Georgia Tech · Coursera</i></span></a><a class="wc" data-c="0" href="matlab-onramp-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="matlab-onramp-certificate.jpg" alt="" width="1600" height="1132" loading="lazy" decoding="async"></span><span class="wl"><b>MATLAB Onramp</b><i>MathWorks · Training Services</i></span></a><a class="wc" data-c="1" href="gatech-intro-electronics-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="gatech-intro-electronics-certificate.jpg" alt="" width="1600" height="1228" loading="lazy" decoding="async"></span><span class="wl"><b>Introduction to Electronics</b><i>Georgia Tech · Coursera</i></span></a><a class="wc" data-c="0" href="matlab-onramp-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="matlab-onramp-certificate.jpg" alt="" width="1600" height="1132" loading="lazy" decoding="async"></span><span class="wl"><b>MATLAB Onramp</b><i>MathWorks · Training Services</i></span></a><a class="wc" data-c="1" href="gatech-intro-electronics-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="gatech-intro-electronics-certificate.jpg" alt="" width="1600" height="1228" loading="lazy" decoding="async"></span><span class="wl"><b>Introduction to Electronics</b><i>Georgia Tech · Coursera</i></span></a><a class="wc" data-c="0" href="matlab-onramp-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="matlab-onramp-certificate.jpg" alt="" width="1600" height="1132" loading="lazy" decoding="async"></span><span class="wl"><b>MATLAB Onramp</b><i>MathWorks · Training Services</i></span></a><a class="wc" data-c="1" href="gatech-intro-electronics-certificate.pdf" target="_blank" rel="noopener" tabindex="-1"><span class="wbob"><img src="gatech-intro-electronics-certificate.jpg" alt="" width="1600" height="1228" loading="lazy" decoding="async"></span><span class="wl"><b>Introduction to Electronics</b><i>Georgia Tech · Coursera</i></span></a></div>
   </div>
   <div class="wctl"><button type="button" id="wprev" aria-label="Previous certificate">←</button><button type="button" class="spin" id="wspin">Spin the wheel</button><button type="button" id="wnext" aria-label="Next certificate">→</button></div>
   <div class="wdots" id="wdots"><span class="ccount" id="wcount" data-noi18n>1 / 2</span></div>
+  </div>
   <div class="cdets" id="cdets" aria-live="polite"><div class="cdet" data-c="0"><div class="cdl"><div class="cmeta"><span>MathWorks · Training Services</span><span>Completed 100%</span><span>27 Dec 2026</span></div>
     <h3>MATLAB Onramp</h3>
     <p class="issuer">Course completion certificate · self-paced, 3 h 35 min</p>
@@ -386,7 +393,7 @@ nav li.ncert{display:none}@media(min-width:1280px){nav li.ncert{display:list-ite
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z M4 12h5l2-4 2 8 2-4h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Circuit-analysis fundamentals</b>Applying Kirchhoff’s laws and impedance to work out voltages and currents before building anything.</span></li>
     </ul>
     <div class="clinks"><a class="btn b1" href="gatech-intro-electronics-certificate.pdf" target="_blank" rel="noopener">View certificate (PDF)</a><a class="vlink" href="https://coursera.org/verify/JV9RVJS4NZM3" target="_blank" rel="noopener">Verify on Coursera ↗</a></div></div></div></div>
-</div></section>
+</div></div></section>
 <script>
 (function(){var rl=document.getElementById('wroul');if(!rl)return;
  var ring=document.getElementById('wring'),cards=[].slice.call(ring.children),M=cards.length,STEP=360/M,ptr=document.getElementById('wptr');
@@ -394,7 +401,7 @@ nav li.ncert{display:none}@media(min-width:1280px){nav li.ncert{display:list-ite
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,ang=0,R=500,anim=null,last=-1,shown=0;
  for(var i=0;i<N;i++){(function(i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+' / '+N);b.onclick=function(){goCert(i)};dots.insertBefore(b,count)})(i)}
  var db=[].slice.call(dots.querySelectorAll('button'));
- function layout(){var w=rl.clientWidth,cw=Math.round(Math.min(420,Math.max(220,w*(w<600?.62:.34))));rl.style.setProperty('--cw',cw+'px');
+ function layout(){var w=rl.clientWidth,cw=Math.round(Math.min(380,Math.max(220,w*(w<600?.62:.5))));rl.style.setProperty('--cw',cw+'px');
   var ch=cw*(1132/1600);rl.style.setProperty('--wh',Math.round(ch+112)+'px');
   R=Math.round(cw/2/Math.tan(Math.PI/M)*1.16);cards.forEach(function(c,i){c.style.transform='rotateY('+(i*STEP)+'deg) translateZ('+R+'px)'});draw()}
  function slot(){return((Math.round(-ang/STEP)%M)+M)%M}
