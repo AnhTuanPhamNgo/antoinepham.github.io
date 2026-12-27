@@ -312,12 +312,17 @@ nav li.ncert{display:none}@media(min-width:1280px){nav li.ncert{display:list-ite
 </div></section>
 
 <style>
-.certs .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.certs .chead{max-width:62ch;margin-bottom:clamp(18px,3vw,36px)}
+.crow{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.crow+.crow{margin-top:clamp(40px,6vw,84px);padding-top:clamp(32px,5vw,64px);border-top:1px solid var(--line)}
+.crow.rev .cfloat{order:2}
 .cfloat{perspective:1400px;padding:22px 10px 54px;position:relative}
 .cbob{animation:cbob 6.5s ease-in-out infinite;transform-style:preserve-3d}
+.crow.rev .cbob,.crow.rev .cshadow{animation-delay:-3.2s}
 @keyframes cbob{0%,100%{transform:translateY(0) rotateZ(-1.2deg)}50%{transform:translateY(-16px) rotateZ(.6deg)}}
 .ccard{position:relative;display:block;border-radius:10px;overflow:hidden;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-9deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 2px 0 #ffffff14 inset,0 30px 60px -22px #0b061acc,0 12px 24px -12px #0b061a99;background:#fff}
-.ccard img{display:block;width:100%;height:auto;aspect-ratio:1600/1132}
+.crow.rev .ccard{transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,9deg))}
+.ccard img{display:block;width:100%;height:auto}
 .ccard .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),#ffffff66,transparent 55%);mix-blend-mode:soft-light;opacity:.9}
 .ccard:focus-visible{outline:3px solid var(--sig);outline-offset:4px}
 .cshadow{position:absolute;left:12%;right:12%;bottom:14px;height:26px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--cu) 55%,transparent),transparent);filter:blur(6px);animation:cshadow 6.5s ease-in-out infinite;pointer-events:none}
@@ -331,16 +336,19 @@ nav li.ncert{display:none}@media(min-width:1280px){nav li.ncert{display:list-ite
 .cskills li b{display:block;color:var(--ink);font-size:15.5px}
 .cskills svg{width:22px;height:22px;margin-top:1px;color:var(--sig)}
 .clinks{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-@media(max-width:900px){.certs .wrap{grid-template-columns:minmax(0,1fr)}.cfloat{max-width:640px;margin:0 auto}}
+.clinks .vlink{color:var(--cu);font-weight:600;text-underline-offset:3px}
+@media(max-width:900px){.crow{grid-template-columns:minmax(0,1fr)}.crow.rev .cfloat{order:0}.cfloat{max-width:640px;margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.cbob,.cshadow{animation:none}.ccard{transition:none}}
 </style>
 <section class="band certs" id="certs"><div class="wrap">
-  <div class="cfloat" id="cfloat">
-    <div class="cbob"><a class="ccard" id="ccard" href="matlab-onramp-certificate.pdf" target="_blank" rel="noopener" aria-label="Open the MATLAB Onramp certificate (PDF)"><img src="matlab-onramp-certificate.jpg" alt="MathWorks Training Services course completion certificate: Ngo-Anh-Tuan Pham has successfully completed 100% of the self-paced training course MATLAB Onramp, course length 3 hours 35 minutes, 27 December 2026" width="1600" height="1132" loading="lazy" decoding="async"><span class="glare" aria-hidden="true"></span></a></div>
-    <div class="cshadow" aria-hidden="true"></div>
-  </div>
-  <div>
-    <h2>Certificates</h2>
+  <div class="chead"><h2>Certificates</h2><p class="lede">Courses I’ve completed alongside my degree, and what each one lets me do on the job.</p></div>
+
+  <div class="crow">
+    <div class="cfloat">
+      <div class="cbob"><a class="ccard" href="matlab-onramp-certificate.pdf" target="_blank" rel="noopener" aria-label="Open the MATLAB Onramp certificate (PDF)"><img src="matlab-onramp-certificate.jpg" alt="MathWorks Training Services course completion certificate: Ngo-Anh-Tuan Pham has successfully completed 100% of the self-paced training course MATLAB Onramp, course length 3 hours 35 minutes, 27 December 2026" width="1600" height="1132" loading="lazy" decoding="async"><span class="glare" aria-hidden="true"></span></a></div>
+      <div class="cshadow" aria-hidden="true"></div>
+    </div>
+    <div>
     <div class="cmeta"><span>MathWorks · Training Services</span><span>Completed 100%</span><span>27 Dec 2026</span></div>
     <h3>MATLAB Onramp</h3>
     <p class="issuer">Course completion certificate · self-paced, 3 h 35 min</p>
@@ -352,15 +360,36 @@ nav li.ncert{display:none}@media(min-width:1280px){nav li.ncert{display:list-ite
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Working from documentation</b>Finding and applying built-in functions quickly, the way MATLAB is used day to day in industry labs.</span></li>
     </ul>
     <div class="clinks"><a class="btn b1" href="matlab-onramp-certificate.pdf" target="_blank" rel="noopener">View certificate (PDF)</a></div>
+    </div>
+  </div>
+
+  <div class="crow rev">
+    <div class="cfloat">
+      <div class="cbob"><a class="ccard" href="gatech-intro-electronics-certificate.pdf" target="_blank" rel="noopener" aria-label="Open the Introduction to Electronics certificate (PDF)"><img src="gatech-intro-electronics-certificate.jpg" alt="Coursera course certificate: Anh Tuan Ngo Pham has successfully completed Introduction to Electronics, an online course authorized by Georgia Institute of Technology, signed by Professor Bonnie H. Ferri and Dr. Allen Robinson, 27 June 2025" width="1600" height="1228" loading="lazy" decoding="async"><span class="glare" aria-hidden="true"></span></a></div>
+      <div class="cshadow" aria-hidden="true"></div>
+    </div>
+    <div>
+    <div class="cmeta"><span>Georgia Tech · Coursera</span><span>Verified</span><span>27 Jun 2025</span></div>
+    <h3>Introduction to Electronics</h3>
+    <p class="issuer">Course certificate · School of Electrical and Computer Engineering, Georgia Institute of Technology</p>
+    <p class="ov">A university-level course from Georgia Tech’s School of Electrical and Computer Engineering, taught by Professor Bonnie H. Ferri and Dr. Allen Robinson. It builds from circuit-theory review into the three core building blocks of electronics, operational amplifiers, diodes and transistors, covering how each works and how to analyse the circuits built from them, with graded problem sets in every module.</p>
+    <ul class="cskills">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6v12l12-6z M17 12h3M2 9h3M2 15h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Op-amp circuit analysis</b>Analysing amplifier configurations and active filters, and reading their behaviour from transfer functions.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h6M15 12h6M9 6v12l6-6z M15 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Diode circuits</b>Understanding PN-junction behaviour and using voltage transfer characteristics to predict what a diode circuit will do.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M9 12l7-5M9 12l7 5M16 7V3M16 17v4M3 12h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Transistors as amplifiers and switches</b>Analysing BJT circuits and using MOSFETs as switches, the same ideas behind the motor driver on my OTV.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z M4 12h5l2-4 2 8 2-4h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Circuit-analysis fundamentals</b>Applying Kirchhoff’s laws and impedance to work out voltages and currents before building anything.</span></li>
+    </ul>
+    <div class="clinks"><a class="btn b1" href="gatech-intro-electronics-certificate.pdf" target="_blank" rel="noopener">View certificate (PDF)</a><a class="vlink" href="https://coursera.org/verify/JV9RVJS4NZM3" target="_blank" rel="noopener">Verify on Coursera ↗</a></div>
+    </div>
   </div>
 </div></section>
 <script>
-(function(){var w=document.getElementById('cfloat'),c=document.getElementById('ccard');if(!w||!c)return;
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover: hover)').matches)return;
- w.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-  c.style.setProperty('--ry',((x-.5)*16).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*12).toFixed(2)+'deg');
-  c.style.setProperty('--gx',(x*100).toFixed(1)+'%');c.style.setProperty('--gy',(y*100).toFixed(1)+'%')});
- w.addEventListener('pointerleave',function(){['--rx','--ry','--gx','--gy'].forEach(function(k){c.style.removeProperty(k)})});
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover: hover)').matches)return;
+ document.querySelectorAll('#certs .cfloat').forEach(function(w){var c=w.querySelector('.ccard');if(!c)return;
+  w.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   c.style.setProperty('--ry',((x-.5)*16).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*12).toFixed(2)+'deg');
+   c.style.setProperty('--gx',(x*100).toFixed(1)+'%');c.style.setProperty('--gy',(y*100).toFixed(1)+'%')});
+  w.addEventListener('pointerleave',function(){['--rx','--ry','--gx','--gy'].forEach(function(k){c.style.removeProperty(k)})})});
 })();
 </script>
 
